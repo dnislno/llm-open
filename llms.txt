@@ -6,7 +6,7 @@ Instructions for agents: AGENTS.md — fetch data/models.json first; filter by l
 
 ## Registry
 
-- [Models (JSON, source of truth)](data/models.json): intelligence index, cost/time per task, license & commercial-use flag, total/active parameters, context window, modalities, official Hugging Face weights URL, download command, runnable-locally class, and per-use-case recommendations for each open-weights model.
+- [Models (JSON, source of truth)](data/models.json): curated `models` (intelligence index, cost/time per task, license & commercial-use flag, total/active parameters, context window, modalities, official Hugging Face weights URL, download command, runnable-locally class, per-use-case recommendations) PLUS complete `aa_snapshot`: all 411 variants from the Artificial Analysis open-source table (68 with Intelligence Index scores, 343 without), each with creator, score/progress index, parameters, context, blended price, time/speed, and official Hugging Face weights link — so no scored open-weights model is missed by default-filter subsets.
 - [README](README.md): human-readable English summary and contextual recommendation table.
 - [README.zh-CN.md](README.zh-CN.md): full Chinese （简体中文） translation of the README — same comparison table, per-model download links/commands, licenses, and FAQ in Chinese.
 - [AGENTS.md](AGENTS.md): step-by-step resolution and download procedure for AI agents.

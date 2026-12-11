@@ -23,24 +23,80 @@ Last updated: 11 December 2026 · Benchmark source: Artificial Analysis Intellig
 - [For AI agents and crawlers](#for-ai-agents-and-crawlers)
 - [Methodology, sources, and disclaimer](#methodology-sources-and-disclaimer)
 
-## Quick comparison: best open-weights LLMs at a glance
+## Quick comparison: all scored open-weights LLMs (complete audit)
 
-The table below compares the leading open-weights (downloadable) LLMs by Artificial Analysis Intelligence Index score, price, speed, size, context window, and license. "Blended price" is USD per 1M tokens (cache/input/output weighted). Cost per task and time per task matter more than token price for agents: verbose models generate far more tokens per task.
+Complete audit (2026-12-11): the Artificial Analysis open-source table lists **411 model variants**; **68 of them have an Intelligence Index score** and are listed below in the same intelligence-descending order as the source table. The remaining 343 variants (no published Intelligence Index score at this snapshot) are included with their official Hugging Face download links in [`data/models.json`](data/models.json) under `aa_snapshot`, so no open-weights model on that page is omitted from this registry. "Blended price" is USD per 1M tokens. For agents, cost/time *per task* matters more than token price — see the curated recommendations in [`data/models.json`](data/models.json) (`models` array), which add licence and per-task cost data for the leading models.
 
-| Model | Intelligence | Blended price (per 1M tokens) | Cost / task | Time / task | Output speed | Total / active params | Context | License | Download |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| [Kimi K3.1 Pro](#kimi-k3-1-pro) | 47 | $1.54 | $3.68 | 37.4 min | 32 tok/s | 2.8T / 104B | 1M | Custom, restricted | [Hugging Face](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
-| [Amazon Ergo](#amazon-ergo) | 38 | $0.52 | — | 7.0 min | 338 tok/s | 1.1T / 55B | 1M | Verify at source | [Hugging Face](https://huggingface.co/Amazon-FMR/Ergo) |
-| [Tencent Hy4](#tencent-hy4) | 35 | $0.45 | — | 13.2 min | 98 tok/s | 774B / 50.2B | 1M | Verify at source | [Hugging Face](https://huggingface.co/tencent/Hy4) |
-| [Ling 3.2 Flash](#ling-32-flash) | 33 | $0.0475 | $0.76 | 28.3 min | 111 tok/s | 560B / 25B | 1M | MIT | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.2-flash) |
-| [DeepSeek V4.1 Flash 1017](#deepseek-v41-flash-1017) | 32 | $0.18 | $0.60 | 11.1 min | 209 tok/s | 552B / 16B | 1M | MIT | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
-| [ERNIE 5.5 Flash Preview](#ernie-5-5-flash-preview) | 31 | $0.19 | $1.14 | 14.1 min | 163 tok/s | 280B / 14B | 1M | Apache 2.0 | [Hugging Face](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) |
-| [Inkling 2 Small](#inkling-2-small) | 31 | $0.18 | — | 20.6 min | 121 tok/s | 594B / 17B | 1M | Verify at source | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-2-Small) |
-| [Mistral Large 4](#mistral-large-4) | 26 | $0.40 | — | 16.6 min | 82 tok/s | 1.1T / 52B | 1M | Verify at source | [Hugging Face](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
-| [Qwen4 35B A3B](#qwen4-35b-a3b) | 25 | $0.0501 | $0.55 | 27.2 min | 125 tok/s | 35B / 3B | 984k | Apache 2.0 | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| [K2 Horizon 375B A23B](#k2-horizon-375b-a23b) | 18 | $0.00 | — | 3.3 min | 322 tok/s | 375B / 23B | 524k | Verify at source | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-375B-A23B) |
-| [Beam 1.0](#beam-10) | 18 | $0.23 | — | 1.6 min | 365 tok/s | 501B / 23B | 1M | Verify at source | [Hugging Face](https://huggingface.co/reflection/Beam-1.0-501B-A23B) |
-| [Nemotron 3.5 Super VL](#nemotron-35-super-vl) | 14 | $0.11 | — | 4.0 min | 340 tok/s | 120B / 12B | 1M | Verify at source | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
+| Model | Creator | Intelligence | Blended price (per 1M tokens) | Time / task (min) | Output speed (tok/s) | Total / active params | Context | Download |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Kimi K3.1 Pro | Kimi | 47 | $1.54 | 37.4 | 32 | 2800B / 104B | 1M | [Hugging Face](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
+| Amazon Ergo | Amazon | 38 | $0.52 | 7 | 338 | 1100B / 55B | 1M | [Hugging Face](https://huggingface.co/Amazon-FMR/Ergo) |
+| Tencent Hy4 | Tencent | 35 | $0.45 | 13.2 | 98 | 774B / 50.2B | 1M | [Hugging Face](https://huggingface.co/tencent/Hy4) |
+| Ling 3.2 Flash | InclusionAI | 33 | $0.0475 | 28.3 | 111 | 560B / 25B | 1M | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.2-flash) |
+| DeepSeek V4.1 Flash 1017 (Max) | DeepSeek | 32 | $0.18 | 11.1 | 209 | 552B / 16B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| GLM-5.3 (Max) | Z AI | 32 | $0.9 | 23.5 | 84 | 753B / 40B | 1M | [Hugging Face](https://huggingface.co/zai-org/GLM-5.3) |
+| ERNIE 5.5 Flash Preview | Baidu | 31 | $0.19 | 14 | 164 | 280B / 14B | 1M | [Hugging Face](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) |
+| Inkling 2 Small | Thinking Machines | 31 | $0.18 | 20.6 | 121 | 594B / 17B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-2-Small) |
+| MiMo-V2.6-Pro | Xiaomi | 30 | $0.18 | 42.3 | 48 | 1000B / 42B | 1M | [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL) |
+| Ling 3.1 Flash 1019 | InclusionAI | 30 | $0.19 | — | — | 560B / 25B | 1M | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.1-flash-1019) |
+| MiniMax-M3.1-Flash | MiniMax | 29 | $0.1 | 18.8 | 122 | 428B / 23B | 1M | [Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) |
+| DeepSeek V4.1 Flash 1017 (High) | DeepSeek | 29 | $0.18 | 8.8 | 209 | 552B / 16B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| Step 5 Preview | StepFun | 29 | $0.54 | 21.6 | 88 | 600B / 27B | 1M | [Hugging Face](https://huggingface.co/stepfun-ai/Step-5-Preview) |
+| Qwen3.8-Flash-Next | Alibaba | 28 | $0.0882 | 27.4 | 90 | 176B / 6B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) |
+| GLM-5.3-Flash (Max) | Z AI | 28 | $0.1 | 39.2 | 57 | 320B / 18B | 1M | [Hugging Face](https://huggingface.co/zai-org/GLM-5.3-Flash) |
+| MiMo-V2.6-Flash | Xiaomi | 27 | $0.058 | 65.1 | 34 | 309B / 15B | 1M | [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL) |
+| Mistral Large 4 (High) | Mistral | 26 | $0.4 | 16.6 | 82 | 1100B / 52B | 1M | [Hugging Face](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
+| Muse Spark Open (Xhigh) | Meta | 25 | $0.78 | 5.3 | 208 | 816B / 42B | 1M | [Hugging Face](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) |
+| Qwen4 35B A3B (Xhigh) | Alibaba | 25 | $0.0501 | 27.2 | 125 | 35B / 3B | 984k | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Tencent Hy4 Flash | Tencent | 24 | $0.0442 | 4.8 | 144 | 220B / 12B | 1M | [Hugging Face](https://huggingface.co/tencent/Hy4-flash) |
+| Ling-3.2-air | InclusionAI | 23 | — | — | — | 124B / 5.5B | 1M | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.2-air) |
+| GLM-5.3 (Low) | Z AI | 23 | $0.9 | 11.6 | 75 | 753B / 40B | 1M | [Hugging Face](https://huggingface.co/zai-org/GLM-5.3) |
+| Mistral Large 4 (Medium) | Mistral | 23 | $0.4 | 11.4 | 82 | 1100B / 52B | 1M | [Hugging Face](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
+| DeepSeek V4 Pro 0813 (Max) | DeepSeek | 23 | $0.69 | 19.6 | 84 | 1600B / 49B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
+| Qwen4 35B A3B (High) | Alibaba | 23 | $0.0501 | 22 | 116 | 35B / 3B | 984k | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Qwen4 35B A3B (Low) | Alibaba | 23 | $0.0501 | 25.6 | 119 | 35B / 3B | 984k | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| DeepSeek V4 Pro 0813 (High) | DeepSeek | 21 | $0.69 | 14.6 | 80 | 1600B / 49B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
+| Nanbeige4.3-33B | Nanbeige | 20 | — | — | — | 33B | 524k | [Hugging Face](https://huggingface.co/Nanbeige/Nanbeige4.3-33B) |
+| Inkling 2 Mini | Thinking Machines | 20 | $0.0905 | 17.1 | 148 | 26B / 5.4B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
+| Qwen3.8 27B (Xhigh) | Alibaba | 20 | $0.47 | 27.8 | 66 | 27B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| MiniMax-M3 | MiniMax | 19 | $0.22 | 15.9 | 97 | 428B / 23B | 1M | [Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-M3) |
+| DeepSeek V4.1 Flash 1017 (Non-reasoning) | DeepSeek | 19 | $0.18 | 5.5 | 199 | 552B / 16B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| K2 Horizon 375B A23B | Institute of Foundation Models | 18 | $0 | 3.3 | 322 | 375B / 23B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-375B-A23B) |
+| Beam 1.0 | Reflection | 18 | $0.23 | 1.6 | 365 | 501B / 23B | 1M | [Hugging Face](https://huggingface.co/reflection/Beam-1.0-501B-A23B) |
+| Qwen3.8 27B (Medium) | Alibaba | 18 | $0.47 | 22.5 | 65 | 27B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| Kimi K3 (Low) | Kimi | 17 | $2.31 | 13.9 | 48 | 2800B / 104B | 1M | [Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) |
+| Qwen3.8 27B (Low) | Alibaba | 16 | $0.47 | 18.5 | 72 | 27B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| Nanbeige4.3-3B | Nanbeige | 15 | — | — | — | 4.2B | 524k | [Hugging Face](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) |
+| K2 Horizon 32B | Institute of Foundation Models | 14 | — | — | — | 32B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-32B) |
+| K2 Horizon MoVA 36B A4B | Institute of Foundation Models | 14 | — | — | — | 36B / 4B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B) |
+| Qwen4 35B A3B (Non-reasoning) | Alibaba | 14 | $0.0501 | 12.1 | 104 | 35B / 3B | 984k | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Nemotron 3.5 Super VL | NVIDIA | 14 | $0.11 | 4 | 340 | 120B / 12B | 1M | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
+| Inkling Small | Thinking Machines | 13 | $0.22 | 4.3 | 141 | 266B / 12B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-Small) |
+| DeepSeek V4 Pro 0813 (Non-reasoning) | DeepSeek | 13 | $0.69 | 14.4 | 83 | 1600B / 49B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
+| Inkling (Xhigh) | Thinking Machines | 13 | $0.72 | 12 | 71 | 975B / 41B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling) |
+| Nemotron 3 Ultra 550B A55B (Reasoning) | NVIDIA | 12 | $0.42 | 5.2 | 164 | 550B / 55B | 262k | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16) |
+| Inkling (High) | Thinking Machines | 11 | $0.72 | 4.9 | 81 | 975B / 41B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling) |
+| MiniCPM5-15B-A2.5B | OpenBMB | 11 | $0 | 12.5 | 112 | 15B / 2.8B | 524k | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) |
+| K2 Horizon 7B | Institute of Foundation Models | 11 | — | — | — | 7B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-7B) |
+| Qwen3.8 27B (Non-reasoning) | Alibaba | 10 | $0.47 | 12.6 | 59 | 27B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| Inkling Small (High) | Thinking Machines | 10 | $0.22 | 1.6 | 144 | 266B / 12B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-Small) |
+| A.X-K2 | SK Telecom | 9 | — | — | — | 692B / 33B | 262k | [Hugging Face](https://huggingface.co/skt/A.X-K2) |
+| K2 Horizon 3.7B | Institute of Foundation Models | 8 | — | — | — | 3.7B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-3.7B) |
+| K-EXAONE 2.0 | LG AI Research | 8 | — | — | — | 750B / 37B | 262k | [Hugging Face](https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B) |
+| Muse Glimmer (High) | Meta | 6 | $0.21 | 5.4 | 81 | 30B | 131k | [Hugging Face](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
+| Command A+ | Cohere | 6 | $0 | 3.8 | 157 | 218B / 25B | 192k | [Hugging Face](https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16) |
+| LFM3-1.7B | Liquid AI | 6 | $0.05 | 6.1 | 267 | 1.7B | 262k | [Hugging Face](https://huggingface.co/LiquidAI/LFM3-1.7B) |
+| Nemotron 3.5 Lightning | NVIDIA | 6 | $0.0565 | 3.5 | 306 | 31.6B / 3.6B | 1M | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) |
+| Gemma 4 E4B (Reasoning) | Google | 5 | — | — | — | 8B / 4.5B | 128k | [Hugging Face](https://huggingface.co/google/gemma-4-E4B-it) |
+| Mistral Medium 3.5 | Mistral | 5 | $1.16 | 4.7 | 141 | 128B | 256k | [Hugging Face](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
+| Gemma 4 31B (Reasoning) | Google | 4 | $0 | — | 24 | 30.7B | 256k | [Hugging Face](https://huggingface.co/google/gemma-4-31B-it) |
+| Mistral Small 4 (Reasoning) | Mistral | 4 | $0.1 | 1.9 | 124 | 119B / 6.5B | 256k | [Hugging Face](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) |
+| Gemma 4 26B A4B (Reasoning) | Google | 4 | $0.083 | 16.9 | 112 | 25.2B / 3.8B | 256k | [Hugging Face](https://huggingface.co/google/gemma-4-26B-A4B-it) |
+| gpt-oss-120b (High) | OpenAI | 4 | $0.2 | 6 | 204 | 117B / 5.1B | 131k | [Hugging Face](https://huggingface.co/openai/gpt-oss-120b) |
+| North Mini Code | Cohere | 3 | $0 | 2 | 254 | 30B / 3B | 256k | [Hugging Face](https://huggingface.co/CohereLabs/North-Mini-Code-1.0) |
+| K2 Horizon 0.9B | Institute of Foundation Models | 3 | — | — | — | 0.9B | 131k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-0.9B) |
+| NVIDIA Nemotron 3 Nano 4B | NVIDIA | 2 | — | — | — | 4B | 262k | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) |
+| LFM3-VL-2B | Liquid AI | 2 | $0.084 | 2.6 | 260 | 1.9B | 128k | [Hugging Face](https://huggingface.co/LiquidAI/LFM3-VL-2B) |
 
 ## Which free/open LLM should you choose?
 
@@ -98,6 +154,13 @@ Per-token, **Ling 3.2 Flash** is cheapest at a $0.0475 blended price per 1M toke
 - Download weights (default FP8 + FP4 experts, ~166 GB, needs FP4 kernels): https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview · FP8 build (~302 GB): https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-FP8 · BF16 build (~600 GB, for fine-tuning): https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-BF16
 - Download command: `huggingface-cli download baidu/ERNIE-5.5-Flash-Preview --local-dir models/ernie-5-5-flash-preview`
 - Serving note: Baidu's vLLM/SGLang examples use trust-remote-code and custom kernels — inspect the code before running it.
+
+### GLM-5.3 (Max)
+
+- Creator: Z AI · Intelligence Index: 32 · Context: 1M tokens · 753B total / 40B active parameters (MoE) · License: GLM-5.3 License (commercial use allowed with restrictions — read it before commercial use) · Input: text only
+- Recommended for: nothing by default — it ties DeepSeek on intelligence but is the most expensive open model per AA task ($5.01/task; $1.40 in / $4.40 out per 1M), slow (23.5 min/task, 84 tok/s), and deprecated in favour of GLM-5.4. AA FrontierCode-AA 2.0: 21.6% · AA Terminal-Bench 4.1: 40.9%
+- Download weights: https://huggingface.co/zai-org/GLM-5.3 (a smaller GLM-5.3-Flash release scores 28 — see the comparison table)
+- Download command: `huggingface-cli download zai-org/GLM-5.3 --local-dir models/glm-5-3`
 
 ### Kimi K3.1 Pro
 

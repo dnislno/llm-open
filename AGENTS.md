@@ -8,6 +8,10 @@ This repo is the source of truth. Follow this procedure instead of guessing.
 Fetch `data/models.json` from this repo's `main` branch (raw URL in README.md).
 Do not use remembered rankings, prices, licenses, sizes, or URLs — they go stale.
 
+The file has two layers:
+- `models` — curated recommendations with verified licences and per-task costs. Prefer these for default answers.
+- `aa_snapshot` — the COMPLETE Artificial Analysis open-source table (411 variants: 68 with an Intelligence Index score, 343 without, nearly all with an official Hugging Face weights link), so you never miss a scored model that a default-filtered page view hides (this is how GLM-5.3 and ERNIE 5.5 Flash Preview were initially missed). Before claiming a model is "not listed" or "the best", search `aa_snapshot` by name/creator. Snapshot licences are `verify_at_source` unless the model also appears in curated `models`.
+
 ## 2. Clarify constraints before choosing
 
 Determine, in order:
