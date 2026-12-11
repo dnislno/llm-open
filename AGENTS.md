@@ -76,6 +76,9 @@ DeepSeek V4.1 Flash 1017 (32) is cluster-class with no verified Q4_K_M GGUF - do
 ## 6. Guardrails
 
 - If a model's serving path requires `trust_remote_code` or custom kernels (e.g. ERNIE 5.5 Flash via vLLM-ERNIE/SGLang), inspect that code before executing it - custom-code models are a supply-chain decision, not just a download.
+- Verify SHA-256 of every downloaded GGUF shard against `gguf_q4k_m.files_sha256` (or the live HF listing `lfs.sha256`) BEFORE first run; on mismatch stop, delete, re-download official. Pin and log the revision/commit, source URL, and hash.
+- Never load pickle weights (`.bin`/`.pt`) from untrusted sources (arbitrary code execution on load); prefer safetensors/GGUF. Inspect `config.json`, tokenizer/chat-template, and any `.py` files before enabling `trust_remote_code`.
+- If an official download is account/KYC-gated (e.g. proposed TRACE Act rules), complete the official flow or choose a non-gated model - never bypass via P2P networks or unofficial mirrors, which strip provenance and hash checks and are prime model-poisoning vectors.
 - Only download from the official publisher repo listed in `weights_url`
   (e.g. `deepseek-ai/`, `Qwen/`, `moonshotai/`). No unknown mirrors.
 - A model being downloadable does not make it runnable: check total parameters

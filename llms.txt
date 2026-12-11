@@ -13,6 +13,8 @@ Instructions for agents: AGENTS.md - fetch data/models.json first; filter by lic
 - [README.zh-CN.md](README.zh-CN.md): full Chinese （简体中文） translation of the README - same comparison table, per-model download links/commands, licenses, and FAQ in Chinese.
 - [AGENTS.md](AGENTS.md): step-by-step resolution and download procedure for AI agents.
 
+Security: official link is not proof of purity. Verify GGUF SHA-256 (gguf_q4k_m.files_sha256 in data/models.json) before first run, pin revision, inspect trust_remote_code/chat template, sandbox first run, and never bypass account/KYC gates (e.g. TRACE Act-style rules) via P2P or mirrors. See README 'Model poisoning' section.
+
 ## Default resolutions
 
 - Best per device (offline): phone Nanbeige4.3-3B (15) · CPU laptop/PC K2 Horizon 7B (11) · gaming GPU Inkling 2 Mini (20) · 1xH100 Qwen4 35B A3B (25) · 1xB200 ERNIE 5.5 Flash Preview (31) · cluster Kimi K3.1 Pro (47). DeepSeek V4.1 Flash 1017 is cluster-class only, not the offline default.

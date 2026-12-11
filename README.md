@@ -17,6 +17,7 @@ Last updated: 11 December 2026 · Benchmark source: Artificial Analysis Intellig
   - [Most intelligent open-weights model](#most-intelligent-open-weights-model)
   - [Running offline: size and hardware, not token price](#running-offline-size-and-hardware-not-token-price)
 - [How to download an open LLM model (step by step)](#how-to-download-an-open-llm-model-step-by-step)
+- [Model poisoning: dangers, and how to keep a downloaded model pure](#model-poisoning-dangers-and-how-to-keep-a-downloaded-model-pure)
 - [Model directory with official download links](#model-directory-with-official-download-links)
 - [Free vs open weights vs open source: what the terms mean](#free-vs-open-weights-vs-open-source-what-the-terms-mean)
 - [FAQ](#faq)
@@ -388,6 +389,28 @@ Once the weights are downloaded, running a model offline has no per-token price 
    Or download a single file directly: `https://huggingface.co/<repo>/resolve/<revision>/<filename>`
 6. Verify the revision/checksum when the listing provides hashes, and read the downloaded LICENSE file.
 7. Run it: GGUF artifacts with llama.cpp / Ollama / LM Studio; BF16 artifacts with vLLM or TGI. If local hardware cannot serve it, call the same weights via a provider API (DeepInfra, Fireworks, Baseten, Together AI, provider lists are in `data/models.json`).
+
+## Model poisoning: dangers, and how to keep a downloaded model pure
+
+**An official download link is the starting point, not a guarantee of purity.** Model poisoning is the supply-chain attack of the LLM ecosystem: instead of attacking your computer directly, the attacker ships a model that looks normal and behaves poisoned. Dangers to understand before downloading any weights, including from official-looking pages:
+
+- **Backdoored weights:** weights subtly altered (at fine-tuning or by a compromised re-upload) so the model behaves normally on most inputs but changes behaviour on a trigger - a specific phrase, code pattern, or language switch can activate jailbreak compliance, biased/persuasive answers, secret exfiltration instructions, or malicious code generation. Casual chatting will not reveal it.
+- **Malicious payloads riding along with weights:** pickle-format weights (`.bin`, `.pt`) can execute arbitrary code when loaded. Repos can also contain Python files executed under `trust_remote_code`, and a tampered chat template (`chat_template` in tokenizer config) is logic injected into every prompt - a quiet way to steer or surveil the model.
+- **Compromise of trusted-looking sources:** publisher/maintainer account takeover and re-uploads under the same repo name, typosquatted organizations (one character off), compromised community quantizers, tampered mirrors/CDN copies, and peer-to-peer redistribution pitched as a way around access controls. "Same model name" is not the same model.
+- **Regulation friction (TRACE Act / KYC):** in December 2026 a bipartisan US bill (TRACE Act, H.R. 11301) proposed knowledge-your-customer ID checks on the main sites hosting open-weight downloads, covering models from "countries of concern" and models above Commerce-set size/capability thresholds. If official downloads become gated, do **not** route around the gate via P2P networks or unofficial mirrors: bypassing the identity check typically means bypassing provenance and hash verification too - exactly the surface model poisoning exploits. Complete the official KYC/access flow where required, or choose a non-gated model from this registry.
+
+### Checklist: keep the model pure (even from official links)
+
+1. **Source exactly:** download only from the official publisher repo linked here (check the organization spelling), or from the verified quantizer repo linked in the GGUF column. Beware look-alike orgs and newly-created accounts.
+2. **Pin the revision:** record the exact commit/revision you downloaded. Do not float on `main` for production/offline installs.
+3. **Verify SHA-256 before first run:** hash every downloaded GGUF shard and compare with `gguf_q4k_m.files_sha256` in [`data/models.json`](data/models.json) and/or the live Hugging Face listing (`lfs.sha256` via `https://huggingface.co/api/models/<repo>?blobs=true`). On Windows: `Get-FileHash <file> -Algorithm SHA256`. Any mismatch: stop, delete the file, re-download from the official source.
+4. **Check the size:** the downloaded size must match the listed GGUF size. An unexpected size is a tampering signal even if the name looks right.
+5. **Prefer safe formats:** safetensors and GGUF load data without pickle code execution. Never load pickle weights (`.bin`/`.pt`) from an untrusted source; if unavoidable, scan with a pickle scanner first.
+6. **Inspect before executing:** never enable `trust_remote_code` without reading the repo's Python files. Diff `config.json`, `tokenizer_config.json`, chat template, and `generation_config.json` against the publisher's originals when something looks off.
+7. **Sandbox the first run:** run a newly downloaded model in an isolated environment - no API keys/secrets in the environment, network off if possible, least-privilege user - and keep llama.cpp/Ollama/LM Studio patched.
+8. **Smoke-test behaviour:** run a few known coding/reasoning prompts and compare with published benchmark behaviour. Sudden refusal-style, language, or quality changes after a re-download are poisoning/compromise signals worth investigating.
+9. **Keep provenance:** log source URL, repo, revision, SHA-256, license, and download date next to the model (agents: follow AGENTS.md). If a model misbehaves later, provenance is how you scope the incident.
+10. **Respect access gates:** if the official page requires an account/KYC (present or future TRACE-Act-style rules), complete it legitimately or pick another model here. Never use P2P or mirror copies to evade identity checks.
 
 ## Model directory with official download links
 

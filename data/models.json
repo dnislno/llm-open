@@ -1,5 +1,5 @@
 {
-  "schema_version": 9,
+  "schema_version": 10,
   "registry": "llm-open",
   "updated_at": "2026-12-11",
   "source": {
@@ -24,7 +24,8 @@
     "hardware_and_gguf": "hardware_min.weights_gb is the verified Q4_K_M (or UD-Q4_K_M) GGUF file/set size when gguf_q4k_m.status=q4k_m_found, otherwise an estimate (total_parameters_b x 0.62 GB; weights_source=param_estimate_no_gguf). min_ram_gb_q4_estimate = weights + 1.5 GB runtime/KV (moderate context). android_6gb_ram_q4: weights <=2.6 GB; laptop_8gb_ram_cpu_q4: weights <=5.0 GB (CPU-only Windows laptop, small context). device_fits ram_*gb use min RAM; gpu_8gb_vram/h100_80gb_gpu/b200_192gb_gpu use weights <=6.5/72/180 GB. gguf_q4k_m.direct_download_url points to the first shard/file of the single selected Q4_K_M set (aux draft/MTP files excluded).",
     "tiers": "device_fits: ram_Ngb = estimated Q4 min RAM (weights+1.5GB) <= N; gpu_8gb_vram/h100_80gb_gpu/b200_192gb_gpu = estimated Q4 weights <= 6.5/72/180 GB (single-GPU offload headroom); android_6gb_ram / laptop_8gb_cpu_no_gpu as in hardware_min. primary_ram_tier = smallest RAM bucket (4/8/16/32/64/128/192) that fits the Q4 estimate, else server_cluster. summary.best_per_tier gives, per hardware target, the highest-intelligence scored model that fits (ties broken by smaller total parameters).",
     "deployment_classes": "deployment_class (primary, mutually exclusive, easiest device that runs the Q4_K_M GGUF): phone_6gb (weights <=3.0 GB) < cpu_laptop_pc_no_gpu (min RAM est. <=16 GB, CPU-only) < gaming_gpu_le_24gb (weights <=22 GB, single consumer GPU <=24 GB VRAM) < single_gpu_h100_80gb (weights <=72 GB, one H100) < single_gpu_b200_192gb (weights <=180 GB, one B200) < cluster_multi_gpu (above one B200). Weights are actual GGUF sizes when verified, otherwise parameter estimates (see hardware_min.weights_source). summary.deployment_classes gives count + highest-intelligence model per class. device_fits/primary_ram_tier remain available for finer RAM filtering.",
-    "minimum_hardware_tables": "Availability is cumulative: a model appears in every minimum-hardware table whose threshold it meets (e.g. a 16.6 GB GGUF like Qwen3.8 27B / Inkling 2 Mini appears in gaming-GPU, H100, B200 and cluster tables). deployment_class is only its EASIEST device. Use device_fits / summary.available_by_minimum_hardware for the full ranked list per minimum hardware; within each list, intelligence descending (#1 first, ties by smaller total parameters)."
+    "minimum_hardware_tables": "Availability is cumulative: a model appears in every minimum-hardware table whose threshold it meets (e.g. a 16.6 GB GGUF like Qwen3.8 27B / Inkling 2 Mini appears in gaming-GPU, H100, B200 and cluster tables). deployment_class is only its EASIEST device. Use device_fits / summary.available_by_minimum_hardware for the full ranked list per minimum hardware; within each list, intelligence descending (#1 first, ties by smaller total parameters).",
+    "security": "MODEL POISONING: an official download link is the starting point, not proof of purity. Verify before first run: (1) exact publisher org/repo (watch typosquats), (2) pinned revision/commit, (3) SHA-256 of every GGUF shard vs gguf_q4k_m.files_sha256 in this registry or the live HF listing, (4) expected file size, (5) no trust_remote_code / inspect repo code, config, tokenizer and chat template, (6) prefer safetensors/GGUF over pickle weights, (7) first run in a sandbox with no secrets/API keys and network off if possible, (8) smoke-test behaviour against published benchmarks. If an official download is gated/KYC-gated (e.g. under proposed US TRACE Act rules), complete the official flow or pick a non-gated model — never bypass via P2P networks or unofficial mirrors, which remove exactly the provenance checks."
   },
   "summary": {
     "curated_models": 13,
@@ -430,6 +431,10 @@
           "NVIDIA Nemotron 3 Nano 4B"
         ]
       }
+    },
+    "security": {
+      "gguf_files_with_sha256_in_registry": 216,
+      "verify_before_first_run": "sha256sum/sha256 hash every downloaded GGUF shard and compare with gguf_q4k_m.files_sha256 (or the live HF listing lfs.sha256); mismatch = stop, delete, re-download from official source"
     }
   },
   "models": [
@@ -643,7 +648,19 @@
         "files_count": 2,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 35.18,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "size_bytes": 23664328800,
+            "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+          },
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "size_bytes": 11520258240,
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -719,7 +736,49 @@
         "files_count": 8,
         "direct_download_url": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF/resolve/main/Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf",
         "size_gb": 345.84,
-        "source": "community"
+        "source": "community",
+        "files_sha256": [
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf",
+            "size_bytes": 43511716480,
+            "sha256": "2897e79094797e06d6fc84c73bc15125b4d9fbcab250a1fbeab44efc592feeba"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00002-of-00008.gguf",
+            "size_bytes": 43285219488,
+            "sha256": "ee4d2c8c6318dbbbca8f14a91c796b701b2976929ddaceed2c97e85b76ab9f96"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00003-of-00008.gguf",
+            "size_bytes": 43285219488,
+            "sha256": "4905efa021d2eeb678eb8b376e4a6950237b2e22571733af13874ed6fb7f3409"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00004-of-00008.gguf",
+            "size_bytes": 43620763808,
+            "sha256": "bc965efc0f4e85dc066f145dbb86a342fffbcf473cdde181507b346b10506088"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00005-of-00008.gguf",
+            "size_bytes": 43285219488,
+            "sha256": "55ccd0a8433ac560122b132ba6af309f750f1cf9d7a5e3c77e93697dff5a8dec"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00006-of-00008.gguf",
+            "size_bytes": 43285219488,
+            "sha256": "238833374cb5292a080b3c8837bce290e9c47cc7ad577f9a6d6db8755aee9944"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00007-of-00008.gguf",
+            "size_bytes": 43620763808,
+            "sha256": "6f9e5738645050081ccc29fead41918bbe0dbc031231cfcdb341a11ba9e4a29a"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00008-of-00008.gguf",
+            "size_bytes": 41943042048,
+            "sha256": "67b3ba0798d2e61da83b0bd1e798213f4ccf277276f76465b674c1625ce6ecf9"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -860,7 +919,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/AngelSlim/Hy4-preview-GGUF/resolve/main/Hy4-preview-Q4_K_M.gguf",
         "size_gb": 467.29,
-        "source": "community"
+        "source": "community",
+        "files_sha256": [
+          {
+            "file": "Hy4-preview-Q4_K_M.gguf",
+            "size_bytes": 467292398016,
+            "sha256": "58d0703ef860841dd9b605bfe567af89b62fc7bc367cd57303fc742c6386fffb"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1089,7 +1155,59 @@
         "files_count": 10,
         "direct_download_url": "https://huggingface.co/bartowski/Inkling-2-Small-GGUF/resolve/main/Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf",
         "size_gb": 368.98,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf",
+            "size_bytes": 37609395392,
+            "sha256": "005a3e3ca3d5e088eb7ab20a081630ea0618a90d23edd1cccaf3e1b37e2219ad"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00002-of-00010.gguf",
+            "size_bytes": 36865455616,
+            "sha256": "ac9bbdb26267639aaa13d1bf59be7ff37bb8881f6502020b91642b838bfc0bc6"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00003-of-00010.gguf",
+            "size_bytes": 35525099520,
+            "sha256": "674c85a7c27f2988513796904853e75be1c225263f9ab84ce92d669725426cfa"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00004-of-00010.gguf",
+            "size_bytes": 37509543680,
+            "sha256": "699af3f172063123b1d4fd5e05e3c1b4f593f150c800e248d081db3c6b4dd185"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00005-of-00010.gguf",
+            "size_bytes": 35471111936,
+            "sha256": "24797b08bc8075722813183613ad927f37caba1f4ef8a264fcfc107b73b33c2d"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00006-of-00010.gguf",
+            "size_bytes": 39653240288,
+            "sha256": "98f55c574d412c1fda6b23d3bdc9474ea48ca0ebcd06da705b52766f1cc0e8f5"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00007-of-00010.gguf",
+            "size_bytes": 37260564096,
+            "sha256": "caacd6191c83e0107c7428678454bf5c8569ec7a2063edf842bda94251153745"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00008-of-00010.gguf",
+            "size_bytes": 39165769472,
+            "sha256": "c8dc7b07d032181471f6f91121007cf33645305f62924f75d66e2440c2d52563"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00009-of-00010.gguf",
+            "size_bytes": 36865455712,
+            "sha256": "428cc903707008b977de9e1e5194fe41e29d0f12c95a50b8f7352ff08f9e0e2c"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00010-of-00010.gguf",
+            "size_bytes": 33055930784,
+            "sha256": "cd7b4656061e589fa7c53aaf945387c2fd70efbca21525638e978aa9f8895aea"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1160,7 +1278,74 @@
         "files_count": 13,
         "direct_download_url": "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "size_gb": 634.8,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
+            "size_bytes": 49955069664,
+            "sha256": "7ddf5f2c1cd178a30e200476008893dbcb41075699eb72536f29a51316ed2704"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00002-of-00013.gguf",
+            "size_bytes": 49252350976,
+            "sha256": "5aca374510615a106c06791b1f0f1f1dd0baaf36b1715c0bc003b8ac4351c7ca"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00003-of-00013.gguf",
+            "size_bytes": 48304324800,
+            "sha256": "8b87eca7905e109ea357403c9f42552da8159e2846e4de3c317739f8f099822f"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00004-of-00013.gguf",
+            "size_bytes": 49438283744,
+            "sha256": "b4b6cdea02077fb260d873ab4a4842adaefcf0071bc11c705d079c4895cabf7f"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00005-of-00013.gguf",
+            "size_bytes": 49513536192,
+            "sha256": "6f5ad1f6dac44c1e48d07b5bbd677b35a4e56cd18de5b6773e3fae18a00a894e"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00006-of-00013.gguf",
+            "size_bytes": 49515486016,
+            "sha256": "12c47252bc855c8b4f96250a64df69b4662b875d9df04bbe09c19479acb55f18"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00007-of-00013.gguf",
+            "size_bytes": 49437732704,
+            "sha256": "aedecba4c8d3483456705c4508afdd1b54e1f9a1ffa18c7f6f813878c3b28f39"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00008-of-00013.gguf",
+            "size_bytes": 49525303680,
+            "sha256": "9d2944dcf69d97711c7e5b975c1029d36546a97a8fd914c351f5b295ed9d9264"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00009-of-00013.gguf",
+            "size_bytes": 49498403616,
+            "sha256": "baa5208ec350cd55218153fe6a79f61b6b1e819e74a4cbdcd8aeaae3b8371854"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00010-of-00013.gguf",
+            "size_bytes": 49451271840,
+            "sha256": "e50c51e896cd9ad00c3dec3a024474b7309fa4557a7fd88deb807558147c1982"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00011-of-00013.gguf",
+            "size_bytes": 49510543936,
+            "sha256": "eb57aad334c74cd94095f10af79d84ad6487465b826d0b52ce215fa60afdfce4"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00012-of-00013.gguf",
+            "size_bytes": 47720826208,
+            "sha256": "a9a6bf8a185f5b95572744f20789ff7879d3231d18864691384eb8a6d4527b7a"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00013-of-00013.gguf",
+            "size_bytes": 43679111232,
+            "sha256": "ae1c358b93e9de7a2b3a1bdb517bd10ae362c87adb66430017583479adea6df7"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1231,7 +1416,44 @@
         "files_count": 7,
         "direct_download_url": "https://huggingface.co/bartowski/K2-Horizon-375B-A23B-GGUF/resolve/main/K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf",
         "size_gb": 237.8,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf",
+            "size_bytes": 39901408224,
+            "sha256": "a855093e22dbbfac1913218aae43060698de59ead50fefb0a7e861674e584b22"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00002-of-00007.gguf",
+            "size_bytes": 39416847392,
+            "sha256": "dc83735885f071070b57def78e9d97daff1d22ffd2b52aa078c5c0aaafd3084c"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00003-of-00007.gguf",
+            "size_bytes": 39502227232,
+            "sha256": "03e5c52732bcce2dc4569469ba020dd51268d3e6bbadd2b1d2546e0f6a691a46"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00004-of-00007.gguf",
+            "size_bytes": 39506970528,
+            "sha256": "e7b5f2baf8b89797570495627bacbc9fefeeceb2e6c35d086aeed77119cee0cf"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00005-of-00007.gguf",
+            "size_bytes": 38592496032,
+            "sha256": "22e14c929890958b5d0ab2def28f0d5b74e8120b17003cfdd0865a54e3426286"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00006-of-00007.gguf",
+            "size_bytes": 38619307200,
+            "sha256": "3ffa7d90573f793e0c35221a047649ea96782d2638c8d9f446413ffc61a682d2"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00007-of-00007.gguf",
+            "size_bytes": 2257748224,
+            "sha256": "14a5c43e0e293f72b60df8fdfa391a98a393657e2b4dc299ac9862b8208cee72"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1302,7 +1524,54 @@
         "files_count": 9,
         "direct_download_url": "https://huggingface.co/bartowski/Beam-1.0-501B-A23B-GGUF/resolve/main/Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf",
         "size_gb": 314.53,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf",
+            "size_bytes": 37789672064,
+            "sha256": "6afaf7dc2c498caed833db889dd28a79da85551a913b8bd9ce5f0fa78405c0e1"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00002-of-00009.gguf",
+            "size_bytes": 37546000544,
+            "sha256": "bf01ab0c235c2659c0e32efb5aae789cd7796957ec66e7c6a6e45ca75cb51def"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00003-of-00009.gguf",
+            "size_bytes": 39425722816,
+            "sha256": "1016360034f8c265a6fdab4b77c02eac48a58b2945c5a48507f279bf97df8010"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00004-of-00009.gguf",
+            "size_bytes": 38565911104,
+            "sha256": "659977a36f4ad7e6f16849ad123639552d4210742bde359f2ebe1f01beb65261"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00005-of-00009.gguf",
+            "size_bytes": 38454435488,
+            "sha256": "b6704cd952005425648ac15ab3fc7e0b28c03d1acc530da298ba769253e7d004"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00006-of-00009.gguf",
+            "size_bytes": 39425722816,
+            "sha256": "b24e682dcd5d902007cfa789f601467687d1bc29bc79912660680c416d6ce685"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00007-of-00009.gguf",
+            "size_bytes": 39419104672,
+            "sha256": "3ad228fcbdbe47be3e70227b0f46dc97ddb5ffb25940f4642b1af0563e0a5e7b"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00008-of-00009.gguf",
+            "size_bytes": 36771450272,
+            "sha256": "e26d2a0976655708d7fa43283c3437c3558aad8d2e18777b7b89d49b3686b10d"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00009-of-00009.gguf",
+            "size_bytes": 7135621632,
+            "sha256": "60f42710e9e72dbac20f004ac601220932f04876b054b8fa6b42b315e7fb9b8e"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1375,7 +1644,19 @@
         "files_count": 2,
         "direct_download_url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 70.1,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
+            "size_bytes": 39730340416,
+            "sha256": "7e8ccf2ec6290679294b6940aa1f4e3e93808f714879446db5086e7eee0fb214"
+          },
+          {
+            "file": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00002-of-00002.gguf",
+            "size_bytes": 30372951904,
+            "sha256": "6d256028e7feebe04bdf2d3bb423cc2528f060d2334f021917d2b4d73628ed02"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1534,7 +1815,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/AngelSlim/Hy4-preview-GGUF/resolve/main/Hy4-preview-Q4_K_M.gguf",
         "size_gb": 467.29,
-        "source": "community"
+        "source": "community",
+        "files_sha256": [
+          {
+            "file": "Hy4-preview-Q4_K_M.gguf",
+            "size_bytes": 467292398016,
+            "sha256": "58d0703ef860841dd9b605bfe567af89b62fc7bc367cd57303fc742c6386fffb"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1587,7 +1875,49 @@
         "files_count": 8,
         "direct_download_url": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF/resolve/main/Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf",
         "size_gb": 345.84,
-        "source": "community"
+        "source": "community",
+        "files_sha256": [
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf",
+            "size_bytes": 43511716480,
+            "sha256": "2897e79094797e06d6fc84c73bc15125b4d9fbcab250a1fbeab44efc592feeba"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00002-of-00008.gguf",
+            "size_bytes": 43285219488,
+            "sha256": "ee4d2c8c6318dbbbca8f14a91c796b701b2976929ddaceed2c97e85b76ab9f96"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00003-of-00008.gguf",
+            "size_bytes": 43285219488,
+            "sha256": "4905efa021d2eeb678eb8b376e4a6950237b2e22571733af13874ed6fb7f3409"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00004-of-00008.gguf",
+            "size_bytes": 43620763808,
+            "sha256": "bc965efc0f4e85dc066f145dbb86a342fffbcf473cdde181507b346b10506088"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00005-of-00008.gguf",
+            "size_bytes": 43285219488,
+            "sha256": "55ccd0a8433ac560122b132ba6af309f750f1cf9d7a5e3c77e93697dff5a8dec"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00006-of-00008.gguf",
+            "size_bytes": 43285219488,
+            "sha256": "238833374cb5292a080b3c8837bce290e9c47cc7ad577f9a6d6db8755aee9944"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00007-of-00008.gguf",
+            "size_bytes": 43620763808,
+            "sha256": "6f9e5738645050081ccc29fead41918bbe0dbc031231cfcdb341a11ba9e4a29a"
+          },
+          {
+            "file": "Ling-3.2-flash-Q4_K_M-00008-of-00008.gguf",
+            "size_bytes": 41943042048,
+            "sha256": "67b3ba0798d2e61da83b0bd1e798213f4ccf277276f76465b674c1625ce6ecf9"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1796,7 +2126,59 @@
         "files_count": 10,
         "direct_download_url": "https://huggingface.co/bartowski/Inkling-2-Small-GGUF/resolve/main/Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf",
         "size_gb": 368.98,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf",
+            "size_bytes": 37609395392,
+            "sha256": "005a3e3ca3d5e088eb7ab20a081630ea0618a90d23edd1cccaf3e1b37e2219ad"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00002-of-00010.gguf",
+            "size_bytes": 36865455616,
+            "sha256": "ac9bbdb26267639aaa13d1bf59be7ff37bb8881f6502020b91642b838bfc0bc6"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00003-of-00010.gguf",
+            "size_bytes": 35525099520,
+            "sha256": "674c85a7c27f2988513796904853e75be1c225263f9ab84ce92d669725426cfa"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00004-of-00010.gguf",
+            "size_bytes": 37509543680,
+            "sha256": "699af3f172063123b1d4fd5e05e3c1b4f593f150c800e248d081db3c6b4dd185"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00005-of-00010.gguf",
+            "size_bytes": 35471111936,
+            "sha256": "24797b08bc8075722813183613ad927f37caba1f4ef8a264fcfc107b73b33c2d"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00006-of-00010.gguf",
+            "size_bytes": 39653240288,
+            "sha256": "98f55c574d412c1fda6b23d3bdc9474ea48ca0ebcd06da705b52766f1cc0e8f5"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00007-of-00010.gguf",
+            "size_bytes": 37260564096,
+            "sha256": "caacd6191c83e0107c7428678454bf5c8569ec7a2063edf842bda94251153745"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00008-of-00010.gguf",
+            "size_bytes": 39165769472,
+            "sha256": "c8dc7b07d032181471f6f91121007cf33645305f62924f75d66e2440c2d52563"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00009-of-00010.gguf",
+            "size_bytes": 36865455712,
+            "sha256": "428cc903707008b977de9e1e5194fe41e29d0f12c95a50b8f7352ff08f9e0e2c"
+          },
+          {
+            "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00010-of-00010.gguf",
+            "size_bytes": 33055930784,
+            "sha256": "cd7b4656061e589fa7c53aaf945387c2fd70efbca21525638e978aa9f8895aea"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1901,7 +2283,59 @@
         "files_count": 10,
         "direct_download_url": "https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF/resolve/main/Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00001-of-00010.gguf",
         "size_gb": 357.97,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00001-of-00010.gguf",
+            "size_bytes": 39700125504,
+            "sha256": "7124aec82f9583bff95df8faec1dd08b2faf1538df0523cdcb76cb7a865ffbf4"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00002-of-00010.gguf",
+            "size_bytes": 38994002272,
+            "sha256": "0e37f887b93118e2e120de5c726dc6fe7f9ef7d90238ee0a771ec9c7821eb3a5"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00003-of-00010.gguf",
+            "size_bytes": 38583099840,
+            "sha256": "ae60561f52095f117e2ff571a403fb0184baf888dd5694185f63d648c6579005"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00004-of-00010.gguf",
+            "size_bytes": 39537959648,
+            "sha256": "4bd188f2b3a59bb2ca79139d8654ea8d0e58173a7142bf8285af57590408de4c"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00005-of-00010.gguf",
+            "size_bytes": 39546364736,
+            "sha256": "149f2338f8ef0cb73be0f27d649fe3b73b70be3e452de3c3bf76b049d6bfe6d7"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00006-of-00010.gguf",
+            "size_bytes": 39753363808,
+            "sha256": "84322dad2b0d38f2853c84a802c83e1df46faccb7fad6312981fff2cd50b2bbc"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00007-of-00010.gguf",
+            "size_bytes": 39385588288,
+            "sha256": "82b67f34117167941c686c7a6d0399f6e4fff9d4805af54dabdcf579a5169ec7"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00008-of-00010.gguf",
+            "size_bytes": 38996841248,
+            "sha256": "d527c308bd1bb55c2e9e3a3451278626228571431e1bcbece38f1b4a881d6bdd"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00009-of-00010.gguf",
+            "size_bytes": 38906151424,
+            "sha256": "1d69e7e17f048c62514508235650a97dfb70c6bee9e916e4a18f14438f2733a2"
+          },
+          {
+            "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00010-of-00010.gguf",
+            "size_bytes": 4566025088,
+            "sha256": "1ac84bfcf585b825099c0b1dbfb64f31989985acdd610dcbb2c53de382296a45"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2162,7 +2596,39 @@
         "files_count": 6,
         "direct_download_url": "https://huggingface.co/bartowski/GLM-5.3-Flash-BF16-GGUF/resolve/main/GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00001-of-00006.gguf",
         "size_gb": 200.83,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00001-of-00006.gguf",
+            "size_bytes": 38863994272,
+            "sha256": "117a0e308fbc31d68400f0496f0d47154c52d40814a6d3dedbc74893569d9188"
+          },
+          {
+            "file": "GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00002-of-00006.gguf",
+            "size_bytes": 38865904256,
+            "sha256": "37f2607a7c5f3a1b81d0fcbfbb47cf12e8c985027bf57ed8d4dda1d48a76fc95"
+          },
+          {
+            "file": "GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00003-of-00006.gguf",
+            "size_bytes": 39742424480,
+            "sha256": "443deb7819e92854bd62c35a3774b528796e5c3bb8a5a9b560f049ecd0bfdf81"
+          },
+          {
+            "file": "GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00004-of-00006.gguf",
+            "size_bytes": 39497771712,
+            "sha256": "1dc56cb4e72bfb8fb06487226ca1a6031cc8afc5c618ee0fbd58ba47f2575ee9"
+          },
+          {
+            "file": "GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00005-of-00006.gguf",
+            "size_bytes": 39727203328,
+            "sha256": "c7806b3ebe161e099f1b5e79d2b3a49de9d1e647cfe4867589b5d1003300cfec"
+          },
+          {
+            "file": "GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00006-of-00006.gguf",
+            "size_bytes": 4130935136,
+            "sha256": "1a0aacfd4345c2514a76cc88f8aff7ab827efba8670a54ed98eb053ddb41f28c"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2267,7 +2733,74 @@
         "files_count": 13,
         "direct_download_url": "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "size_gb": 634.8,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
+            "size_bytes": 49955069664,
+            "sha256": "7ddf5f2c1cd178a30e200476008893dbcb41075699eb72536f29a51316ed2704"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00002-of-00013.gguf",
+            "size_bytes": 49252350976,
+            "sha256": "5aca374510615a106c06791b1f0f1f1dd0baaf36b1715c0bc003b8ac4351c7ca"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00003-of-00013.gguf",
+            "size_bytes": 48304324800,
+            "sha256": "8b87eca7905e109ea357403c9f42552da8159e2846e4de3c317739f8f099822f"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00004-of-00013.gguf",
+            "size_bytes": 49438283744,
+            "sha256": "b4b6cdea02077fb260d873ab4a4842adaefcf0071bc11c705d079c4895cabf7f"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00005-of-00013.gguf",
+            "size_bytes": 49513536192,
+            "sha256": "6f5ad1f6dac44c1e48d07b5bbd677b35a4e56cd18de5b6773e3fae18a00a894e"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00006-of-00013.gguf",
+            "size_bytes": 49515486016,
+            "sha256": "12c47252bc855c8b4f96250a64df69b4662b875d9df04bbe09c19479acb55f18"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00007-of-00013.gguf",
+            "size_bytes": 49437732704,
+            "sha256": "aedecba4c8d3483456705c4508afdd1b54e1f9a1ffa18c7f6f813878c3b28f39"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00008-of-00013.gguf",
+            "size_bytes": 49525303680,
+            "sha256": "9d2944dcf69d97711c7e5b975c1029d36546a97a8fd914c351f5b295ed9d9264"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00009-of-00013.gguf",
+            "size_bytes": 49498403616,
+            "sha256": "baa5208ec350cd55218153fe6a79f61b6b1e819e74a4cbdcd8aeaae3b8371854"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00010-of-00013.gguf",
+            "size_bytes": 49451271840,
+            "sha256": "e50c51e896cd9ad00c3dec3a024474b7309fa4557a7fd88deb807558147c1982"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00011-of-00013.gguf",
+            "size_bytes": 49510543936,
+            "sha256": "eb57aad334c74cd94095f10af79d84ad6487465b826d0b52ce215fa60afdfce4"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00012-of-00013.gguf",
+            "size_bytes": 47720826208,
+            "sha256": "a9a6bf8a185f5b95572744f20789ff7879d3231d18864691384eb8a6d4527b7a"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00013-of-00013.gguf",
+            "size_bytes": 43679111232,
+            "sha256": "ae1c358b93e9de7a2b3a1bdb517bd10ae362c87adb66430017583479adea6df7"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2320,7 +2853,29 @@
         "files_count": 4,
         "direct_download_url": "https://huggingface.co/vultr/Muse-Spark-Open-816B-A42B-GGUF/resolve/main/Muse-Spark-Open-816B-A42B-Q4_K_M-00001-of-00004.gguf",
         "size_gb": 549.04,
-        "source": "community"
+        "source": "community",
+        "files_sha256": [
+          {
+            "file": "Muse-Spark-Open-816B-A42B-Q4_K_M-00001-of-00004.gguf",
+            "size_bytes": 148271964352,
+            "sha256": "27676fd31233f4382ebd2310bff3c8d9fd05706b855c84a9e6a01aceea20b074"
+          },
+          {
+            "file": "Muse-Spark-Open-816B-A42B-Q4_K_M-00002-of-00004.gguf",
+            "size_bytes": 148958005312,
+            "sha256": "096861e544caa96b8eca6fc89ae4415e2fd2a8e04f4dd13df055c41aa82f1372"
+          },
+          {
+            "file": "Muse-Spark-Open-816B-A42B-Q4_K_M-00003-of-00004.gguf",
+            "size_bytes": 149119752896,
+            "sha256": "8afd79424f3de151dc342665ba5e12f1bbac7d514c022e8d6fa542e5dafc0e58"
+          },
+          {
+            "file": "Muse-Spark-Open-816B-A42B-Q4_K_M-00004-of-00004.gguf",
+            "size_bytes": 102685669312,
+            "sha256": "9c0e5a5e3b5ebd8b8fe72b7c618bed945f354fcd75578e1d105699f9a0b4ec5e"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2373,7 +2928,19 @@
         "files_count": 2,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 35.18,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "size_bytes": 23664328800,
+            "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+          },
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "size_bytes": 11520258240,
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2426,7 +2993,34 @@
         "files_count": 5,
         "direct_download_url": "https://huggingface.co/bartowski/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00001-of-00005.gguf",
         "size_gb": 141.9,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00001-of-00005.gguf",
+            "size_bytes": 400008192,
+            "sha256": "25dc6944605270889c39c6ad0e2655c2242d3744e6d72eae31ebd40982c19640"
+          },
+          {
+            "file": "Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00002-of-00005.gguf",
+            "size_bytes": 43560423648,
+            "sha256": "f29d21fa903d6031f5542138bc4e092661fa839174e09e13cc6ebe7beffee0e6"
+          },
+          {
+            "file": "Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00003-of-00005.gguf",
+            "size_bytes": 39366088768,
+            "sha256": "121e706e184ef64fdce4eedbeac7ab376d23d74c3687d768655ea5a2efa9d950"
+          },
+          {
+            "file": "Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00004-of-00005.gguf",
+            "size_bytes": 39606161728,
+            "sha256": "eac5be6c1c03f467161f13f7fb57a9c2f4a3e34289af57d3ce58138952179fe3"
+          },
+          {
+            "file": "Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00005-of-00005.gguf",
+            "size_bytes": 18969022368,
+            "sha256": "83d10b0285c640c1c58533796897b3eb432c2ab3c515d863754e3198a9cf4ace"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2479,7 +3073,24 @@
         "files_count": 3,
         "direct_download_url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf",
         "size_gb": 80.39,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf",
+            "size_bytes": 39487785152,
+            "sha256": "ff8db6ab125f99429e8b71b2deea8e7f874665bc0ac1d2f433bae0e26d645106"
+          },
+          {
+            "file": "Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00002-of-00003.gguf",
+            "size_bytes": 39759067840,
+            "sha256": "eb9d2589ed048177effddf9e81e8cdd396626f826871c269e610692b094bf1f5"
+          },
+          {
+            "file": "Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00003-of-00003.gguf",
+            "size_bytes": 1147331328,
+            "sha256": "a23be9904fc1186cd025801a6ac3877e5a478a93b2d743b4b5040308c6b7774f"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2584,7 +3195,74 @@
         "files_count": 13,
         "direct_download_url": "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "size_gb": 634.8,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
+            "size_bytes": 49955069664,
+            "sha256": "7ddf5f2c1cd178a30e200476008893dbcb41075699eb72536f29a51316ed2704"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00002-of-00013.gguf",
+            "size_bytes": 49252350976,
+            "sha256": "5aca374510615a106c06791b1f0f1f1dd0baaf36b1715c0bc003b8ac4351c7ca"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00003-of-00013.gguf",
+            "size_bytes": 48304324800,
+            "sha256": "8b87eca7905e109ea357403c9f42552da8159e2846e4de3c317739f8f099822f"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00004-of-00013.gguf",
+            "size_bytes": 49438283744,
+            "sha256": "b4b6cdea02077fb260d873ab4a4842adaefcf0071bc11c705d079c4895cabf7f"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00005-of-00013.gguf",
+            "size_bytes": 49513536192,
+            "sha256": "6f5ad1f6dac44c1e48d07b5bbd677b35a4e56cd18de5b6773e3fae18a00a894e"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00006-of-00013.gguf",
+            "size_bytes": 49515486016,
+            "sha256": "12c47252bc855c8b4f96250a64df69b4662b875d9df04bbe09c19479acb55f18"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00007-of-00013.gguf",
+            "size_bytes": 49437732704,
+            "sha256": "aedecba4c8d3483456705c4508afdd1b54e1f9a1ffa18c7f6f813878c3b28f39"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00008-of-00013.gguf",
+            "size_bytes": 49525303680,
+            "sha256": "9d2944dcf69d97711c7e5b975c1029d36546a97a8fd914c351f5b295ed9d9264"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00009-of-00013.gguf",
+            "size_bytes": 49498403616,
+            "sha256": "baa5208ec350cd55218153fe6a79f61b6b1e819e74a4cbdcd8aeaae3b8371854"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00010-of-00013.gguf",
+            "size_bytes": 49451271840,
+            "sha256": "e50c51e896cd9ad00c3dec3a024474b7309fa4557a7fd88deb807558147c1982"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00011-of-00013.gguf",
+            "size_bytes": 49510543936,
+            "sha256": "eb57aad334c74cd94095f10af79d84ad6487465b826d0b52ce215fa60afdfce4"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00012-of-00013.gguf",
+            "size_bytes": 47720826208,
+            "sha256": "a9a6bf8a185f5b95572744f20789ff7879d3231d18864691384eb8a6d4527b7a"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00013-of-00013.gguf",
+            "size_bytes": 43679111232,
+            "sha256": "ae1c358b93e9de7a2b3a1bdb517bd10ae362c87adb66430017583479adea6df7"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2689,7 +3367,19 @@
         "files_count": 2,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 35.18,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "size_bytes": 23664328800,
+            "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+          },
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "size_bytes": 11520258240,
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2742,7 +3432,19 @@
         "files_count": 2,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 35.18,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "size_bytes": 23664328800,
+            "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+          },
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "size_bytes": 11520258240,
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2847,7 +3549,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF/resolve/main/Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf",
         "size_gb": 20.79,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf",
+            "size_bytes": 20788825216,
+            "sha256": "2cef79855ca47ee6571e166db32a07089e34f3cf78e0397b262d124ddb814c37"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2900,7 +3609,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-Q4_K_M.gguf",
         "size_gb": 16.61,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+            "size_bytes": 16610544608,
+            "sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2953,7 +3669,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "size_gb": 16.56,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+            "size_bytes": 16564259744,
+            "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3006,7 +3729,44 @@
         "files_count": 7,
         "direct_download_url": "https://huggingface.co/unsloth/MiniMax-M3-GGUF/resolve/main/UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00001-of-00007.gguf",
         "size_gb": 264.93,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00001-of-00007.gguf",
+            "size_bytes": 904848768,
+            "sha256": "f03033e381869877d82521a6a32da7e25bb4522e2779594fbec182068693fb1c"
+          },
+          {
+            "file": "UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00002-of-00007.gguf",
+            "size_bytes": 49049569184,
+            "sha256": "b12d8b535a0c780fe8e8997848f605b80d8116bf213754b7a0d6b6148a231d7b"
+          },
+          {
+            "file": "UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00003-of-00007.gguf",
+            "size_bytes": 49980655104,
+            "sha256": "5df24493ea4bac7f20fcef4d6eb9df38a4274046d9e84f6c4d2a393f022aaa6c"
+          },
+          {
+            "file": "UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00004-of-00007.gguf",
+            "size_bytes": 48755420608,
+            "sha256": "6ac1e2a497109869f57467cafda8d1493e2098c60e0912795fbd6a57eb51b35c"
+          },
+          {
+            "file": "UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00005-of-00007.gguf",
+            "size_bytes": 48732196096,
+            "sha256": "a82fc7c3cee19dbe040ee9135d5b1b2d54d79441b6acfc1e956512af452d6b83"
+          },
+          {
+            "file": "UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00006-of-00007.gguf",
+            "size_bytes": 48754240896,
+            "sha256": "8a37df7f6bd59723846b58cd63f891da493340dbb9ec2bbf57e5f36ec617cd75"
+          },
+          {
+            "file": "UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00007-of-00007.gguf",
+            "size_bytes": 18751471744,
+            "sha256": "b4e372acd5acbf57ad26891a088226ec90b5650a908925f01ae82848d45ca9c3"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3111,7 +3871,44 @@
         "files_count": 7,
         "direct_download_url": "https://huggingface.co/bartowski/K2-Horizon-375B-A23B-GGUF/resolve/main/K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf",
         "size_gb": 237.8,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf",
+            "size_bytes": 39901408224,
+            "sha256": "a855093e22dbbfac1913218aae43060698de59ead50fefb0a7e861674e584b22"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00002-of-00007.gguf",
+            "size_bytes": 39416847392,
+            "sha256": "dc83735885f071070b57def78e9d97daff1d22ffd2b52aa078c5c0aaafd3084c"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00003-of-00007.gguf",
+            "size_bytes": 39502227232,
+            "sha256": "03e5c52732bcce2dc4569469ba020dd51268d3e6bbadd2b1d2546e0f6a691a46"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00004-of-00007.gguf",
+            "size_bytes": 39506970528,
+            "sha256": "e7b5f2baf8b89797570495627bacbc9fefeeceb2e6c35d086aeed77119cee0cf"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00005-of-00007.gguf",
+            "size_bytes": 38592496032,
+            "sha256": "22e14c929890958b5d0ab2def28f0d5b74e8120b17003cfdd0865a54e3426286"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00006-of-00007.gguf",
+            "size_bytes": 38619307200,
+            "sha256": "3ffa7d90573f793e0c35221a047649ea96782d2638c8d9f446413ffc61a682d2"
+          },
+          {
+            "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00007-of-00007.gguf",
+            "size_bytes": 2257748224,
+            "sha256": "14a5c43e0e293f72b60df8fdfa391a98a393657e2b4dc299ac9862b8208cee72"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3164,7 +3961,54 @@
         "files_count": 9,
         "direct_download_url": "https://huggingface.co/bartowski/Beam-1.0-501B-A23B-GGUF/resolve/main/Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf",
         "size_gb": 314.53,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf",
+            "size_bytes": 37789672064,
+            "sha256": "6afaf7dc2c498caed833db889dd28a79da85551a913b8bd9ce5f0fa78405c0e1"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00002-of-00009.gguf",
+            "size_bytes": 37546000544,
+            "sha256": "bf01ab0c235c2659c0e32efb5aae789cd7796957ec66e7c6a6e45ca75cb51def"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00003-of-00009.gguf",
+            "size_bytes": 39425722816,
+            "sha256": "1016360034f8c265a6fdab4b77c02eac48a58b2945c5a48507f279bf97df8010"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00004-of-00009.gguf",
+            "size_bytes": 38565911104,
+            "sha256": "659977a36f4ad7e6f16849ad123639552d4210742bde359f2ebe1f01beb65261"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00005-of-00009.gguf",
+            "size_bytes": 38454435488,
+            "sha256": "b6704cd952005425648ac15ab3fc7e0b28c03d1acc530da298ba769253e7d004"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00006-of-00009.gguf",
+            "size_bytes": 39425722816,
+            "sha256": "b24e682dcd5d902007cfa789f601467687d1bc29bc79912660680c416d6ce685"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00007-of-00009.gguf",
+            "size_bytes": 39419104672,
+            "sha256": "3ad228fcbdbe47be3e70227b0f46dc97ddb5ffb25940f4642b1af0563e0a5e7b"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00008-of-00009.gguf",
+            "size_bytes": 36771450272,
+            "sha256": "e26d2a0976655708d7fa43283c3437c3558aad8d2e18777b7b89d49b3686b10d"
+          },
+          {
+            "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00009-of-00009.gguf",
+            "size_bytes": 7135621632,
+            "sha256": "60f42710e9e72dbac20f004ac601220932f04876b054b8fa6b42b315e7fb9b8e"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3217,7 +4061,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "size_gb": 16.56,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+            "size_bytes": 16564259744,
+            "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3322,7 +4173,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "size_gb": 16.56,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+            "size_bytes": 16564259744,
+            "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3375,7 +4233,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf",
         "size_gb": 2.79,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "Nanbeige4.3-3B-Q4_K_M.gguf",
+            "size_bytes": 2793675360,
+            "sha256": "13e6af49c47760a4f05cb438ca6d0828ff351f937e9f3fd78ae87a54b23c67d8"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3428,7 +4293,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-32B-GGUF/resolve/main/K2-Horizon-32B-Q4_K_M.gguf",
         "size_gb": 21.08,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "K2-Horizon-32B-Q4_K_M.gguf",
+            "size_bytes": 21075778656,
+            "sha256": "a7736a63cdf2b90a27a7b7920ae7d3bf2d2db1b411ac659411729d7447d066c8"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3481,7 +4353,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/main/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
         "size_gb": 22.37,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
+            "size_bytes": 22368011616,
+            "sha256": "513dd78590ac29135a7cea5a99865d57d65291b1f857a8904fb9b1878d4f4cbd"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3534,7 +4413,19 @@
         "files_count": 2,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 35.18,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "size_bytes": 23664328800,
+            "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+          },
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "size_bytes": 11520258240,
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3587,7 +4478,19 @@
         "files_count": 2,
         "direct_download_url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 70.1,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
+            "size_bytes": 39730340416,
+            "sha256": "7e8ccf2ec6290679294b6940aa1f4e3e93808f714879446db5086e7eee0fb214"
+          },
+          {
+            "file": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00002-of-00002.gguf",
+            "size_bytes": 30372951904,
+            "sha256": "6d256028e7feebe04bdf2d3bb423cc2528f060d2334f021917d2b4d73628ed02"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3640,7 +4543,34 @@
         "files_count": 5,
         "direct_download_url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
         "size_gb": 162.54,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
+            "size_bytes": 12986592,
+            "sha256": "a51ac3f439198f2817219edd582be4b600c273be24e78cbd58ebff982d9f007e"
+          },
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00002-of-00005.gguf",
+            "size_bytes": 48810843872,
+            "sha256": "3dccdd473cc3a191e6028f6105b01831ed3a8dc30ec4e02679f9e0c2ccb59671"
+          },
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00003-of-00005.gguf",
+            "size_bytes": 49237390240,
+            "sha256": "1a7edf29bda1d278b4668e1a082d7db634b845a53ea58c918a8cea1f9006c21c"
+          },
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00004-of-00005.gguf",
+            "size_bytes": 49458817088,
+            "sha256": "376f67568438da96b10566730e8a9e17e3f665ab1b9d82eba48ec33708b172f7"
+          },
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00005-of-00005.gguf",
+            "size_bytes": 15017569600,
+            "sha256": "e34364af0d04d2d295bc374f1a4fa80002e4277db1bcf4b56240dbd443ac21d3"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3797,7 +4727,54 @@
         "files_count": 9,
         "direct_download_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF/resolve/main/UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00001-of-00009.gguf",
         "size_gb": 359.23,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00001-of-00009.gguf",
+            "size_bytes": 7872128,
+            "sha256": "bb1758a8954a30bc025eb390dab77ff06b189886c9c04e8c56e7f476a89cae22"
+          },
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00002-of-00009.gguf",
+            "size_bytes": 47103970144,
+            "sha256": "9b7ea9d133d478135e3a8c103ee11166582efc4512655e494282cb2f090db4b7"
+          },
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00003-of-00009.gguf",
+            "size_bytes": 48319354080,
+            "sha256": "9c6259d5a531a79f8c473547a7feb8f7249dc1df8d6bef96766e4bc4add76a87"
+          },
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00004-of-00009.gguf",
+            "size_bytes": 48191310752,
+            "sha256": "1d6d7c4cef65e30cc270b55a0c44ca1166d3ec1e18e11ad250ec5f6cca7522b6"
+          },
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00005-of-00009.gguf",
+            "size_bytes": 48466449920,
+            "sha256": "93ce1c860ecf65a9badd6ac77e75be94d357925d0792b4631ab5d476c60317d8"
+          },
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00006-of-00009.gguf",
+            "size_bytes": 48191310752,
+            "sha256": "d0b6ac173d3505ca29c560c962ac740880bd55c2282e01076849a2b48a2077b3"
+          },
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00007-of-00009.gguf",
+            "size_bytes": 48319354080,
+            "sha256": "5137d12e1eb144d53ea23fc8b6ba8a40578d3bce799c5dcfe8a313fa43784563"
+          },
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00008-of-00009.gguf",
+            "size_bytes": 48191310784,
+            "sha256": "0e3db252285e932c526732a41b6be63ed7cbc255f4b24b9992759c8ee6c0a370"
+          },
+          {
+            "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00009-of-00009.gguf",
+            "size_bytes": 22434509600,
+            "sha256": "12582db73de809f440f3ae02c508d5ee93dc642cbb1b6daeac56eb7564c327ec"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3902,7 +4879,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
         "size_gb": 9.12,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+            "size_bytes": 9115883936,
+            "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3955,7 +4939,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-7B-GGUF/resolve/main/K2-Horizon-7B-Q4_K_M.gguf",
         "size_gb": 5.59,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "K2-Horizon-7B-Q4_K_M.gguf",
+            "size_bytes": 5592217984,
+            "sha256": "eb89c15a0ae9712be2ee462bf43802de14200f20f93b73da6eb68c2ebdd28e4e"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4008,7 +4999,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "size_gb": 16.56,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+            "size_bytes": 16564259744,
+            "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4061,7 +5059,34 @@
         "files_count": 5,
         "direct_download_url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
         "size_gb": 162.54,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
+            "size_bytes": 12986592,
+            "sha256": "a51ac3f439198f2817219edd582be4b600c273be24e78cbd58ebff982d9f007e"
+          },
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00002-of-00005.gguf",
+            "size_bytes": 48810843872,
+            "sha256": "3dccdd473cc3a191e6028f6105b01831ed3a8dc30ec4e02679f9e0c2ccb59671"
+          },
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00003-of-00005.gguf",
+            "size_bytes": 49237390240,
+            "sha256": "1a7edf29bda1d278b4668e1a082d7db634b845a53ea58c918a8cea1f9006c21c"
+          },
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00004-of-00005.gguf",
+            "size_bytes": 49458817088,
+            "sha256": "376f67568438da96b10566730e8a9e17e3f665ab1b9d82eba48ec33708b172f7"
+          },
+          {
+            "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00005-of-00005.gguf",
+            "size_bytes": 15017569600,
+            "sha256": "e34364af0d04d2d295bc374f1a4fa80002e4277db1bcf4b56240dbd443ac21d3"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4166,7 +5191,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf",
         "size_gb": 3.16,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "K2-Horizon-4B-Q4_K_M.gguf",
+            "size_bytes": 3156598144,
+            "sha256": "07773aed93890d4f5d08b421430000d5c8d73cefc74fbdc32e67d820f23207b2"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4271,7 +5303,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
         "size_gb": 16.76,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
+            "size_bytes": 16756683904,
+            "sha256": "4cc57c0f51040a226e5a72cc47b7613f7772950e460a665f7083de89f183f60e"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4324,7 +5363,54 @@
         "files_count": 9,
         "direct_download_url": "https://huggingface.co/DevQuasar/CohereLabs.command-a-plus-05-2026-bf16-GGUF-EXPERIMENTAL/resolve/main/CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00001-of-00009.gguf",
         "size_gb": 132.27,
-        "source": "community"
+        "source": "community",
+        "files_sha256": [
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00001-of-00009.gguf",
+            "size_bytes": 15963676576,
+            "sha256": "0da0b39a671c13fc98bc8ace3ca4bca760ab057fd96702715e51654a3483dfab"
+          },
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00002-of-00009.gguf",
+            "size_bytes": 15849852064,
+            "sha256": "74e296c86d93d35a72c33baec6ff2e4d9195a20d96e6e9f45b7e04d97ac5d36d"
+          },
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00003-of-00009.gguf",
+            "size_bytes": 15849852096,
+            "sha256": "a2cc4a486dbb54a9e2bece2550735c78c6927b13af93a3dfb71d98dfaaf7849d"
+          },
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00004-of-00009.gguf",
+            "size_bytes": 14605225024,
+            "sha256": "065ea40456911e4035a8633a34d068cd164b23775a50c65c2ee1eb48fffe8a4e"
+          },
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00005-of-00009.gguf",
+            "size_bytes": 15094860576,
+            "sha256": "c6d57283e625d4c618589ad8cc1a45cfe51e95c9f73cde0ef7cd3f02c1540caa"
+          },
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00006-of-00009.gguf",
+            "size_bytes": 15849852128,
+            "sha256": "0233a3870fd58d69cdbfa72658d2c4328f1ac791360a91fd1c704ba20e1307d0"
+          },
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00007-of-00009.gguf",
+            "size_bytes": 15849852128,
+            "sha256": "d06f0ebbeea1f2afee68e07b0e7600263ab8a50b21059480597b8323a58c9398"
+          },
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00008-of-00009.gguf",
+            "size_bytes": 14501481344,
+            "sha256": "483a2dad2809fbddaff0315b5e0bc407bf8c2118cc32c8d54b92ec196c44481f"
+          },
+          {
+            "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00009-of-00009.gguf",
+            "size_bytes": 8701658496,
+            "sha256": "35a0d547cfda1ad9485fd56488f11196fa039395d2c5ddf0f329d2abbb2dafec"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4377,7 +5463,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf",
         "size_gb": 1.1,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "LFM3-1.7B-Q4_K_M.gguf",
+            "size_bytes": 1099627808,
+            "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": true,
@@ -4430,7 +5523,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf",
         "size_gb": 25.27,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf",
+            "size_bytes": 25266255936,
+            "sha256": "edcb5d4650796ed2fb412498de6f83b585862312c747ddb74f0ea04b22206181"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4483,7 +5583,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf",
         "size_gb": 4.98,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "gemma-4-E4B-it-Q4_K_M.gguf",
+            "size_bytes": 4977171584,
+            "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4536,7 +5643,24 @@
         "files_count": 3,
         "direct_download_url": "https://huggingface.co/unsloth/Mistral-Medium-3.5-128B-GGUF/resolve/main/Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00001-of-00003.gguf",
         "size_gb": 74.9,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00001-of-00003.gguf",
+            "size_bytes": 7875456,
+            "sha256": "94bf2dd90d80f41b1dfb1f94b569d11fd78fd302a79ae9fdf828f8082d1dfeaa"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00002-of-00003.gguf",
+            "size_bytes": 49927945056,
+            "sha256": "8396392f4b9eafac69e59355b569b6603f42d103505988e26939db7f5bfecb95"
+          },
+          {
+            "file": "Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00003-of-00003.gguf",
+            "size_bytes": 24961318624,
+            "sha256": "3f4ddc0284d522e6f1a020eaa731eaf851d6708a26431773de7bba504227c2e5"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4589,7 +5713,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_K_M.gguf",
         "size_gb": 18.32,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "gemma-4-31B-it-Q4_K_M.gguf",
+            "size_bytes": 18323733440,
+            "sha256": "38bd64c852c4b460434cc7162fa9bdcf242faf86502581a754cb72956bb17f84"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4642,7 +5773,24 @@
         "files_count": 3,
         "direct_download_url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
         "size_gb": 73.76,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+            "size_bytes": 7875616,
+            "sha256": "fd3cc46082e4e64eb623eea4611b02583d1de4c20a59411bf1820925d5117dfe"
+          },
+          {
+            "file": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00002-of-00003.gguf",
+            "size_bytes": 49299298464,
+            "sha256": "f357d8dc029824fa4515ae60d7a8b7e108546763614f16c00a1b4ea0cd94145c"
+          },
+          {
+            "file": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00003-of-00003.gguf",
+            "size_bytes": 24456006464,
+            "sha256": "9dc960d67fb1ef23029d24878b4cf6c63b743ab26cf9137402549591bd770c50"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4695,7 +5843,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
         "size_gb": 16.95,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+            "size_bytes": 16947541728,
+            "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4748,7 +5903,19 @@
         "files_count": 2,
         "direct_download_url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 62.77,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
+            "size_bytes": 49630904192,
+            "sha256": "b1d7474caa92717b8a7f75e3c1d1006eb40f3bd3591522e5a2b095f36b12757d"
+          },
+          {
+            "file": "Q4_K_M/gpt-oss-120b-Q4_K_M-00002-of-00002.gguf",
+            "size_bytes": 13137819360,
+            "sha256": "b7cc4f7dd8dfd252900d79ab462abc0ad4bf06e4bcf0e59e491b6625bfee36e6"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4801,7 +5968,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_M.gguf",
         "size_gb": 19.2,
-        "source": "trusted_quantizer"
+        "source": "trusted_quantizer",
+        "files_sha256": [
+          {
+            "file": "North-Mini-Code-1.0-UD-Q4_K_M.gguf",
+            "size_bytes": 19203186784,
+            "sha256": "d59f4cb3abec1bd3e5e185b99cdd811e3be3402cbc2bab8223081a460d5724bf"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4854,7 +6028,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf",
         "size_gb": 0.67,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "K2-Horizon-1B-Q4_K_M.gguf",
+            "size_bytes": 666184064,
+            "sha256": "78bff592aeba235c767c93a0bda5870d5a4a8dca21c2a2d502930dd3078c79f2"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": true,
@@ -4907,7 +6088,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
         "size_gb": 2.84,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+            "size_bytes": 2837072864,
+            "sha256": "be5d9a656a51922f24f1f09a759cebb694e1f5d9728bf0ef9f8c972c5a0b5ef2"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": false,
@@ -4960,7 +6148,14 @@
         "files_count": 1,
         "direct_download_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf",
         "size_gb": 1.1,
-        "source": "official"
+        "source": "official",
+        "files_sha256": [
+          {
+            "file": "LFM3-VL-2B-Q4_K_M.gguf",
+            "size_bytes": 1099627808,
+            "sha256": "56dac2e192ff0d9ab8507f4f1aeb4aed0463449bbbefaac79497f041c95f21eb"
+          }
+        ]
       },
       "device_fits": {
         "ram_4gb": true,
