@@ -4,19 +4,19 @@
 
 Interactive sortable table (GitHub Pages): https://dnislno.github.io/llm-open/
 
-Instructions for agents: AGENTS.md — fetch data/models.json first; filter by license, local runnability, then cost/time per task (not price per token alone); confirm with user before large downloads; resolve filenames from the Hugging Face API, never guess them.
+Instructions for agents: AGENTS.md - fetch data/models.json first; filter by license, local runnability, then cost/time per task (not price per token alone); confirm with user before large downloads; resolve filenames from the Hugging Face API, never guess them.
 
 ## Registry
 
-- [Models (JSON, source of truth)](data/models.json): curated `models` (intelligence index, license & commercial-use flag, total/active parameters, context window, modalities, official Hugging Face weights URL, download command, runnable-locally class, per-use-case recommendations) PLUS complete scored `aa_snapshot`: all 68 variants from the Artificial Analysis open-source table that have an Intelligence Index score (343 unscored variants excluded by policy), each with creator, release date, score/progress index, parameters, context, AA endpoint time/speed, estimated minimum RAM for Q4 offline use, smallest fitting RAM tier (4/8/16/32/64/128/192 GB or server/cluster), device fits (Android 6 GB, laptop 8 GB CPU, GPU 8 GB VRAM, H100 80 GB, B200 192 GB), direct GGUF Q4_K_M download link when verified, and official Hugging Face weights link; summary.best_per_tier = highest-intelligence model per RAM/GPU tier; deployment_class per model = easiest device that runs it (phone 6GB / CPU laptop-PC / gaming GPU ≤24GB / 1xH100 / 1xB200 / cluster); availability_by_minimum_hardware = separate cumulative ranked tables per minimum hardware (a model appears in every stronger table) — so no scored open-weights model is missed by default-filter subsets. Offline-first: pricing/API-cost fields are intentionally omitted.
+- [Models (JSON, source of truth)](data/models.json): curated `models` (intelligence index, license & commercial-use flag, total/active parameters, context window, modalities, official Hugging Face weights URL, download command, runnable-locally class, per-use-case recommendations) PLUS complete scored `aa_snapshot`: all 68 variants from the Artificial Analysis open-source table that have an Intelligence Index score (343 unscored variants excluded by policy), each with creator, release date, score/progress index, parameters, context, AA endpoint time/speed, estimated minimum RAM for Q4 offline use, smallest fitting RAM tier (4/8/16/32/64/128/192 GB or server/cluster), device fits (Android 6 GB, laptop 8 GB CPU, GPU 8 GB VRAM, H100 80 GB, B200 192 GB), direct GGUF Q4_K_M download link when verified, and official Hugging Face weights link; summary.best_per_tier = highest-intelligence model per RAM/GPU tier; deployment_class per model = easiest device that runs it (phone 6GB / CPU laptop-PC / gaming GPU ≤24GB / 1xH100 / 1xB200 / cluster); availability_by_minimum_hardware = separate cumulative ranked tables per minimum hardware (a model appears in every stronger table) - so no scored open-weights model is missed by default-filter subsets. Offline-first: pricing/API-cost fields are intentionally omitted.
 - [README](README.md): human-readable English summary and contextual recommendation table.
-- [README.zh-CN.md](README.zh-CN.md): full Chinese （简体中文） translation of the README — same comparison table, per-model download links/commands, licenses, and FAQ in Chinese.
+- [README.zh-CN.md](README.zh-CN.md): full Chinese （简体中文） translation of the README - same comparison table, per-model download links/commands, licenses, and FAQ in Chinese.
 - [AGENTS.md](AGENTS.md): step-by-step resolution and download procedure for AI agents.
 
 ## Default resolutions
 
 - Best per device (offline): phone Nanbeige4.3-3B (15) · CPU laptop/PC K2 Horizon 7B (11) · gaming GPU Inkling 2 Mini (20) · 1xH100 Qwen4 35B A3B (25) · 1xB200 ERNIE 5.5 Flash Preview (31) · cluster Kimi K3.1 Pro (47). DeepSeek V4.1 Flash 1017 is cluster-class only, not the offline default.
-- Maximum intelligence: Kimi K3.1 Pro (47, restricted license, 2.8T params — server/cluster in practice).
+- Maximum intelligence: Kimi K3.1 Pro (47, restricted license, 2.8T params - server/cluster in practice).
 - Local download, single-GPU class: Qwen4 35B A3B quantized (Apache 2.0, 35B total / 3B active, intelligence 25).
 
 ## Sources

@@ -7,7 +7,7 @@
     "benchmark": "Artificial Analysis Intelligence Index v5.0.2",
     "url": "https://artificialanalysis.ai/models/open-source",
     "audit": {
-      "method": "Complete table audit of the AA open-source page (411 variants), parsed programmatically 2026-12-11. Offline-first policy (schema v3): only variants WITH an Intelligence Index score are included (68); 343 unscored variants are excluded. Pricing fields are intentionally omitted — models are downloaded and run offline, so binding constraints are intelligence, size, context, licence, and download size. Time/speed are AA endpoint measurements, not local guarantees.",
+      "method": "Complete table audit of the AA open-source page (411 variants), parsed programmatically 2026-12-11. Offline-first policy (schema v3): only variants WITH an Intelligence Index score are included (68); 343 unscored variants are excluded. Pricing fields are intentionally omitted - models are downloaded and run offline, so binding constraints are intelligence, size, context, licence, and download size. Time/speed are AA endpoint measurements, not local guarantees.",
       "aa_table_rows_on_source_page": 411,
       "included_scored_variants": 68,
       "excluded_unscored_variants": 343,
@@ -15,7 +15,7 @@
     }
   },
   "how_to_use": {
-    "agents": "Read AGENTS.md. This registry is OFFLINE-FIRST and SCORED-ONLY: 'models' = curated recommendations with verified licences/benchmarks (prefer these); 'aa_snapshot' = the 68 AA open-source variants that have an Intelligence Index score (343 unscored variants from the AA table are excluded by policy). Pricing/API-cost fields are intentionally omitted because models are downloaded and run offline: filter by licence, then hardware_min flags (android_6gb_ram_q4 / laptop_8gb_ram_cpu_q4 / min_ram_gb_q4_estimate), then intelligence/task fit; prefer gguf_q4k_m.direct_download_url for offline installs when present. AA time_per_task_min/output_speed_tok_s are endpoint measurements, not local guarantees. Resolve filenames from https://huggingface.co/api/models/<repo>?blobs=true — never guess. Confirm with the user before large downloads.",
+    "agents": "Read AGENTS.md. This registry is OFFLINE-FIRST and SCORED-ONLY: 'models' = curated recommendations with verified licences/benchmarks (prefer these); 'aa_snapshot' = the 68 AA open-source variants that have an Intelligence Index score (343 unscored variants from the AA table are excluded by policy). Pricing/API-cost fields are intentionally omitted because models are downloaded and run offline: filter by licence, then hardware_min flags (android_6gb_ram_q4 / laptop_8gb_ram_cpu_q4 / min_ram_gb_q4_estimate), then intelligence/task fit; prefer gguf_q4k_m.direct_download_url for offline installs when present. AA time_per_task_min/output_speed_tok_s are endpoint measurements, not local guarantees. Resolve filenames from https://huggingface.co/api/models/<repo>?blobs=true - never guess. Confirm with the user before large downloads.",
     "free_kinds": {
       "free_download": "Weights are publicly downloadable.",
       "free_commercial": "commercial_use == allowed (MIT / Apache 2.0).",
@@ -155,7 +155,7 @@
     "deployment_classes": [
       {
         "class": "phone_6gb",
-        "label": "Phone — Android 6 GB RAM",
+        "label": "Phone - Android 6 GB RAM",
         "requirement": "GGUF weights ≤ 3.0 GB · small context (llama.cpp-class Android runtime)",
         "models": 5,
         "best_model": "Nanbeige4.3-3B",
@@ -164,7 +164,7 @@
       },
       {
         "class": "cpu_laptop_pc_no_gpu",
-        "label": "Laptop / PC — no GPU (CPU only)",
+        "label": "Laptop / PC - no GPU (CPU only)",
         "requirement": "No GPU needed · min RAM est. ≤ 16 GB (CPU inference; larger weights = slower)",
         "models": 4,
         "best_model": "K2 Horizon 7B",
@@ -173,7 +173,7 @@
       },
       {
         "class": "gaming_gpu_le_24gb",
-        "label": "Gaming GPU — single consumer card ≤ 24 GB VRAM",
+        "label": "Gaming GPU - single consumer card ≤ 24 GB VRAM",
         "requirement": "GGUF weights ≤ 22 GB · full GPU offload (e.g. RTX 4090 24 GB)",
         "models": 11,
         "best_model": "Inkling 2 Mini",
@@ -200,7 +200,7 @@
       },
       {
         "class": "cluster_multi_gpu",
-        "label": "Cluster — multi-GPU / server cluster",
+        "label": "Cluster - multi-GPU / server cluster",
         "requirement": "GGUF weights > 180 GB, or split across devices",
         "models": 31,
         "best_model": "Kimi K3.1 Pro",
@@ -210,7 +210,7 @@
     ],
     "available_by_minimum_hardware": {
       "phone": {
-        "label": "📱 Phone — Android 6 GB RAM (minimum)",
+        "label": "📱 Phone - Android 6 GB RAM (minimum)",
         "requirement": "GGUF ≤ 3.0 GB · small context",
         "count": 5,
         "best_model": "Nanbeige4.3-3B",
@@ -224,7 +224,7 @@
         ]
       },
       "cpu": {
-        "label": "💻 Laptop / PC — no GPU, CPU only (minimum)",
+        "label": "💻 Laptop / PC - no GPU, CPU only (minimum)",
         "requirement": "min RAM est. ≤ 16 GB · CPU inference",
         "count": 9,
         "best_model": "Nanbeige4.3-3B",
@@ -242,7 +242,7 @@
         ]
       },
       "gaming": {
-        "label": "🎮 Gaming GPU — single card ≤ 24 GB VRAM (minimum)",
+        "label": "🎮 Gaming GPU - single card ≤ 24 GB VRAM (minimum)",
         "requirement": "GGUF ≤ 22 GB · full offload",
         "count": 20,
         "best_model": "Inkling 2 Mini",
@@ -354,7 +354,7 @@
         ]
       },
       "cluster": {
-        "label": "☁️ Cluster — multi-GPU (minimum)",
+        "label": "☁️ Cluster - multi-GPU (minimum)",
         "requirement": "any model can run on a cluster; largest models require it",
         "count": 68,
         "best_model": "Kimi K3.1 Pro",
@@ -472,7 +472,7 @@
         "file_listing_api": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1017?blobs=true",
         "api_providers_note": "23+ providers listed by Artificial Analysis (DeepSeek, DeepInfra, Fireworks, Baseten, Together AI, ...)"
       },
-      "notes": "Cluster-class coding option only (552B total / 16B active, ~344 GB estimated Q4 footprint, no verified Q4_K_M GGUF found) — not the offline default; offline defaults are the #1 models of summary.deployment_classes (phone Nanbeige4.3-3B 15, CPU K2 Horizon 7B 11, gaming GPU Inkling 2 Mini 20, 1xH100 Qwen4 35B A3B 25, 1xB200 ERNIE 5.5 Flash 31, cluster Kimi K3.1 Pro 47). MIT licensed; verbose at Max effort (139k output tokens/task on AA endpoints).",
+      "notes": "Cluster-class coding option only (552B total / 16B active, ~344 GB estimated Q4 footprint, no verified Q4_K_M GGUF found) - not the offline default; offline defaults are the #1 models of summary.deployment_classes (phone Nanbeige4.3-3B 15, CPU K2 Horizon 7B 11, gaming GPU Inkling 2 Mini 20, 1xH100 Qwen4 35B A3B 25, 1xB200 ERNIE 5.5 Flash 31, cluster Kimi K3.1 Pro 47). MIT licensed; verbose at Max effort (139k output tokens/task on AA endpoints).",
       "release_date": "2026-10-17",
       "hardware_min": {
         "est_q4_weights_gb": 342.24,
@@ -770,7 +770,7 @@
         "download_command": "huggingface-cli download Amazon-FMR/Ergo --local-dir models/amazon-ergo",
         "file_listing_api": "https://huggingface.co/api/models/Amazon-FMR/Ergo?blobs=true"
       },
-      "notes": "Second-highest intelligence open model in this snapshot with the fastest time per task among large entries (7.0 min). Read the license at the source before commercial use — not yet classified here.",
+      "notes": "Second-highest intelligence open model in this snapshot with the fastest time per task among large entries (7.0 min). Read the license at the source before commercial use - not yet classified here.",
       "release_date": "2026-12-01",
       "hardware_min": {
         "est_q4_weights_gb": 682.0,
@@ -840,7 +840,7 @@
         "download_command": "huggingface-cli download tencent/Hy4 --local-dir models/tencent-hy4",
         "file_listing_api": "https://huggingface.co/api/models/tencent/Hy4?blobs=true"
       },
-      "notes": "Read the license at the source before commercial use — not yet classified here.",
+      "notes": "Read the license at the source before commercial use - not yet classified here.",
       "release_date": "2026-11-03",
       "hardware_min": {
         "est_q4_weights_gb": 467.29,
@@ -925,7 +925,7 @@
         },
         "api_providers_note": "Baidu API only (1 provider) listed by Artificial Analysis at snapshot time; self-host with vLLM (vLLM-ERNIE) or SGLang per the model card"
       },
-      "notes": "Preview is an intermediate post-training checkpoint (text in/text out, EN/ZH, 1,048,576 context). Default repo = blockwise FP8 + FP4 experts (~166 GB, needs FP4 kernels); FP8 repo ~302 GB; BF16 repo ~600 GB for fine-tuning. Apache 2.0 covers the Preview weights only — ERNIE 5.5 Flash Base carries a different licence. Vendor serving examples use trust-remote-code/custom kernels: inspect the code before running. Baidu-reported (not AA) Terminal-Bench 4.0 = 46.5, DeepSWE v1.1 = 71.2. AA endpoint time 14.1 min/task, 138k output tokens/task (verbose) — competitive intelligence in a similar size class to DeepSeek V4.1 Flash.",
+      "notes": "Preview is an intermediate post-training checkpoint (text in/text out, EN/ZH, 1,048,576 context). Default repo = blockwise FP8 + FP4 experts (~166 GB, needs FP4 kernels); FP8 repo ~302 GB; BF16 repo ~600 GB for fine-tuning. Apache 2.0 covers the Preview weights only - ERNIE 5.5 Flash Base carries a different licence. Vendor serving examples use trust-remote-code/custom kernels: inspect the code before running. Baidu-reported (not AA) Terminal-Bench 4.0 = 46.5, DeepSWE v1.1 = 71.2. AA endpoint time 14.1 min/task, 138k output tokens/task (verbose) - competitive intelligence in a similar size class to DeepSeek V4.1 Flash.",
       "release_date": "2026-11-23",
       "hardware_min": {
         "est_q4_weights_gb": 173.6,
@@ -999,7 +999,7 @@
         "file_listing_api": "https://huggingface.co/api/models/zai-org/GLM-5.3?blobs=true",
         "api_providers_note": "23 providers listed by Artificial Analysis (Z AI, Fireworks, DeepInfra, Baseten, Together AI, ...); GLM-5.3-Flash is a separate cheaper/smaller release (intelligence 28)"
       },
-      "notes": "Intelligence 32 ties DeepSeek V4.1 Flash, but it is deprecated (superseded by GLM-5.4 on AA), slow at Max effort on AA endpoints (23.5 min/task, 84 tok/s), text-only, and its custom licence restricts commercial use. Included for audit completeness — not a default recommendation.",
+      "notes": "Intelligence 32 ties DeepSeek V4.1 Flash, but it is deprecated (superseded by GLM-5.4 on AA), slow at Max effort on AA endpoints (23.5 min/task, 84 tok/s), text-only, and its custom licence restricts commercial use. Included for audit completeness - not a default recommendation.",
       "release_date": "2026-08-18",
       "hardware_min": {
         "est_q4_weights_gb": 466.86,
@@ -1069,7 +1069,7 @@
         "download_command": "huggingface-cli download thinkingmachines/Inkling-2-Small --local-dir models/inkling-2-small",
         "file_listing_api": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Small?blobs=true"
       },
-      "notes": "Read the license at the source before commercial use — not yet classified here.",
+      "notes": "Read the license at the source before commercial use - not yet classified here.",
       "release_date": "2026-11-05",
       "hardware_min": {
         "est_q4_weights_gb": 368.98,
@@ -1140,7 +1140,7 @@
         "download_command": "huggingface-cli download mistralai/Mistral-Large-4-1T-A52B --local-dir models/mistral-large-4",
         "file_listing_api": "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B?blobs=true"
       },
-      "notes": "Read the license at the source before commercial use — not yet classified here.",
+      "notes": "Read the license at the source before commercial use - not yet classified here.",
       "release_date": "2026-10-29",
       "hardware_min": {
         "est_q4_weights_gb": 634.8,
