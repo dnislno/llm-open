@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "registry": "llm-open",
   "updated_at": "2026-12-11",
   "source": {
@@ -21,7 +21,7 @@
       "free_commercial": "commercial_use == allowed (MIT / Apache 2.0).",
       "api_only_practical": "Weights exist but total size makes personal download/run unrealistic; use a provider API."
     },
-    "hardware_and_gguf": "hardware_min (per entry): est_q4_weights_gb = total_parameters_b × 0.62 (estimate; an actual GGUF size in gguf_q4k_m.size_gb supersedes it); min_ram_gb_q4_estimate = weights + ~1.5 GB runtime/KV at moderate context; android_6gb_ram_q4 = estimated Q4 weights ≤2.6 GB (small-context llama.cpp-class runtimes on phones with 6 GB RAM); laptop_8gb_ram_cpu_q4 = estimated Q4 weights ≤5.0 GB (CPU inference on an 8 GB Windows laptop, small context, slow). MoE total parameters determine RAM/download; active parameters mainly affect speed. gguf_q4k_m: direct_download_url is the exact Q4_K_M .gguf file resolved from the linked quantizer/official repo listing (first shard if split); status none_found/none_valid_found means no trustworthy full-model Q4_K_M GGUF was verified — use the official weights instead.",
+    "hardware_and_gguf": "hardware_min.weights_gb is the verified Q4_K_M (or UD-Q4_K_M) GGUF file/set size when gguf_q4k_m.status=q4k_m_found, otherwise an estimate (total_parameters_b x 0.62 GB; weights_source=param_estimate_no_gguf). min_ram_gb_q4_estimate = weights + 1.5 GB runtime/KV (moderate context). android_6gb_ram_q4: weights <=2.6 GB; laptop_8gb_ram_cpu_q4: weights <=5.0 GB (CPU-only Windows laptop, small context). device_fits ram_*gb use min RAM; gpu_8gb_vram/h100_80gb_gpu/b200_192gb_gpu use weights <=6.5/72/180 GB. gguf_q4k_m.direct_download_url points to the first shard/file of the single selected Q4_K_M set (aux draft/MTP files excluded).",
     "tiers": "device_fits: ram_Ngb = estimated Q4 min RAM (weights+1.5GB) <= N; gpu_8gb_vram/h100_80gb_gpu/b200_192gb_gpu = estimated Q4 weights <= 6.5/72/180 GB (single-GPU offload headroom); android_6gb_ram / laptop_8gb_cpu_no_gpu as in hardware_min. primary_ram_tier = smallest RAM bucket (4/8/16/32/64/128/192) that fits the Q4 estimate, else server_cluster. summary.best_per_tier gives, per hardware target, the highest-intelligence scored model that fits (ties broken by smaller total parameters)."
   },
   "summary": {
@@ -50,23 +50,23 @@
     "best_per_tier": [
       {
         "tier": "android_6gb",
-        "label": "Android phone, 6 GB RAM (Q4, small context)",
-        "best_model": "Nanbeige4.3-3B",
-        "intelligence_index": 15,
-        "total_parameters_b": 4.2,
-        "release_date": "2026-12-10",
-        "gguf_q4k_m_direct_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf",
-        "weights_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+        "label": "Android phone, 6 GB RAM (Q4_K_M GGUF, small context)",
+        "best_model": "LFM3-1.7B",
+        "intelligence_index": 6,
+        "total_parameters_b": 1.7,
+        "release_date": "2026-10-27",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
       },
       {
         "tier": "ram_4gb",
         "label": "RAM ≤ 4 GB",
-        "best_model": "K2 Horizon 3.7B",
-        "intelligence_index": 8,
-        "total_parameters_b": 3.7,
-        "release_date": "2026-09-03",
-        "gguf_q4k_m_direct_url": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf",
-        "weights_url": "https://huggingface.co/IFM/K2-Horizon-3.7B"
+        "best_model": "LFM3-1.7B",
+        "intelligence_index": 6,
+        "total_parameters_b": 1.7,
+        "release_date": "2026-10-27",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
       },
       {
         "tier": "ram_8gb",
@@ -91,16 +91,16 @@
       {
         "tier": "ram_32gb",
         "label": "RAM ≤ 32 GB",
-        "best_model": "Qwen4 35B A3B (Xhigh)",
-        "intelligence_index": 25,
-        "total_parameters_b": 35.0,
-        "release_date": "2026-12-04",
-        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "weights_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        "best_model": "Inkling 2 Mini",
+        "intelligence_index": 20,
+        "total_parameters_b": 26.0,
+        "release_date": "2026-11-20",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
       },
       {
         "tier": "gpu_8gb",
-        "label": "GPU 8 GB VRAM (full offload, Q4)",
+        "label": "GPU 8 GB VRAM (full offload, Q4_K_M)",
         "best_model": "Nanbeige4.3-3B",
         "intelligence_index": 15,
         "total_parameters_b": 4.2,
@@ -115,22 +115,22 @@
         "intelligence_index": 25,
         "total_parameters_b": 35.0,
         "release_date": "2026-12-04",
-        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
         "weights_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
       },
       {
         "tier": "h100_80gb",
-        "label": "NVIDIA H100 80 GB (single GPU, Q4)",
+        "label": "NVIDIA H100 80 GB (single GPU, Q4_K_M)",
         "best_model": "Qwen4 35B A3B (Xhigh)",
         "intelligence_index": 25,
         "total_parameters_b": 35.0,
         "release_date": "2026-12-04",
-        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
         "weights_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
       },
       {
         "tier": "b200_192gb",
-        "label": "NVIDIA B200 192 GB (single GPU, Q4)",
+        "label": "NVIDIA B200 192 GB (single GPU, Q4_K_M)",
         "best_model": "ERNIE 5.5 Flash Preview",
         "intelligence_index": 31,
         "total_parameters_b": 280.0,
@@ -148,7 +148,8 @@
         "gguf_q4k_m_direct_url": null,
         "weights_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       }
-    ]
+    ],
+    "hardware_basis": "actual Q4_K_M/UD-Q4_K_M GGUF set size when verified (hardware_min.weights_source=gguf_*_actual); otherwise total_params x 0.62 GB estimate (param_estimate_no_gguf)"
   },
   "models": [
     {
@@ -194,14 +195,17 @@
       "release_date": "2026-10-17",
       "hardware_min": {
         "est_q4_weights_gb": 342.24,
+        "weights_gb": 342.24,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 343.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -265,21 +269,22 @@
       "release_date": "2026-10-23",
       "hardware_min": {
         "est_q4_weights_gb": 1736.0,
+        "weights_gb": 1736.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 1737.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "technicallyAnnoyed/Kimi-K3.1-Pro-SuperExpert-12GB",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -338,27 +343,30 @@
       "notes": "Only entry in this snapshot realistically runnable on a single-GPU-class machine (quantized GGUF-class artifact), and the smallest total size by an order of magnitude. Very verbose (205k output tokens/task at Xhigh) and slow per task; lower reasoning effort settings score 23 at High/Low.",
       "release_date": "2026-12-04",
       "hardware_min": {
-        "est_q4_weights_gb": 21.7,
-        "min_ram_gb_q4_estimate": 23.2,
+        "est_q4_weights_gb": 35.18,
+        "weights_gb": 35.18,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 36.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "file": "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "files_count": 3,
-        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "size_gb": 35.42,
+        "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "files_count": 2,
+        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_gb": 35.18,
         "source": "trusted_quantizer"
       },
       "device_fits": {
         "ram_4gb": false,
         "ram_8gb": false,
         "ram_16gb": false,
-        "ram_32gb": true,
+        "ram_32gb": false,
         "ram_64gb": true,
         "gpu_8gb_vram": false,
         "h100_80gb_gpu": true,
@@ -366,7 +374,7 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_64gb"
     },
     {
       "id": "ling-3-2-flash",
@@ -410,15 +418,18 @@
       "notes": "Verbose and slow on AA endpoints (189k output tokens/task, 28.3 min/task) despite only 25B active parameters; MIT licensed. Pricing is intentionally not tracked in this offline registry.",
       "release_date": "2026-12-05",
       "hardware_min": {
-        "est_q4_weights_gb": 347.2,
-        "min_ram_gb_q4_estimate": 348.7,
+        "est_q4_weights_gb": 345.84,
+        "weights_gb": 345.84,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 347.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "Xylolabs/Ling-3.2-flash-GGUF",
         "file": "Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf",
         "files_count": 8,
@@ -478,21 +489,22 @@
       "release_date": "2026-12-01",
       "hardware_min": {
         "est_q4_weights_gb": 682.0,
+        "weights_gb": 682.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 683.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "mradermacher/ERGO-7B-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -545,15 +557,18 @@
       "notes": "Read the license at the source before commercial use — not yet classified here.",
       "release_date": "2026-11-03",
       "hardware_min": {
-        "est_q4_weights_gb": 479.88,
-        "min_ram_gb_q4_estimate": 481.4,
+        "est_q4_weights_gb": 467.29,
+        "weights_gb": 467.29,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 468.8,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "AngelSlim/Hy4-preview-GGUF",
         "file": "Hy4-preview-Q4_K_M.gguf",
         "files_count": 1,
@@ -627,14 +642,17 @@
       "release_date": "2026-11-23",
       "hardware_min": {
         "est_q4_weights_gb": 173.6,
+        "weights_gb": 173.6,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 175.1,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -697,21 +715,22 @@
       "release_date": "2026-08-18",
       "hardware_min": {
         "est_q4_weights_gb": 466.86,
+        "weights_gb": 466.86,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 468.4,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -764,15 +783,18 @@
       "notes": "Read the license at the source before commercial use — not yet classified here.",
       "release_date": "2026-11-05",
       "hardware_min": {
-        "est_q4_weights_gb": 368.28,
-        "min_ram_gb_q4_estimate": 369.8,
+        "est_q4_weights_gb": 368.98,
+        "weights_gb": 368.98,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 370.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/Inkling-2-Small-GGUF",
         "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf",
         "files_count": 10,
@@ -831,15 +853,18 @@
       "notes": "Read the license at the source before commercial use — not yet classified here.",
       "release_date": "2026-10-29",
       "hardware_min": {
-        "est_q4_weights_gb": 682.0,
-        "min_ram_gb_q4_estimate": 683.5,
+        "est_q4_weights_gb": 634.8,
+        "weights_gb": 634.8,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 636.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "ggml-org/Mistral-Large-4-1T-A52B-GGUF",
         "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "files_count": 13,
@@ -898,15 +923,18 @@
       "notes": "Fast (AA endpoint), low intelligence. Read the license at the source before commercial use.",
       "release_date": "2026-09-03",
       "hardware_min": {
-        "est_q4_weights_gb": 232.5,
-        "min_ram_gb_q4_estimate": 234.0,
+        "est_q4_weights_gb": 237.8,
+        "weights_gb": 237.8,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 239.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/K2-Horizon-375B-A23B-GGUF",
         "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf",
         "files_count": 7,
@@ -965,15 +993,18 @@
       "notes": "Fastest time per task in this snapshot (1.6 min); low intelligence. Read the license at the source before commercial use.",
       "release_date": "2026-10-16",
       "hardware_min": {
-        "est_q4_weights_gb": 310.62,
-        "min_ram_gb_q4_estimate": 312.1,
+        "est_q4_weights_gb": 314.53,
+        "weights_gb": 314.53,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 316.0,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/Beam-1.0-501B-A23B-GGUF",
         "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf",
         "files_count": 9,
@@ -1034,15 +1065,18 @@
       "notes": "Vision-language entry; low intelligence in this snapshot. Read the license at the source before commercial use.",
       "release_date": "2026-10-15",
       "hardware_min": {
-        "est_q4_weights_gb": 74.4,
-        "min_ram_gb_q4_estimate": 75.9,
+        "est_q4_weights_gb": 70.1,
+        "weights_gb": 70.1,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 71.6,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "workstation_or_multi_gpu",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
         "file": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
         "files_count": 2,
@@ -1057,7 +1091,7 @@
         "ram_32gb": false,
         "ram_64gb": false,
         "gpu_8gb_vram": false,
-        "h100_80gb_gpu": false,
+        "h100_80gb_gpu": true,
         "b200_192gb_gpu": true,
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
@@ -1086,21 +1120,22 @@
       "release_date": "2026-10-23",
       "hardware_min": {
         "est_q4_weights_gb": 1736.0,
+        "weights_gb": 1736.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 1737.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "technicallyAnnoyed/Kimi-K3.1-Pro-SuperExpert-12GB",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1136,21 +1171,22 @@
       "release_date": "2026-12-01",
       "hardware_min": {
         "est_q4_weights_gb": 682.0,
+        "weights_gb": 682.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 683.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "mradermacher/ERGO-7B-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1185,15 +1221,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-11-03",
       "hardware_min": {
-        "est_q4_weights_gb": 479.88,
-        "min_ram_gb_q4_estimate": 481.4,
+        "est_q4_weights_gb": 467.29,
+        "weights_gb": 467.29,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 468.8,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "AngelSlim/Hy4-preview-GGUF",
         "file": "Hy4-preview-Q4_K_M.gguf",
         "files_count": 1,
@@ -1234,15 +1273,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-12-05",
       "hardware_min": {
-        "est_q4_weights_gb": 347.2,
-        "min_ram_gb_q4_estimate": 348.7,
+        "est_q4_weights_gb": 345.84,
+        "weights_gb": 345.84,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 347.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "Xylolabs/Ling-3.2-flash-GGUF",
         "file": "Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf",
         "files_count": 8,
@@ -1284,14 +1326,17 @@
       "release_date": "2026-10-17",
       "hardware_min": {
         "est_q4_weights_gb": 342.24,
+        "weights_gb": 342.24,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 343.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -1332,21 +1377,22 @@
       "release_date": "2026-08-18",
       "hardware_min": {
         "est_q4_weights_gb": 466.86,
+        "weights_gb": 466.86,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 468.4,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1382,14 +1428,17 @@
       "release_date": "2026-11-23",
       "hardware_min": {
         "est_q4_weights_gb": 173.6,
+        "weights_gb": 173.6,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 175.1,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -1429,15 +1478,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-11-05",
       "hardware_min": {
-        "est_q4_weights_gb": 368.28,
-        "min_ram_gb_q4_estimate": 369.8,
+        "est_q4_weights_gb": 368.98,
+        "weights_gb": 368.98,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 370.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/Inkling-2-Small-GGUF",
         "file": "Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf",
         "files_count": 10,
@@ -1479,14 +1531,17 @@
       "release_date": "2026-09-21",
       "hardware_min": {
         "est_q4_weights_gb": 620.0,
+        "weights_gb": 620.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 621.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4_0_only_no_q4k_m",
+        "quant": "Q4_0",
         "repo": "ggml-org/MiMo-V2.6-Pro-RL-GGUF",
         "file": null,
         "direct_download_url": "https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF",
@@ -1526,15 +1581,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-10-22",
       "hardware_min": {
-        "est_q4_weights_gb": 347.2,
-        "min_ram_gb_q4_estimate": 348.7,
+        "est_q4_weights_gb": 357.97,
+        "weights_gb": 357.97,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 359.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/Ling-3.1-flash-1019-GGUF",
         "file": "Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00001-of-00010.gguf",
         "files_count": 10,
@@ -1576,14 +1634,17 @@
       "release_date": "2026-10-19",
       "hardware_min": {
         "est_q4_weights_gb": 265.36,
+        "weights_gb": 265.36,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 266.9,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -1624,14 +1685,17 @@
       "release_date": "2026-10-17",
       "hardware_min": {
         "est_q4_weights_gb": 342.24,
+        "weights_gb": 342.24,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 343.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -1672,14 +1736,17 @@
       "release_date": "2026-09-18",
       "hardware_min": {
         "est_q4_weights_gb": 372.0,
+        "weights_gb": 372.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 373.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -1720,21 +1787,22 @@
       "release_date": "2026-08-26",
       "hardware_min": {
         "est_q4_weights_gb": 109.12,
+        "weights_gb": 109.12,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 110.6,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "unsloth/Qwen3.8-Flash-Next-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -1769,15 +1837,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-08-26",
       "hardware_min": {
-        "est_q4_weights_gb": 198.4,
-        "min_ram_gb_q4_estimate": 199.9,
+        "est_q4_weights_gb": 200.83,
+        "weights_gb": 200.83,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 202.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/GLM-5.3-Flash-BF16-GGUF",
         "file": "GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00001-of-00006.gguf",
         "files_count": 6,
@@ -1819,14 +1890,17 @@
       "release_date": "2026-09-21",
       "hardware_min": {
         "est_q4_weights_gb": 191.58,
+        "weights_gb": 191.58,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 193.1,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4_0_only_no_q4k_m",
+        "quant": "Q4_0",
         "repo": "ggml-org/MiMo-V2.6-Flash-RL-GGUF",
         "file": null,
         "direct_download_url": "https://huggingface.co/ggml-org/MiMo-V2.6-Flash-RL-GGUF",
@@ -1866,15 +1940,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-10-29",
       "hardware_min": {
-        "est_q4_weights_gb": 682.0,
-        "min_ram_gb_q4_estimate": 683.5,
+        "est_q4_weights_gb": 634.8,
+        "weights_gb": 634.8,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 636.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "ggml-org/Mistral-Large-4-1T-A52B-GGUF",
         "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "files_count": 13,
@@ -1915,15 +1992,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-10-15",
       "hardware_min": {
-        "est_q4_weights_gb": 505.92,
-        "min_ram_gb_q4_estimate": 507.4,
+        "est_q4_weights_gb": 549.04,
+        "weights_gb": 549.04,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 550.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "vultr/Muse-Spark-Open-816B-A42B-GGUF",
         "file": "Muse-Spark-Open-816B-A42B-Q4_K_M-00001-of-00004.gguf",
         "files_count": 4,
@@ -1964,27 +2044,30 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-12-04",
       "hardware_min": {
-        "est_q4_weights_gb": 21.7,
-        "min_ram_gb_q4_estimate": 23.2,
+        "est_q4_weights_gb": 35.18,
+        "weights_gb": 35.18,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 36.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "file": "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "files_count": 3,
-        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "size_gb": 35.42,
+        "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "files_count": 2,
+        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_gb": 35.18,
         "source": "trusted_quantizer"
       },
       "device_fits": {
         "ram_4gb": false,
         "ram_8gb": false,
         "ram_16gb": false,
-        "ram_32gb": true,
+        "ram_32gb": false,
         "ram_64gb": true,
         "gpu_8gb_vram": false,
         "h100_80gb_gpu": true,
@@ -1992,7 +2075,7 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_64gb"
     },
     {
       "id": "tencent-hy4-flash",
@@ -2013,15 +2096,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-11-16",
       "hardware_min": {
-        "est_q4_weights_gb": 136.4,
-        "min_ram_gb_q4_estimate": 137.9,
+        "est_q4_weights_gb": 141.9,
+        "weights_gb": 141.9,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 143.4,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/Hy4-flash-GGUF",
         "file": "Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00001-of-00005.gguf",
         "files_count": 5,
@@ -2062,15 +2148,18 @@
       "estimated_local_runnability_by_total_params": "workstation_or_multi_gpu",
       "release_date": "2026-11-23",
       "hardware_min": {
-        "est_q4_weights_gb": 76.88,
-        "min_ram_gb_q4_estimate": 78.4,
+        "est_q4_weights_gb": 80.39,
+        "weights_gb": 80.39,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 81.9,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "workstation_or_multi_gpu",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/Ling-3.2-air-GGUF",
         "file": "Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf",
         "files_count": 3,
@@ -2112,21 +2201,22 @@
       "release_date": "2026-08-18",
       "hardware_min": {
         "est_q4_weights_gb": 466.86,
+        "weights_gb": 466.86,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 468.4,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2161,15 +2251,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-10-29",
       "hardware_min": {
-        "est_q4_weights_gb": 682.0,
-        "min_ram_gb_q4_estimate": 683.5,
+        "est_q4_weights_gb": 634.8,
+        "weights_gb": 634.8,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 636.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "ggml-org/Mistral-Large-4-1T-A52B-GGUF",
         "file": "Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "files_count": 13,
@@ -2211,14 +2304,17 @@
       "release_date": "2026-08-13",
       "hardware_min": {
         "est_q4_weights_gb": 992.0,
+        "weights_gb": 992.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 993.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -2258,27 +2354,30 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-12-04",
       "hardware_min": {
-        "est_q4_weights_gb": 21.7,
-        "min_ram_gb_q4_estimate": 23.2,
+        "est_q4_weights_gb": 35.18,
+        "weights_gb": 35.18,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 36.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "file": "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "files_count": 3,
-        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "size_gb": 35.42,
+        "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "files_count": 2,
+        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_gb": 35.18,
         "source": "trusted_quantizer"
       },
       "device_fits": {
         "ram_4gb": false,
         "ram_8gb": false,
         "ram_16gb": false,
-        "ram_32gb": true,
+        "ram_32gb": false,
         "ram_64gb": true,
         "gpu_8gb_vram": false,
         "h100_80gb_gpu": true,
@@ -2286,7 +2385,7 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_64gb"
     },
     {
       "id": "qwen4-35b-a3b-low",
@@ -2307,27 +2406,30 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-12-04",
       "hardware_min": {
-        "est_q4_weights_gb": 21.7,
-        "min_ram_gb_q4_estimate": 23.2,
+        "est_q4_weights_gb": 35.18,
+        "weights_gb": 35.18,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 36.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "file": "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "files_count": 3,
-        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "size_gb": 35.42,
+        "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "files_count": 2,
+        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_gb": 35.18,
         "source": "trusted_quantizer"
       },
       "device_fits": {
         "ram_4gb": false,
         "ram_8gb": false,
         "ram_16gb": false,
-        "ram_32gb": true,
+        "ram_32gb": false,
         "ram_64gb": true,
         "gpu_8gb_vram": false,
         "h100_80gb_gpu": true,
@@ -2335,7 +2437,7 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_64gb"
     },
     {
       "id": "deepseek-v4-pro-0813-high",
@@ -2357,14 +2459,17 @@
       "release_date": "2026-08-13",
       "hardware_min": {
         "est_q4_weights_gb": 992.0,
+        "weights_gb": 992.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 993.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -2404,15 +2509,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-10-25",
       "hardware_min": {
-        "est_q4_weights_gb": 20.46,
-        "min_ram_gb_q4_estimate": 22.0,
+        "est_q4_weights_gb": 20.79,
+        "weights_gb": 20.79,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 22.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/Nanbeige_Nanbeige4.3-33B-GGUF",
         "file": "Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf",
         "files_count": 1,
@@ -2453,15 +2561,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-11-20",
       "hardware_min": {
-        "est_q4_weights_gb": 16.12,
-        "min_ram_gb_q4_estimate": 17.6,
+        "est_q4_weights_gb": 16.61,
+        "weights_gb": 16.61,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 18.1,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Inkling-2-Mini-GGUF",
         "file": "Inkling-2-Mini-UD-Q4_K_M.gguf",
         "files_count": 1,
@@ -2502,15 +2613,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-08-14",
       "hardware_min": {
-        "est_q4_weights_gb": 16.74,
-        "min_ram_gb_q4_estimate": 18.2,
+        "est_q4_weights_gb": 16.56,
+        "weights_gb": 16.56,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 18.1,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen3.8-27B-GGUF",
         "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
         "files_count": 1,
@@ -2551,15 +2665,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-06-01",
       "hardware_min": {
-        "est_q4_weights_gb": 265.36,
-        "min_ram_gb_q4_estimate": 266.9,
+        "est_q4_weights_gb": 264.93,
+        "weights_gb": 264.93,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 266.4,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/MiniMax-M3-GGUF",
         "file": "UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00001-of-00007.gguf",
         "files_count": 7,
@@ -2601,14 +2718,17 @@
       "release_date": "2026-10-17",
       "hardware_min": {
         "est_q4_weights_gb": 342.24,
+        "weights_gb": 342.24,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 343.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -2648,15 +2768,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-09-03",
       "hardware_min": {
-        "est_q4_weights_gb": 232.5,
-        "min_ram_gb_q4_estimate": 234.0,
+        "est_q4_weights_gb": 237.8,
+        "weights_gb": 237.8,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 239.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/K2-Horizon-375B-A23B-GGUF",
         "file": "K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf",
         "files_count": 7,
@@ -2697,15 +2820,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-10-16",
       "hardware_min": {
-        "est_q4_weights_gb": 310.62,
-        "min_ram_gb_q4_estimate": 312.1,
+        "est_q4_weights_gb": 314.53,
+        "weights_gb": 314.53,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 316.0,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "bartowski/Beam-1.0-501B-A23B-GGUF",
         "file": "Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf",
         "files_count": 9,
@@ -2746,15 +2872,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-08-14",
       "hardware_min": {
-        "est_q4_weights_gb": 16.74,
-        "min_ram_gb_q4_estimate": 18.2,
+        "est_q4_weights_gb": 16.56,
+        "weights_gb": 16.56,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 18.1,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen3.8-27B-GGUF",
         "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
         "files_count": 1,
@@ -2796,21 +2925,22 @@
       "release_date": "2026-07-16",
       "hardware_min": {
         "est_q4_weights_gb": 1736.0,
+        "weights_gb": 1736.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 1737.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "mradermacher/Qwen3.5-9B-Kimi-k3-Distilled-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -2845,15 +2975,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-08-14",
       "hardware_min": {
-        "est_q4_weights_gb": 16.74,
-        "min_ram_gb_q4_estimate": 18.2,
+        "est_q4_weights_gb": 16.56,
+        "weights_gb": 16.56,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 18.1,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen3.8-27B-GGUF",
         "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
         "files_count": 1,
@@ -2894,15 +3027,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-12-10",
       "hardware_min": {
-        "est_q4_weights_gb": 2.6,
-        "min_ram_gb_q4_estimate": 4.1,
-        "android_6gb_ram_q4": true,
+        "est_q4_weights_gb": 2.79,
+        "weights_gb": 2.79,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 4.3,
+        "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": true,
-        "tier": "android_6gb_and_laptop_8gb_cpu_q4",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "tier": "laptop_8gb_cpu_q4",
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "Nanbeige/Nanbeige4.3-3B-GGUF",
         "file": "Nanbeige4.3-3B-Q4_K_M.gguf",
         "files_count": 1,
@@ -2919,7 +3055,7 @@
         "gpu_8gb_vram": true,
         "h100_80gb_gpu": true,
         "b200_192gb_gpu": true,
-        "android_6gb_ram": true,
+        "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": true
       },
       "primary_ram_tier": "ram_le_8gb"
@@ -2943,15 +3079,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-09-03",
       "hardware_min": {
-        "est_q4_weights_gb": 19.84,
-        "min_ram_gb_q4_estimate": 21.3,
+        "est_q4_weights_gb": 21.08,
+        "weights_gb": 21.08,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 22.6,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "IFM/K2-Horizon-32B-GGUF",
         "file": "K2-Horizon-32B-Q4_K_M.gguf",
         "files_count": 1,
@@ -2992,15 +3131,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-09-03",
       "hardware_min": {
-        "est_q4_weights_gb": 22.32,
-        "min_ram_gb_q4_estimate": 23.8,
+        "est_q4_weights_gb": 22.37,
+        "weights_gb": 22.37,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 23.9,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "IFM/K2-Horizon-MoVA-36B-A4B-GGUF",
         "file": "K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
         "files_count": 1,
@@ -3041,27 +3183,30 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-12-04",
       "hardware_min": {
-        "est_q4_weights_gb": 21.7,
-        "min_ram_gb_q4_estimate": 23.2,
+        "est_q4_weights_gb": 35.18,
+        "weights_gb": 35.18,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 36.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "file": "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "files_count": 3,
-        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
-        "size_gb": 35.42,
+        "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "files_count": 2,
+        "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_gb": 35.18,
         "source": "trusted_quantizer"
       },
       "device_fits": {
         "ram_4gb": false,
         "ram_8gb": false,
         "ram_16gb": false,
-        "ram_32gb": true,
+        "ram_32gb": false,
         "ram_64gb": true,
         "gpu_8gb_vram": false,
         "h100_80gb_gpu": true,
@@ -3069,7 +3214,7 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_64gb"
     },
     {
       "id": "nemotron-3-5-super-vl",
@@ -3090,15 +3235,18 @@
       "estimated_local_runnability_by_total_params": "workstation_or_multi_gpu",
       "release_date": "2026-10-15",
       "hardware_min": {
-        "est_q4_weights_gb": 74.4,
-        "min_ram_gb_q4_estimate": 75.9,
+        "est_q4_weights_gb": 70.1,
+        "weights_gb": 70.1,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 71.6,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "workstation_or_multi_gpu",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
         "file": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
         "files_count": 2,
@@ -3113,7 +3261,7 @@
         "ram_32gb": false,
         "ram_64gb": false,
         "gpu_8gb_vram": false,
-        "h100_80gb_gpu": false,
+        "h100_80gb_gpu": true,
         "b200_192gb_gpu": true,
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
@@ -3139,15 +3287,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-07-30",
       "hardware_min": {
-        "est_q4_weights_gb": 164.92,
-        "min_ram_gb_q4_estimate": 166.4,
+        "est_q4_weights_gb": 162.54,
+        "weights_gb": 162.54,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 164.0,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Inkling-Small-GGUF",
         "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
         "files_count": 5,
@@ -3189,14 +3340,17 @@
       "release_date": "2026-08-13",
       "hardware_min": {
         "est_q4_weights_gb": 992.0,
+        "weights_gb": 992.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 993.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -3237,21 +3391,22 @@
       "release_date": "2026-07-15",
       "hardware_min": {
         "est_q4_weights_gb": 604.5,
+        "weights_gb": 604.5,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 606.0,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "unsloth/Inkling-2-Mini-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3286,15 +3441,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-06-04",
       "hardware_min": {
-        "est_q4_weights_gb": 341.0,
-        "min_ram_gb_q4_estimate": 342.5,
+        "est_q4_weights_gb": 359.23,
+        "weights_gb": 359.23,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 360.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF",
         "file": "UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00001-of-00009.gguf",
         "files_count": 9,
@@ -3336,21 +3494,22 @@
       "release_date": "2026-07-15",
       "hardware_min": {
         "est_q4_weights_gb": 604.5,
+        "weights_gb": 604.5,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 606.0,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "unsloth/Inkling-2-Mini-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3385,15 +3544,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-12-03",
       "hardware_min": {
-        "est_q4_weights_gb": 9.3,
-        "min_ram_gb_q4_estimate": 10.8,
+        "est_q4_weights_gb": 9.12,
+        "weights_gb": 9.12,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 10.6,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
         "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
         "files_count": 1,
@@ -3434,15 +3596,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-09-03",
       "hardware_min": {
-        "est_q4_weights_gb": 4.34,
-        "min_ram_gb_q4_estimate": 5.8,
+        "est_q4_weights_gb": 5.59,
+        "weights_gb": 5.59,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 7.1,
         "android_6gb_ram_q4": false,
-        "laptop_8gb_ram_cpu_q4": true,
-        "tier": "laptop_8gb_cpu_q4",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "laptop_8gb_ram_cpu_q4": false,
+        "tier": "single_gpu_quantized_candidate",
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "IFM/K2-Horizon-7B-GGUF",
         "file": "K2-Horizon-7B-Q4_K_M.gguf",
         "files_count": 1,
@@ -3460,7 +3625,7 @@
         "h100_80gb_gpu": true,
         "b200_192gb_gpu": true,
         "android_6gb_ram": false,
-        "laptop_8gb_cpu_no_gpu": true
+        "laptop_8gb_cpu_no_gpu": false
       },
       "primary_ram_tier": "ram_le_8gb"
     },
@@ -3483,15 +3648,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-08-14",
       "hardware_min": {
-        "est_q4_weights_gb": 16.74,
-        "min_ram_gb_q4_estimate": 18.2,
+        "est_q4_weights_gb": 16.56,
+        "weights_gb": 16.56,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 18.1,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Qwen3.8-27B-GGUF",
         "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
         "files_count": 1,
@@ -3532,15 +3700,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2026-07-30",
       "hardware_min": {
-        "est_q4_weights_gb": 164.92,
-        "min_ram_gb_q4_estimate": 166.4,
+        "est_q4_weights_gb": 162.54,
+        "weights_gb": 162.54,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 164.0,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Inkling-Small-GGUF",
         "file": "UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
         "files_count": 5,
@@ -3582,21 +3753,22 @@
       "release_date": "2026-08-12",
       "hardware_min": {
         "est_q4_weights_gb": 429.04,
+        "weights_gb": 429.04,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 430.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
-        "status": "none_valid_found",
+        "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
         "size_gb": null,
-        "source": null,
-        "rejected_candidate": "xtools-at/K2-Horizon-3.7B-Claude-Opus-Reasoning-Distilled-GGUF",
-        "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
+        "source": null
       },
       "device_fits": {
         "ram_4gb": false,
@@ -3631,15 +3803,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-09-03",
       "hardware_min": {
-        "est_q4_weights_gb": 2.29,
-        "min_ram_gb_q4_estimate": 3.8,
-        "android_6gb_ram_q4": true,
+        "est_q4_weights_gb": 3.16,
+        "weights_gb": 3.16,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 4.7,
+        "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": true,
-        "tier": "android_6gb_and_laptop_8gb_cpu_q4",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "tier": "laptop_8gb_cpu_q4",
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "IFM/K2-Horizon-3.7B-GGUF",
         "file": "K2-Horizon-4B-Q4_K_M.gguf",
         "files_count": 1,
@@ -3648,7 +3823,7 @@
         "source": "official"
       },
       "device_fits": {
-        "ram_4gb": true,
+        "ram_4gb": false,
         "ram_8gb": true,
         "ram_16gb": true,
         "ram_32gb": true,
@@ -3656,10 +3831,10 @@
         "gpu_8gb_vram": true,
         "h100_80gb_gpu": true,
         "b200_192gb_gpu": true,
-        "android_6gb_ram": true,
+        "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_4gb"
+      "primary_ram_tier": "ram_le_8gb"
     },
     {
       "id": "k-exaone-2-0",
@@ -3681,14 +3856,17 @@
       "release_date": "2026-08-12",
       "hardware_min": {
         "est_q4_weights_gb": 465.0,
+        "weights_gb": 465.0,
+        "weights_source": "param_estimate_no_gguf",
         "min_ram_gb_q4_estimate": 466.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "none_found",
+        "quant": null,
         "repo": null,
         "file": null,
         "direct_download_url": null,
@@ -3728,20 +3906,23 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-08-10",
       "hardware_min": {
-        "est_q4_weights_gb": 18.6,
-        "min_ram_gb_q4_estimate": 20.1,
+        "est_q4_weights_gb": 16.76,
+        "weights_gb": 16.76,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 18.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "meta-models/Muse-Glimmer-30B-GGUF",
         "file": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
-        "files_count": 3,
+        "files_count": 1,
         "direct_download_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
-        "size_gb": 19.79,
+        "size_gb": 16.76,
         "source": "official"
       },
       "device_fits": {
@@ -3777,15 +3958,18 @@
       "estimated_local_runnability_by_total_params": "api_or_cluster_only",
       "release_date": "2025-03-13",
       "hardware_min": {
-        "est_q4_weights_gb": 135.16,
-        "min_ram_gb_q4_estimate": 136.7,
+        "est_q4_weights_gb": 132.27,
+        "weights_gb": 132.27,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 133.8,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "server_or_cluster_only",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "DevQuasar/CohereLabs.command-a-plus-05-2026-bf16-GGUF-EXPERIMENTAL",
         "file": "CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00001-of-00009.gguf",
         "files_count": 9,
@@ -3826,15 +4010,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-10-27",
       "hardware_min": {
-        "est_q4_weights_gb": 1.05,
-        "min_ram_gb_q4_estimate": 2.5,
+        "est_q4_weights_gb": 1.1,
+        "weights_gb": 1.1,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 2.6,
         "android_6gb_ram_q4": true,
         "laptop_8gb_ram_cpu_q4": true,
         "tier": "android_6gb_and_laptop_8gb_cpu_q4",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "LiquidAI/LFM3-1.7B-GGUF",
         "file": "LFM3-1.7B-Q4_K_M.gguf",
         "files_count": 1,
@@ -3875,15 +4062,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-08-11",
       "hardware_min": {
-        "est_q4_weights_gb": 19.59,
-        "min_ram_gb_q4_estimate": 21.1,
+        "est_q4_weights_gb": 25.27,
+        "weights_gb": 25.27,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 26.8,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
         "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf",
         "files_count": 1,
@@ -3924,15 +4114,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-04-03",
       "hardware_min": {
-        "est_q4_weights_gb": 4.96,
+        "est_q4_weights_gb": 4.98,
+        "weights_gb": 4.98,
+        "weights_source": "gguf_q4k_m_actual",
         "min_ram_gb_q4_estimate": 6.5,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": true,
         "tier": "laptop_8gb_cpu_q4",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "unsloth/gemma-4-E4B-it-GGUF",
         "file": "gemma-4-E4B-it-Q4_K_M.gguf",
         "files_count": 1,
@@ -3973,15 +4166,18 @@
       "estimated_local_runnability_by_total_params": "workstation_or_multi_gpu",
       "release_date": "2026-04-29",
       "hardware_min": {
-        "est_q4_weights_gb": 79.36,
-        "min_ram_gb_q4_estimate": 80.9,
+        "est_q4_weights_gb": 74.9,
+        "weights_gb": 74.9,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 76.4,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "workstation_or_multi_gpu",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "unsloth/Mistral-Medium-3.5-128B-GGUF",
         "file": "Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00001-of-00003.gguf",
         "files_count": 3,
@@ -4022,15 +4218,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-04-02",
       "hardware_min": {
-        "est_q4_weights_gb": 19.03,
-        "min_ram_gb_q4_estimate": 20.5,
+        "est_q4_weights_gb": 18.32,
+        "weights_gb": 18.32,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 19.8,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "unsloth/gemma-4-31B-it-GGUF",
         "file": "gemma-4-31B-it-Q4_K_M.gguf",
         "files_count": 1,
@@ -4071,15 +4270,18 @@
       "estimated_local_runnability_by_total_params": "workstation_or_multi_gpu",
       "release_date": "2026-03-16",
       "hardware_min": {
-        "est_q4_weights_gb": 73.78,
+        "est_q4_weights_gb": 73.76,
+        "weights_gb": 73.76,
+        "weights_source": "gguf_ud_q4k_m_actual",
         "min_ram_gb_q4_estimate": 75.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "workstation_or_multi_gpu",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/Mistral-Small-4-119B-2603-GGUF",
         "file": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
         "files_count": 3,
@@ -4120,15 +4322,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-04-02",
       "hardware_min": {
-        "est_q4_weights_gb": 15.62,
-        "min_ram_gb_q4_estimate": 17.1,
+        "est_q4_weights_gb": 16.95,
+        "weights_gb": 16.95,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 18.4,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
         "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
         "files_count": 1,
@@ -4169,15 +4374,18 @@
       "estimated_local_runnability_by_total_params": "workstation_or_multi_gpu",
       "release_date": "2025-08-05",
       "hardware_min": {
-        "est_q4_weights_gb": 72.54,
-        "min_ram_gb_q4_estimate": 74.0,
+        "est_q4_weights_gb": 62.77,
+        "weights_gb": 62.77,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 64.3,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "workstation_or_multi_gpu",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "unsloth/gpt-oss-120b-GGUF",
         "file": "Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
         "files_count": 2,
@@ -4192,7 +4400,7 @@
         "ram_32gb": false,
         "ram_64gb": false,
         "gpu_8gb_vram": false,
-        "h100_80gb_gpu": false,
+        "h100_80gb_gpu": true,
         "b200_192gb_gpu": true,
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
@@ -4218,15 +4426,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-06-09",
       "hardware_min": {
-        "est_q4_weights_gb": 18.6,
-        "min_ram_gb_q4_estimate": 20.1,
+        "est_q4_weights_gb": 19.2,
+        "weights_gb": 19.2,
+        "weights_source": "gguf_ud_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 20.7,
         "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": false,
         "tier": "single_gpu_quantized_candidate",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "UD-Q4_K_M",
         "repo": "unsloth/North-Mini-Code-1.0-GGUF",
         "file": "North-Mini-Code-1.0-UD-Q4_K_M.gguf",
         "files_count": 1,
@@ -4267,15 +4478,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-09-03",
       "hardware_min": {
-        "est_q4_weights_gb": 0.56,
-        "min_ram_gb_q4_estimate": 2.1,
+        "est_q4_weights_gb": 0.67,
+        "weights_gb": 0.67,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 2.2,
         "android_6gb_ram_q4": true,
         "laptop_8gb_ram_cpu_q4": true,
         "tier": "android_6gb_and_laptop_8gb_cpu_q4",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "IFM/K2-Horizon-0.9B-GGUF",
         "file": "K2-Horizon-1B-Q4_K_M.gguf",
         "files_count": 1,
@@ -4316,15 +4530,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-03-16",
       "hardware_min": {
-        "est_q4_weights_gb": 2.48,
-        "min_ram_gb_q4_estimate": 4.0,
-        "android_6gb_ram_q4": true,
+        "est_q4_weights_gb": 2.84,
+        "weights_gb": 2.84,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 4.3,
+        "android_6gb_ram_q4": false,
         "laptop_8gb_ram_cpu_q4": true,
-        "tier": "android_6gb_and_laptop_8gb_cpu_q4",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "tier": "laptop_8gb_cpu_q4",
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
         "file": "NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
         "files_count": 1,
@@ -4333,7 +4550,7 @@
         "source": "official"
       },
       "device_fits": {
-        "ram_4gb": true,
+        "ram_4gb": false,
         "ram_8gb": true,
         "ram_16gb": true,
         "ram_32gb": true,
@@ -4341,10 +4558,10 @@
         "gpu_8gb_vram": true,
         "h100_80gb_gpu": true,
         "b200_192gb_gpu": true,
-        "android_6gb_ram": true,
+        "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_4gb"
+      "primary_ram_tier": "ram_le_8gb"
     },
     {
       "id": "lfm3-vl-2b",
@@ -4365,15 +4582,18 @@
       "estimated_local_runnability_by_total_params": "single_gpu_quantized_candidate",
       "release_date": "2026-10-27",
       "hardware_min": {
-        "est_q4_weights_gb": 1.18,
-        "min_ram_gb_q4_estimate": 2.7,
+        "est_q4_weights_gb": 1.1,
+        "weights_gb": 1.1,
+        "weights_source": "gguf_q4k_m_actual",
+        "min_ram_gb_q4_estimate": 2.6,
         "android_6gb_ram_q4": true,
         "laptop_8gb_ram_cpu_q4": true,
         "tier": "android_6gb_and_laptop_8gb_cpu_q4",
-        "formula": "estimate only: Q4 weights ≈ total_params_b × 0.62 GB; min RAM ≈ weights + 1.5 GB runtime/KV (moderate context). MoE total params determine download/RAM; active params mainly affect speed. Actual GGUF file size (gguf.size_gb) supersedes the estimate when present."
+        "formula": "Q4_K_M GGUF actual file/set size when verified (gguf_q4k_m.size_gb); otherwise total_params_b x 0.62 GB estimate. Min RAM = weights + 1.5 GB runtime/KV at moderate context.Fields android/laptop use the weights size directly."
       },
       "gguf_q4k_m": {
         "status": "q4k_m_found",
+        "quant": "Q4_K_M",
         "repo": "LiquidAI/LFM3-VL-2B-GGUF",
         "file": "LFM3-VL-2B-Q4_K_M.gguf",
         "files_count": 1,
