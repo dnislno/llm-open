@@ -179,6 +179,39 @@
       "notes": "Read the license at the source before commercial use — not yet classified here."
     },
     {
+      "id": "ernie-5-5-flash-preview",
+      "name": "ERNIE 5.5 Flash Preview",
+      "creator": "Baidu",
+      "intelligence_index": 31,
+      "context_window": 1000000,
+      "total_parameters_b": 280,
+      "active_parameters_b": 14,
+      "price_blended_usd_per_1m_tokens": 0.19,
+      "cost_per_task_usd": 1.14,
+      "time_per_task_min": 14.1,
+      "output_speed_tok_s": 163,
+      "modalities": ["text"],
+      "languages": ["en", "zh"],
+      "license": { "name": "Apache 2.0", "commercial_use": "allowed" },
+      "benchmarks": { "frontiercode_aa_2_0_pct": 22.6, "terminal_bench_4_1_pct": 30.3 },
+      "local_runnability": "api_or_cluster_only",
+      "recommended_for": ["coding_agent_api_alternative_en_zh", "commercial_apache_2_0", "self_hosting_vllm_sglang"],
+      "avoid_for": ["local_run_on_personal_hardware", "multimodal_image_video", "cheapest_cost_per_task_default"],
+      "access": {
+        "weights_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+        "huggingface_repo": "baidu/ERNIE-5.5-Flash-Preview",
+        "download_command": "huggingface-cli download baidu/ERNIE-5.5-Flash-Preview --local-dir models/ernie-5-5-flash-preview",
+        "file_listing_api": "https://huggingface.co/api/models/baidu/ERNIE-5.5-Flash-Preview?blobs=true",
+        "variants": {
+          "default_fp8_fp4_experts": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+          "fp8": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-FP8",
+          "bf16_for_fine_tuning": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-BF16"
+        },
+        "api_providers_note": "Baidu API only (1 provider) listed by Artificial Analysis at snapshot time; self-host with vLLM (vLLM-ERNIE) or SGLang per the model card"
+      },
+      "notes": "Preview is an intermediate post-training checkpoint (text in/text out, EN/ZH, 1,048,576 context). Default repo = blockwise FP8 + FP4 experts (~166 GB, needs FP4 kernels); FP8 repo ~302 GB; BF16 repo ~600 GB for fine-tuning. Apache 2.0 covers the Preview weights only — ERNIE 5.5 Flash Base carries a different licence. Vendor serving examples use trust-remote-code/custom kernels: inspect the code before running. Baidu-reported (not AA) Terminal-Bench 4.0 = 46.5, DeepSWE v1.1 = 71.2. AA cost/time: $1.14/task, 14.1 min/task, 138k output tokens/task (verbose) — competitive intelligence but roughly 2x DeepSeek V4.1 Flash cost per task."
+    },
+    {
       "id": "inkling-2-small",
       "name": "Inkling 2 Small",
       "creator": "Thinking Machines",

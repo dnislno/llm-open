@@ -58,6 +58,7 @@ download a large model on a guess.
 
 ## 6. Guardrails
 
+- If a model's serving path requires `trust_remote_code` or custom kernels (e.g. ERNIE 5.5 Flash via vLLM-ERNIE/SGLang), inspect that code before executing it — custom-code models are a supply-chain decision, not just a download.
 - Only download from the official publisher repo listed in `weights_url`
   (e.g. `deepseek-ai/`, `Qwen/`, `moonshotai/`). No unknown mirrors.
 - A model being downloadable does not make it runnable: check total parameters

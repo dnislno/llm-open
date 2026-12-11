@@ -34,6 +34,7 @@ The table below compares the leading open-weights (downloadable) LLMs by Artific
 | [Tencent Hy4](#tencent-hy4) | 35 | $0.45 | — | 13.2 min | 98 tok/s | 774B / 50.2B | 1M | Verify at source | [Hugging Face](https://huggingface.co/tencent/Hy4) |
 | [Ling 3.2 Flash](#ling-32-flash) | 33 | $0.0475 | $0.76 | 28.3 min | 111 tok/s | 560B / 25B | 1M | MIT | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.2-flash) |
 | [DeepSeek V4.1 Flash 1017](#deepseek-v41-flash-1017) | 32 | $0.18 | $0.60 | 11.1 min | 209 tok/s | 552B / 16B | 1M | MIT | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| [ERNIE 5.5 Flash Preview](#ernie-5-5-flash-preview) | 31 | $0.19 | $1.14 | 14.1 min | 163 tok/s | 280B / 14B | 1M | Apache 2.0 | [Hugging Face](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) |
 | [Inkling 2 Small](#inkling-2-small) | 31 | $0.18 | — | 20.6 min | 121 tok/s | 594B / 17B | 1M | Verify at source | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-2-Small) |
 | [Mistral Large 4](#mistral-large-4) | 26 | $0.40 | — | 16.6 min | 82 tok/s | 1.1T / 52B | 1M | Verify at source | [Hugging Face](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
 | [Qwen4 35B A3B](#qwen4-35b-a3b) | 25 | $0.0501 | $0.55 | 27.2 min | 125 tok/s | 35B / 3B | 984k | Apache 2.0 | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
@@ -55,7 +56,7 @@ There is no single "best" open LLM — the right model depends on four constrain
 
 ### Best free LLMs for commercial use (MIT and Apache 2.0)
 
-Models explicitly licensed for commercial use in this registry: **DeepSeek V4.1 Flash 1017 (MIT)**, **Ling 3.2 Flash (MIT)**, and **Qwen4 35B A3B (Apache 2.0)**. Kimi K3.1 Pro's custom licence restricts commercial use. For every other model here the license is marked "verify at source" — read the LICENSE file on its Hugging Face page before commercial deployment. "Free to download" and "free for commercial use" are different things; check the license tag per model in [data/models.json](data/models.json).
+Models explicitly licensed for commercial use in this registry: **DeepSeek V4.1 Flash 1017 (MIT)**, **Ling 3.2 Flash (MIT)**, **Qwen4 35B A3B (Apache 2.0)**, and **ERNIE 5.5 Flash Preview (Apache 2.0, Preview weights only)**. Kimi K3.1 Pro's custom licence restricts commercial use. For every other model here the license is marked "verify at source" — read the LICENSE file on its Hugging Face page before commercial deployment. "Free to download" and "free for commercial use" are different things; check the license tag per model in [data/models.json](data/models.json).
 
 ### Most intelligent open-weights model
 
@@ -89,6 +90,14 @@ Per-token, **Ling 3.2 Flash** is cheapest at a $0.0475 blended price per 1M toke
 - Recommended for: coding agents (default), general chat, long context. FrontierCode-AA 2.0: 28.2% · Terminal-Bench 4.1: 32.3%
 - Download weights: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
 - Download command: `huggingface-cli download deepseek-ai/DeepSeek-V4.1-Flash-1017 --local-dir models/deepseek-v4-1-flash-1017`
+
+### ERNIE 5.5 Flash Preview
+
+- Creator: Baidu · Intelligence Index: 31 · Context: 1M tokens (1,048,576) · 280B total / 14B active parameters (MoE) · License: Apache 2.0 for the Preview weights (commercial use allowed; the ERNIE 5.5 Flash Base checkpoint carries a different licence) · Input: text only · Languages: English, Chinese
+- Recommended for: EN/ZH coding and agentic work, Apache-2.0 commercial self-hosting (vLLM-ERNIE / SGLang). AA FrontierCode-AA 2.0: 22.6% · AA Terminal-Bench 4.1: 30.3% · Baidu-reported Terminal-Bench 4.0: 46.5%. Note: $1.14 cost per AA task (verbose, 138k output tokens/task) — about 2× DeepSeek V4.1 Flash per task, so it is an alternative, not the default.
+- Download weights (default FP8 + FP4 experts, ~166 GB, needs FP4 kernels): https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview · FP8 build (~302 GB): https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-FP8 · BF16 build (~600 GB, for fine-tuning): https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-BF16
+- Download command: `huggingface-cli download baidu/ERNIE-5.5-Flash-Preview --local-dir models/ernie-5-5-flash-preview`
+- Serving note: Baidu's vLLM/SGLang examples use trust-remote-code and custom kernels — inspect the code before running it.
 
 ### Kimi K3.1 Pro
 
@@ -174,7 +183,7 @@ Kimi K3.1 Pro, with an Artificial Analysis Intelligence Index score of 47 in the
 Qwen4 35B A3B (35B total, 3B active) in a quantized build is the realistic local option from this top list. Models with hundreds of billions to trillions of parameters require multi-GPU servers or a hosted API.
 
 **Which free LLMs allow commercial use?**
-DeepSeek V4.1 Flash 1017 (MIT), Ling 3.2 Flash (MIT), and Qwen4 35B A3B (Apache 2.0) in this registry. Always confirm in the licence file shipped with the weights.
+DeepSeek V4.1 Flash 1017 (MIT), Ling 3.2 Flash (MIT), Qwen4 35B A3B (Apache 2.0), and ERNIE 5.5 Flash Preview (Apache 2.0) in this registry. Always confirm in the licence file shipped with the weights.
 
 **Where do I download these models directly?**
 From the official publisher repository on Hugging Face — every model above links to it, and `data/models.json` contains the exact repo id, file-listing API, and `huggingface-cli download` command per model.

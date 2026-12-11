@@ -33,6 +33,7 @@
 | [Tencent Hy4](#tencent-hy4) | 35 | $0.45 | — | 13.2 分钟 | 98 tok/s | 774B / 50.2B | 1M | 需查原文 | [Hugging Face](https://huggingface.co/tencent/Hy4) |
 | [Ling 3.2 Flash](#ling-32-flash) | 33 | $0.0475 | $0.76 | 28.3 分钟 | 111 tok/s | 560B / 25B | 1M | MIT | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.2-flash) |
 | [DeepSeek V4.1 Flash 1017](#deepseek-v41-flash-1017) | 32 | $0.18 | $0.60 | 11.1 分钟 | 209 tok/s | 552B / 16B | 1M | MIT | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| [ERNIE 5.5 Flash Preview](#ernie-55-flash-preview) | 31 | $0.19 | $1.14 | 14.1 分钟 | 163 tok/s | 280B / 14B | 1M | Apache 2.0 | [Hugging Face](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) |
 | [Inkling 2 Small](#inkling-2-small) | 31 | $0.18 | — | 20.6 分钟 | 121 tok/s | 594B / 17B | 1M | 需查原文 | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-2-Small) |
 | [Mistral Large 4](#mistral-large-4) | 26 | $0.40 | — | 16.6 分钟 | 82 tok/s | 1.1T / 52B | 1M | 需查原文 | [Hugging Face](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
 | [Qwen4 35B A3B](#qwen4-35b-a3b) | 25 | $0.0501 | $0.55 | 27.2 分钟 | 125 tok/s | 35B / 3B | 984k | Apache 2.0 | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
@@ -54,7 +55,7 @@
 
 ### 可免费商用的最佳 LLM（MIT 和 Apache 2.0）
 
-本注册表中明确许可商业使用的模型：**DeepSeek V4.1 Flash 1017（MIT）**、**Ling 3.2 Flash（MIT）** 和 **Qwen4 35B A3B（Apache 2.0）**。Kimi K3.1 Pro 的自定义许可证限制商业使用。名单中其他模型的许可证标记为“需查原文”—— 在商业部署前，请阅读其 Hugging Face 页面上的 LICENSE 文件。“免费下载”与“免费商用”是两回事；请按模型在 [data/models.json](data/models.json) 中查看许可证标签。
+本注册表中明确许可商业使用的模型：**DeepSeek V4.1 Flash 1017（MIT）**、**Ling 3.2 Flash（MIT）**、**Qwen4 35B A3B（Apache 2.0）** 和 **ERNIE 5.5 Flash Preview（Apache 2.0，仅 Preview 权重）**。Kimi K3.1 Pro 的自定义许可证限制商业使用。名单中其他模型的许可证标记为“需查原文”—— 在商业部署前，请阅读其 Hugging Face 页面上的 LICENSE 文件。“免费下载”与“免费商用”是两回事；请按模型在 [data/models.json](data/models.json) 中查看许可证标签。
 
 ### 最智能的开放权重模型
 
@@ -88,6 +89,14 @@
 - 推荐用途：编程 Agent（默认）、通用聊天、长上下文。FrontierCode-AA 2.0：28.2% · Terminal-Bench 4.1：32.3%
 - 下载权重：https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
 - 下载命令：`huggingface-cli download deepseek-ai/DeepSeek-V4.1-Flash-1017 --local-dir models/deepseek-v4-1-flash-1017`
+
+### ERNIE 5.5 Flash Preview
+
+- 创作者：Baidu · 智能指数：31 · 上下文：1M token（1,048,576）· 280B 总参数 / 14B 激活参数（MoE）· 许可证：Preview 权重为 Apache 2.0（可商用；ERNIE 5.5 Flash Base 基座模型的许可证不同）· 输入：仅文本 · 语言：英语、中文
+- 推荐用途：中英双语编程与智能体工作、Apache 2.0 商业自托管（vLLM-ERNIE / SGLang）。AA FrontierCode-AA 2.0：22.6% · AA Terminal-Bench 4.1：30.3% · 百度自测 Terminal-Bench 4.0：46.5%。注意：AA 每任务成本 1.14 美元（输出冗长，平均约 13.8 万 token/任务），约为 DeepSeek V4.1 Flash 的 2 倍 —— 是重要替代选择，但不是默认选择。
+- 下载权重（默认 FP8 + FP4 专家版，约 166 GB，需要 FP4 内核支持）：https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview · FP8 版（约 302 GB）：https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-FP8 · BF16 版（约 600 GB，用于微调）：https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-BF16
+- 下载命令：`huggingface-cli download baidu/ERNIE-5.5-Flash-Preview --local-dir models/ernie-5-5-flash-preview`
+- 运行提示：百度的 vLLM/SGLang 示例使用 trust-remote-code 和自定义内核 —— 运行前请先审查代码。
 
 ### Kimi K3.1 Pro
 
@@ -173,7 +182,7 @@ Kimi K3.1 Pro，2026 年 12 月快照中 Artificial Analysis 智能指数为 47�
 本顶级名单中现实的本地选择是量化版 **Qwen4 35B A3B**（35B 总参数、3B 激活）。数千亿到万亿参数模型需要多 GPU 服务器或托管 API。
 
 **哪些免费 LLM 允许商业使用？**
-本注册表中为 DeepSeek V4.1 Flash 1017（MIT）、Ling 3.2 Flash（MIT）和 Qwen4 35B A3B（Apache 2.0）。请始终确认权重自带的许可证文件。
+本注册表中为 DeepSeek V4.1 Flash 1017（MIT）、Ling 3.2 Flash（MIT）、Qwen4 35B A3B（Apache 2.0）和 ERNIE 5.5 Flash Preview（Apache 2.0）。请始终确认权重自带的许可证文件。
 
 **去哪里直接下载这些模型？**
 从 Hugging Face 上发布者的官方仓库下载 —— 上方每个模型都链接到了官方页面，`data/models.json` 包含每个模型的确切仓库 ID、文件列表 API 和 `huggingface-cli download` 命令。
