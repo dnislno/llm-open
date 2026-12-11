@@ -34,7 +34,7 @@ a large model on a guess.
    `hardware_min` fits the hardware — `android_6gb_ram_q4` (est. Q4 weights
    ≤2.6 GB) for phones with 6 GB RAM, `laptop_8gb_ram_cpu_q4` (est. Q4 weights
    ≤5.0 GB) for an 8 GB Windows laptop with no GPU (CPU inference, small
-   context), otherwise `min_ram_gb_q4_estimate` / total parameters, or the cumulative `device_fits` booleans (ram_4gb…ram_64gb, gpu_8gb_vram, h100_80gb_gpu, b200_192gb_gpu) — `summary.best_per_tier` names the highest-intelligence model that fits each hardware target; `deployment_class` is the easiest device that runs the GGUF (phone_6gb → cpu_laptop_pc_no_gpu → gaming_gpu_le_24gb → single_gpu_h100_80gb → single_gpu_b200_192gb → cluster_multi_gpu) — filter by it first when the user names a device class. Server-only
+   context), otherwise `min_ram_gb_q4_estimate` / total parameters, or the cumulative `device_fits` booleans (ram_4gb…ram_64gb, gpu_8gb_vram, h100_80gb_gpu, b200_192gb_gpu) — `summary.best_per_tier` names the highest-intelligence model that fits each hardware target; `deployment_class` is the easiest device that runs the GGUF, but availability is cumulative — a model also appears in every stronger minimum-hardware table (see `summary.available_by_minimum_hardware`); e.g. ~16.6 GB GGUFs like Qwen3.8 27B and Inkling 2 Mini appear in gaming-GPU, H100, B200 and cluster lists (phone_6gb → cpu_laptop_pc_no_gpu → gaming_gpu_le_24gb → single_gpu_h100_80gb → single_gpu_b200_192gb → cluster_multi_gpu) — filter by it first when the user names a device class. Server-only
    models (hundreds of billions–trillions of parameters) must not be downloaded
    to a personal machine.
 3. Task fit: prefer `recommended_for` matches; for coding agents weight

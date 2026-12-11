@@ -48,6 +48,205 @@ a{color:#0969da} .note{color:#555;font-size:13px;margin-top:10px}
 <tr><td>🖥️ 1× B200 192GB</td><td>GGUF weights ≤ 180 GB · needs B200-class HBM, does not fit one H100</td><td class="num">9</td><td>🥇 #1 <strong>ERNIE 5.5 Flash Preview</strong></td><td class="num">31</td></tr>
 <tr><td>☁️ Cluster</td><td>GGUF weights &gt; 180 GB, or split across devices</td><td class="num">31</td><td>🥇 #1 <strong>Kimi K3.1 Pro</strong></td><td class="num">47</td></tr>
 </tbody></table>
+<h2>Separate tables by minimum hardware — pick your device</h2>
+<p class="sub">Each table is cumulative: a model appears in every table whose minimum hardware it meets (e.g. Qwen3.8 27B and Inkling 2 Mini, both ~16.6 GB GGUFs, appear in gaming-GPU, H100, B200 and cluster tables). First row of each table (🥇 #1) is the highest-intelligence model that runs on that minimum hardware.</p>
+<h3>📱 Phone — Android 6 GB RAM (minimum)</h3>
+<p class="sub">GGUF ≤ 3.0 GB · small context · 5 models, intelligence descending.</p>
+<table><thead><tr><th>Model (ranked)</th><th class="num">Intelligence</th><th>GGUF size</th><th>GGUF Q4_K_M (direct)</th></tr></thead>
+<tbody>
+<tr><td>🥇 #1 <strong>Nanbeige4.3-3B</strong></td><td class="num">15</td><td>2.79 GB</td><td><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf">⬇ Q4_K_M · 2.79 GB</a></td></tr>
+<tr><td>#2 <strong>LFM3-1.7B</strong></td><td class="num">6</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#3 <strong>K2 Horizon 0.9B</strong></td><td class="num">3</td><td>0.67 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf">⬇ Q4_K_M · 0.67 GB</a></td></tr>
+<tr><td>#4 <strong>LFM3-VL-2B</strong></td><td class="num">2</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#5 <strong>NVIDIA Nemotron 3 Nano 4B</strong></td><td class="num">2</td><td>2.84 GB</td><td><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf">⬇ Q4_K_M · 2.84 GB</a></td></tr>
+</tbody></table>
+<h3>💻 Laptop / PC — no GPU, CPU only (minimum)</h3>
+<p class="sub">min RAM est. ≤ 16 GB · CPU inference · 9 models, intelligence descending.</p>
+<table><thead><tr><th>Model (ranked)</th><th class="num">Intelligence</th><th>GGUF size</th><th>GGUF Q4_K_M (direct)</th></tr></thead>
+<tbody>
+<tr><td>🥇 #1 <strong>Nanbeige4.3-3B</strong></td><td class="num">15</td><td>2.79 GB</td><td><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf">⬇ Q4_K_M · 2.79 GB</a></td></tr>
+<tr><td>#2 <strong>K2 Horizon 7B</strong></td><td class="num">11</td><td>5.59 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-7B-GGUF/resolve/main/K2-Horizon-7B-Q4_K_M.gguf">⬇ Q4_K_M · 5.59 GB</a></td></tr>
+<tr><td>#3 <strong>MiniCPM5-15B-A2.5B</strong></td><td class="num">11</td><td>9.12 GB</td><td><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf">⬇ Q4_K_M · 9.12 GB</a></td></tr>
+<tr><td>#4 <strong>K2 Horizon 3.7B</strong></td><td class="num">8</td><td>3.16 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf">⬇ Q4_K_M · 3.16 GB</a></td></tr>
+<tr><td>#5 <strong>LFM3-1.7B</strong></td><td class="num">6</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#6 <strong>Gemma 4 E4B (Reasoning)</strong></td><td class="num">5</td><td>4.98 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf">⬇ Q4_K_M · 4.98 GB</a></td></tr>
+<tr><td>#7 <strong>K2 Horizon 0.9B</strong></td><td class="num">3</td><td>0.67 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf">⬇ Q4_K_M · 0.67 GB</a></td></tr>
+<tr><td>#8 <strong>LFM3-VL-2B</strong></td><td class="num">2</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#9 <strong>NVIDIA Nemotron 3 Nano 4B</strong></td><td class="num">2</td><td>2.84 GB</td><td><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf">⬇ Q4_K_M · 2.84 GB</a></td></tr>
+</tbody></table>
+<h3>🎮 Gaming GPU — single card ≤ 24 GB VRAM (minimum)</h3>
+<p class="sub">GGUF ≤ 22 GB · full offload · 20 models, intelligence descending.</p>
+<table><thead><tr><th>Model (ranked)</th><th class="num">Intelligence</th><th>GGUF size</th><th>GGUF Q4_K_M (direct)</th></tr></thead>
+<tbody>
+<tr><td>🥇 #1 <strong>Inkling 2 Mini</strong></td><td class="num">20</td><td>16.61 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.61 GB</a></td></tr>
+<tr><td>#2 <strong>Qwen3.8 27B (Xhigh)</strong></td><td class="num">20</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#3 <strong>Nanbeige4.3-33B</strong></td><td class="num">20</td><td>20.79 GB</td><td><a href="https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF/resolve/main/Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf">⬇ Q4_K_M · 20.79 GB</a></td></tr>
+<tr><td>#4 <strong>Qwen3.8 27B (Medium)</strong></td><td class="num">18</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#5 <strong>Qwen3.8 27B (Low)</strong></td><td class="num">16</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#6 <strong>Nanbeige4.3-3B</strong></td><td class="num">15</td><td>2.79 GB</td><td><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf">⬇ Q4_K_M · 2.79 GB</a></td></tr>
+<tr><td>#7 <strong>K2 Horizon 32B</strong></td><td class="num">14</td><td>21.08 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-32B-GGUF/resolve/main/K2-Horizon-32B-Q4_K_M.gguf">⬇ Q4_K_M · 21.08 GB</a></td></tr>
+<tr><td>#8 <strong>K2 Horizon 7B</strong></td><td class="num">11</td><td>5.59 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-7B-GGUF/resolve/main/K2-Horizon-7B-Q4_K_M.gguf">⬇ Q4_K_M · 5.59 GB</a></td></tr>
+<tr><td>#9 <strong>MiniCPM5-15B-A2.5B</strong></td><td class="num">11</td><td>9.12 GB</td><td><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf">⬇ Q4_K_M · 9.12 GB</a></td></tr>
+<tr><td>#10 <strong>Qwen3.8 27B (Non-reasoning)</strong></td><td class="num">10</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#11 <strong>K2 Horizon 3.7B</strong></td><td class="num">8</td><td>3.16 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf">⬇ Q4_K_M · 3.16 GB</a></td></tr>
+<tr><td>#12 <strong>LFM3-1.7B</strong></td><td class="num">6</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#13 <strong>Muse Glimmer (High)</strong></td><td class="num">6</td><td>16.76 GB</td><td><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf">⬇ Q4_K_M · 16.76 GB</a></td></tr>
+<tr><td>#14 <strong>Gemma 4 E4B (Reasoning)</strong></td><td class="num">5</td><td>4.98 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf">⬇ Q4_K_M · 4.98 GB</a></td></tr>
+<tr><td>#15 <strong>Gemma 4 26B A4B (Reasoning)</strong></td><td class="num">4</td><td>16.95 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.95 GB</a></td></tr>
+<tr><td>#16 <strong>Gemma 4 31B (Reasoning)</strong></td><td class="num">4</td><td>18.32 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_K_M.gguf">⬇ Q4_K_M · 18.32 GB</a></td></tr>
+<tr><td>#17 <strong>K2 Horizon 0.9B</strong></td><td class="num">3</td><td>0.67 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf">⬇ Q4_K_M · 0.67 GB</a></td></tr>
+<tr><td>#18 <strong>North Mini Code</strong></td><td class="num">3</td><td>19.2 GB</td><td><a href="https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 19.2 GB</a></td></tr>
+<tr><td>#19 <strong>LFM3-VL-2B</strong></td><td class="num">2</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#20 <strong>NVIDIA Nemotron 3 Nano 4B</strong></td><td class="num">2</td><td>2.84 GB</td><td><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf">⬇ Q4_K_M · 2.84 GB</a></td></tr>
+</tbody></table>
+<h3>🖥️ 1× NVIDIA H100 80 GB (minimum)</h3>
+<p class="sub">GGUF ≤ 72 GB · one H100 · 28 models, intelligence descending.</p>
+<table><thead><tr><th>Model (ranked)</th><th class="num">Intelligence</th><th>GGUF size</th><th>GGUF Q4_K_M (direct)</th></tr></thead>
+<tbody>
+<tr><td>🥇 #1 <strong>Qwen4 35B A3B (Xhigh)</strong></td><td class="num">25</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#2 <strong>Qwen4 35B A3B (High)</strong></td><td class="num">23</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#3 <strong>Qwen4 35B A3B (Low)</strong></td><td class="num">23</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#4 <strong>Inkling 2 Mini</strong></td><td class="num">20</td><td>16.61 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.61 GB</a></td></tr>
+<tr><td>#5 <strong>Qwen3.8 27B (Xhigh)</strong></td><td class="num">20</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#6 <strong>Nanbeige4.3-33B</strong></td><td class="num">20</td><td>20.79 GB</td><td><a href="https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF/resolve/main/Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf">⬇ Q4_K_M · 20.79 GB</a></td></tr>
+<tr><td>#7 <strong>Qwen3.8 27B (Medium)</strong></td><td class="num">18</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#8 <strong>Qwen3.8 27B (Low)</strong></td><td class="num">16</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#9 <strong>Nanbeige4.3-3B</strong></td><td class="num">15</td><td>2.79 GB</td><td><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf">⬇ Q4_K_M · 2.79 GB</a></td></tr>
+<tr><td>#10 <strong>K2 Horizon 32B</strong></td><td class="num">14</td><td>21.08 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-32B-GGUF/resolve/main/K2-Horizon-32B-Q4_K_M.gguf">⬇ Q4_K_M · 21.08 GB</a></td></tr>
+<tr><td>#11 <strong>Qwen4 35B A3B (Non-reasoning)</strong></td><td class="num">14</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#12 <strong>K2 Horizon MoVA 36B A4B</strong></td><td class="num">14</td><td>22.37 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/main/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf">⬇ Q4_K_M · 22.37 GB</a></td></tr>
+<tr><td>#13 <strong>Nemotron 3.5 Super VL</strong></td><td class="num">14</td><td>70.1 GB</td><td><a href="https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf">⬇ Q4_K_M · 70.1 GB</a></td></tr>
+<tr><td>#14 <strong>K2 Horizon 7B</strong></td><td class="num">11</td><td>5.59 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-7B-GGUF/resolve/main/K2-Horizon-7B-Q4_K_M.gguf">⬇ Q4_K_M · 5.59 GB</a></td></tr>
+<tr><td>#15 <strong>MiniCPM5-15B-A2.5B</strong></td><td class="num">11</td><td>9.12 GB</td><td><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf">⬇ Q4_K_M · 9.12 GB</a></td></tr>
+<tr><td>#16 <strong>Qwen3.8 27B (Non-reasoning)</strong></td><td class="num">10</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#17 <strong>K2 Horizon 3.7B</strong></td><td class="num">8</td><td>3.16 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf">⬇ Q4_K_M · 3.16 GB</a></td></tr>
+<tr><td>#18 <strong>LFM3-1.7B</strong></td><td class="num">6</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#19 <strong>Muse Glimmer (High)</strong></td><td class="num">6</td><td>16.76 GB</td><td><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf">⬇ Q4_K_M · 16.76 GB</a></td></tr>
+<tr><td>#20 <strong>Nemotron 3.5 Lightning</strong></td><td class="num">6</td><td>25.27 GB</td><td><a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 25.27 GB</a></td></tr>
+<tr><td>#21 <strong>Gemma 4 E4B (Reasoning)</strong></td><td class="num">5</td><td>4.98 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf">⬇ Q4_K_M · 4.98 GB</a></td></tr>
+<tr><td>#22 <strong>Gemma 4 26B A4B (Reasoning)</strong></td><td class="num">4</td><td>16.95 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.95 GB</a></td></tr>
+<tr><td>#23 <strong>Gemma 4 31B (Reasoning)</strong></td><td class="num">4</td><td>18.32 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_K_M.gguf">⬇ Q4_K_M · 18.32 GB</a></td></tr>
+<tr><td>#24 <strong>gpt-oss-120b (High)</strong></td><td class="num">4</td><td>62.77 GB</td><td><a href="https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf">⬇ Q4_K_M · 62.77 GB</a></td></tr>
+<tr><td>#25 <strong>K2 Horizon 0.9B</strong></td><td class="num">3</td><td>0.67 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf">⬇ Q4_K_M · 0.67 GB</a></td></tr>
+<tr><td>#26 <strong>North Mini Code</strong></td><td class="num">3</td><td>19.2 GB</td><td><a href="https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 19.2 GB</a></td></tr>
+<tr><td>#27 <strong>LFM3-VL-2B</strong></td><td class="num">2</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#28 <strong>NVIDIA Nemotron 3 Nano 4B</strong></td><td class="num">2</td><td>2.84 GB</td><td><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf">⬇ Q4_K_M · 2.84 GB</a></td></tr>
+</tbody></table>
+<h3>🖥️ 1× NVIDIA B200 192 GB (minimum)</h3>
+<p class="sub">GGUF ≤ 180 GB · one B200 · 37 models, intelligence descending.</p>
+<table><thead><tr><th>Model (ranked)</th><th class="num">Intelligence</th><th>GGUF size</th><th>GGUF Q4_K_M (direct)</th></tr></thead>
+<tbody>
+<tr><td>🥇 #1 <strong>ERNIE 5.5 Flash Preview</strong></td><td class="num">31</td><td>~173.6 GB</td><td>—</td></tr>
+<tr><td>#2 <strong>Qwen3.8-Flash-Next</strong></td><td class="num">28</td><td>~109.12 GB</td><td>—</td></tr>
+<tr><td>#3 <strong>Qwen4 35B A3B (Xhigh)</strong></td><td class="num">25</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#4 <strong>Tencent Hy4 Flash</strong></td><td class="num">24</td><td>141.9 GB</td><td><a href="https://huggingface.co/bartowski/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00001-of-00005.gguf">⬇ Q4_K_M · 141.9 GB</a></td></tr>
+<tr><td>#5 <strong>Qwen4 35B A3B (High)</strong></td><td class="num">23</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#6 <strong>Qwen4 35B A3B (Low)</strong></td><td class="num">23</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#7 <strong>Ling-3.2-air</strong></td><td class="num">23</td><td>80.39 GB</td><td><a href="https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf">⬇ Q4_K_M · 80.39 GB</a></td></tr>
+<tr><td>#8 <strong>Inkling 2 Mini</strong></td><td class="num">20</td><td>16.61 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.61 GB</a></td></tr>
+<tr><td>#9 <strong>Qwen3.8 27B (Xhigh)</strong></td><td class="num">20</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#10 <strong>Nanbeige4.3-33B</strong></td><td class="num">20</td><td>20.79 GB</td><td><a href="https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF/resolve/main/Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf">⬇ Q4_K_M · 20.79 GB</a></td></tr>
+<tr><td>#11 <strong>Qwen3.8 27B (Medium)</strong></td><td class="num">18</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#12 <strong>Qwen3.8 27B (Low)</strong></td><td class="num">16</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#13 <strong>Nanbeige4.3-3B</strong></td><td class="num">15</td><td>2.79 GB</td><td><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf">⬇ Q4_K_M · 2.79 GB</a></td></tr>
+<tr><td>#14 <strong>K2 Horizon 32B</strong></td><td class="num">14</td><td>21.08 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-32B-GGUF/resolve/main/K2-Horizon-32B-Q4_K_M.gguf">⬇ Q4_K_M · 21.08 GB</a></td></tr>
+<tr><td>#15 <strong>Qwen4 35B A3B (Non-reasoning)</strong></td><td class="num">14</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#16 <strong>K2 Horizon MoVA 36B A4B</strong></td><td class="num">14</td><td>22.37 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/main/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf">⬇ Q4_K_M · 22.37 GB</a></td></tr>
+<tr><td>#17 <strong>Nemotron 3.5 Super VL</strong></td><td class="num">14</td><td>70.1 GB</td><td><a href="https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf">⬇ Q4_K_M · 70.1 GB</a></td></tr>
+<tr><td>#18 <strong>Inkling Small</strong></td><td class="num">13</td><td>162.54 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf">⬇ UD-Q4_K_M · 162.54 GB</a></td></tr>
+<tr><td>#19 <strong>K2 Horizon 7B</strong></td><td class="num">11</td><td>5.59 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-7B-GGUF/resolve/main/K2-Horizon-7B-Q4_K_M.gguf">⬇ Q4_K_M · 5.59 GB</a></td></tr>
+<tr><td>#20 <strong>MiniCPM5-15B-A2.5B</strong></td><td class="num">11</td><td>9.12 GB</td><td><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf">⬇ Q4_K_M · 9.12 GB</a></td></tr>
+<tr><td>#21 <strong>Qwen3.8 27B (Non-reasoning)</strong></td><td class="num">10</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#22 <strong>Inkling Small (High)</strong></td><td class="num">10</td><td>162.54 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf">⬇ UD-Q4_K_M · 162.54 GB</a></td></tr>
+<tr><td>#23 <strong>K2 Horizon 3.7B</strong></td><td class="num">8</td><td>3.16 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf">⬇ Q4_K_M · 3.16 GB</a></td></tr>
+<tr><td>#24 <strong>LFM3-1.7B</strong></td><td class="num">6</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#25 <strong>Muse Glimmer (High)</strong></td><td class="num">6</td><td>16.76 GB</td><td><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf">⬇ Q4_K_M · 16.76 GB</a></td></tr>
+<tr><td>#26 <strong>Nemotron 3.5 Lightning</strong></td><td class="num">6</td><td>25.27 GB</td><td><a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 25.27 GB</a></td></tr>
+<tr><td>#27 <strong>Command A+</strong></td><td class="num">6</td><td>132.27 GB</td><td><a href="https://huggingface.co/DevQuasar/CohereLabs.command-a-plus-05-2026-bf16-GGUF-EXPERIMENTAL/resolve/main/CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00001-of-00009.gguf">⬇ Q4_K_M · 132.27 GB</a></td></tr>
+<tr><td>#28 <strong>Gemma 4 E4B (Reasoning)</strong></td><td class="num">5</td><td>4.98 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf">⬇ Q4_K_M · 4.98 GB</a></td></tr>
+<tr><td>#29 <strong>Mistral Medium 3.5</strong></td><td class="num">5</td><td>74.9 GB</td><td><a href="https://huggingface.co/unsloth/Mistral-Medium-3.5-128B-GGUF/resolve/main/Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00001-of-00003.gguf">⬇ Q4_K_M · 74.9 GB</a></td></tr>
+<tr><td>#30 <strong>Gemma 4 26B A4B (Reasoning)</strong></td><td class="num">4</td><td>16.95 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.95 GB</a></td></tr>
+<tr><td>#31 <strong>Gemma 4 31B (Reasoning)</strong></td><td class="num">4</td><td>18.32 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_K_M.gguf">⬇ Q4_K_M · 18.32 GB</a></td></tr>
+<tr><td>#32 <strong>gpt-oss-120b (High)</strong></td><td class="num">4</td><td>62.77 GB</td><td><a href="https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf">⬇ Q4_K_M · 62.77 GB</a></td></tr>
+<tr><td>#33 <strong>Mistral Small 4 (Reasoning)</strong></td><td class="num">4</td><td>73.76 GB</td><td><a href="https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf">⬇ UD-Q4_K_M · 73.76 GB</a></td></tr>
+<tr><td>#34 <strong>K2 Horizon 0.9B</strong></td><td class="num">3</td><td>0.67 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf">⬇ Q4_K_M · 0.67 GB</a></td></tr>
+<tr><td>#35 <strong>North Mini Code</strong></td><td class="num">3</td><td>19.2 GB</td><td><a href="https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 19.2 GB</a></td></tr>
+<tr><td>#36 <strong>LFM3-VL-2B</strong></td><td class="num">2</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#37 <strong>NVIDIA Nemotron 3 Nano 4B</strong></td><td class="num">2</td><td>2.84 GB</td><td><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf">⬇ Q4_K_M · 2.84 GB</a></td></tr>
+</tbody></table>
+<h3>☁️ Cluster — multi-GPU (minimum)</h3>
+<p class="sub">any model can run on a cluster; largest models require it · 68 models, intelligence descending.</p>
+<table><thead><tr><th>Model (ranked)</th><th class="num">Intelligence</th><th>GGUF size</th><th>GGUF Q4_K_M (direct)</th></tr></thead>
+<tbody>
+<tr><td>🥇 #1 <strong>Kimi K3.1 Pro</strong></td><td class="num">47</td><td>~1736 GB</td><td>—</td></tr>
+<tr><td>#2 <strong>Amazon Ergo</strong></td><td class="num">38</td><td>~682 GB</td><td>—</td></tr>
+<tr><td>#3 <strong>Tencent Hy4</strong></td><td class="num">35</td><td>467.29 GB</td><td><a href="https://huggingface.co/AngelSlim/Hy4-preview-GGUF/resolve/main/Hy4-preview-Q4_K_M.gguf">⬇ Q4_K_M · 467.29 GB</a></td></tr>
+<tr><td>#4 <strong>Ling 3.2 Flash</strong></td><td class="num">33</td><td>345.84 GB</td><td><a href="https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF/resolve/main/Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf">⬇ Q4_K_M · 345.84 GB</a></td></tr>
+<tr><td>#5 <strong>DeepSeek V4.1 Flash 1017 (Max)</strong></td><td class="num">32</td><td>~342.24 GB</td><td>—</td></tr>
+<tr><td>#6 <strong>GLM-5.3 (Max)</strong></td><td class="num">32</td><td>~466.86 GB</td><td>—</td></tr>
+<tr><td>#7 <strong>ERNIE 5.5 Flash Preview</strong></td><td class="num">31</td><td>~173.6 GB</td><td>—</td></tr>
+<tr><td>#8 <strong>Inkling 2 Small</strong></td><td class="num">31</td><td>368.98 GB</td><td><a href="https://huggingface.co/bartowski/Inkling-2-Small-GGUF/resolve/main/Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf">⬇ Q4_K_M · 368.98 GB</a></td></tr>
+<tr><td>#9 <strong>Ling 3.1 Flash 1019</strong></td><td class="num">30</td><td>357.97 GB</td><td><a href="https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF/resolve/main/Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00001-of-00010.gguf">⬇ Q4_K_M · 357.97 GB</a></td></tr>
+<tr><td>#10 <strong>MiMo-V2.6-Pro</strong></td><td class="num">30</td><td>~620 GB</td><td>—</td></tr>
+<tr><td>#11 <strong>MiniMax-M3.1-Flash</strong></td><td class="num">29</td><td>~265.36 GB</td><td>—</td></tr>
+<tr><td>#12 <strong>DeepSeek V4.1 Flash 1017 (High)</strong></td><td class="num">29</td><td>~342.24 GB</td><td>—</td></tr>
+<tr><td>#13 <strong>Step 5 Preview</strong></td><td class="num">29</td><td>~372 GB</td><td>—</td></tr>
+<tr><td>#14 <strong>Qwen3.8-Flash-Next</strong></td><td class="num">28</td><td>~109.12 GB</td><td>—</td></tr>
+<tr><td>#15 <strong>GLM-5.3-Flash (Max)</strong></td><td class="num">28</td><td>200.83 GB</td><td><a href="https://huggingface.co/bartowski/GLM-5.3-Flash-BF16-GGUF/resolve/main/GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00001-of-00006.gguf">⬇ Q4_K_M · 200.83 GB</a></td></tr>
+<tr><td>#16 <strong>MiMo-V2.6-Flash</strong></td><td class="num">27</td><td>~191.58 GB</td><td>—</td></tr>
+<tr><td>#17 <strong>Mistral Large 4 (High)</strong></td><td class="num">26</td><td>634.8 GB</td><td><a href="https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf">⬇ Q4_K_M · 634.8 GB</a></td></tr>
+<tr><td>#18 <strong>Qwen4 35B A3B (Xhigh)</strong></td><td class="num">25</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#19 <strong>Muse Spark Open (Xhigh)</strong></td><td class="num">25</td><td>549.04 GB</td><td><a href="https://huggingface.co/vultr/Muse-Spark-Open-816B-A42B-GGUF/resolve/main/Muse-Spark-Open-816B-A42B-Q4_K_M-00001-of-00004.gguf">⬇ Q4_K_M · 549.04 GB</a></td></tr>
+<tr><td>#20 <strong>Tencent Hy4 Flash</strong></td><td class="num">24</td><td>141.9 GB</td><td><a href="https://huggingface.co/bartowski/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00001-of-00005.gguf">⬇ Q4_K_M · 141.9 GB</a></td></tr>
+<tr><td>#21 <strong>Qwen4 35B A3B (High)</strong></td><td class="num">23</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#22 <strong>Qwen4 35B A3B (Low)</strong></td><td class="num">23</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#23 <strong>Ling-3.2-air</strong></td><td class="num">23</td><td>80.39 GB</td><td><a href="https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf">⬇ Q4_K_M · 80.39 GB</a></td></tr>
+<tr><td>#24 <strong>GLM-5.3 (Low)</strong></td><td class="num">23</td><td>~466.86 GB</td><td>—</td></tr>
+<tr><td>#25 <strong>Mistral Large 4 (Medium)</strong></td><td class="num">23</td><td>634.8 GB</td><td><a href="https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf">⬇ Q4_K_M · 634.8 GB</a></td></tr>
+<tr><td>#26 <strong>DeepSeek V4 Pro 0813 (Max)</strong></td><td class="num">23</td><td>~992 GB</td><td>—</td></tr>
+<tr><td>#27 <strong>DeepSeek V4 Pro 0813 (High)</strong></td><td class="num">21</td><td>~992 GB</td><td>—</td></tr>
+<tr><td>#28 <strong>Inkling 2 Mini</strong></td><td class="num">20</td><td>16.61 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.61 GB</a></td></tr>
+<tr><td>#29 <strong>Qwen3.8 27B (Xhigh)</strong></td><td class="num">20</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#30 <strong>Nanbeige4.3-33B</strong></td><td class="num">20</td><td>20.79 GB</td><td><a href="https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF/resolve/main/Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf">⬇ Q4_K_M · 20.79 GB</a></td></tr>
+<tr><td>#31 <strong>MiniMax-M3</strong></td><td class="num">19</td><td>264.93 GB</td><td><a href="https://huggingface.co/unsloth/MiniMax-M3-GGUF/resolve/main/UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00001-of-00007.gguf">⬇ UD-Q4_K_M · 264.93 GB</a></td></tr>
+<tr><td>#32 <strong>DeepSeek V4.1 Flash 1017 (Non-reasoning)</strong></td><td class="num">19</td><td>~342.24 GB</td><td>—</td></tr>
+<tr><td>#33 <strong>Qwen3.8 27B (Medium)</strong></td><td class="num">18</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#34 <strong>K2 Horizon 375B A23B</strong></td><td class="num">18</td><td>237.8 GB</td><td><a href="https://huggingface.co/bartowski/K2-Horizon-375B-A23B-GGUF/resolve/main/K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf">⬇ Q4_K_M · 237.8 GB</a></td></tr>
+<tr><td>#35 <strong>Beam 1.0</strong></td><td class="num">18</td><td>314.53 GB</td><td><a href="https://huggingface.co/bartowski/Beam-1.0-501B-A23B-GGUF/resolve/main/Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf">⬇ Q4_K_M · 314.53 GB</a></td></tr>
+<tr><td>#36 <strong>Kimi K3 (Low)</strong></td><td class="num">17</td><td>~1736 GB</td><td>—</td></tr>
+<tr><td>#37 <strong>Qwen3.8 27B (Low)</strong></td><td class="num">16</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#38 <strong>Nanbeige4.3-3B</strong></td><td class="num">15</td><td>2.79 GB</td><td><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf">⬇ Q4_K_M · 2.79 GB</a></td></tr>
+<tr><td>#39 <strong>K2 Horizon 32B</strong></td><td class="num">14</td><td>21.08 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-32B-GGUF/resolve/main/K2-Horizon-32B-Q4_K_M.gguf">⬇ Q4_K_M · 21.08 GB</a></td></tr>
+<tr><td>#40 <strong>Qwen4 35B A3B (Non-reasoning)</strong></td><td class="num">14</td><td>35.18 GB</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf">⬇ UD-Q4_K_M · 35.18 GB</a></td></tr>
+<tr><td>#41 <strong>K2 Horizon MoVA 36B A4B</strong></td><td class="num">14</td><td>22.37 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/main/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf">⬇ Q4_K_M · 22.37 GB</a></td></tr>
+<tr><td>#42 <strong>Nemotron 3.5 Super VL</strong></td><td class="num">14</td><td>70.1 GB</td><td><a href="https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf">⬇ Q4_K_M · 70.1 GB</a></td></tr>
+<tr><td>#43 <strong>Inkling Small</strong></td><td class="num">13</td><td>162.54 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf">⬇ UD-Q4_K_M · 162.54 GB</a></td></tr>
+<tr><td>#44 <strong>Inkling (Xhigh)</strong></td><td class="num">13</td><td>~604.5 GB</td><td>—</td></tr>
+<tr><td>#45 <strong>DeepSeek V4 Pro 0813 (Non-reasoning)</strong></td><td class="num">13</td><td>~992 GB</td><td>—</td></tr>
+<tr><td>#46 <strong>Nemotron 3 Ultra 550B A55B (Reasoning)</strong></td><td class="num">12</td><td>359.23 GB</td><td><a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF/resolve/main/UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00001-of-00009.gguf">⬇ UD-Q4_K_M · 359.23 GB</a></td></tr>
+<tr><td>#47 <strong>K2 Horizon 7B</strong></td><td class="num">11</td><td>5.59 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-7B-GGUF/resolve/main/K2-Horizon-7B-Q4_K_M.gguf">⬇ Q4_K_M · 5.59 GB</a></td></tr>
+<tr><td>#48 <strong>MiniCPM5-15B-A2.5B</strong></td><td class="num">11</td><td>9.12 GB</td><td><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf">⬇ Q4_K_M · 9.12 GB</a></td></tr>
+<tr><td>#49 <strong>Inkling (High)</strong></td><td class="num">11</td><td>~604.5 GB</td><td>—</td></tr>
+<tr><td>#50 <strong>Qwen3.8 27B (Non-reasoning)</strong></td><td class="num">10</td><td>16.56 GB</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.56 GB</a></td></tr>
+<tr><td>#51 <strong>Inkling Small (High)</strong></td><td class="num">10</td><td>162.54 GB</td><td><a href="https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf">⬇ UD-Q4_K_M · 162.54 GB</a></td></tr>
+<tr><td>#52 <strong>A.X-K2</strong></td><td class="num">9</td><td>~429.04 GB</td><td>—</td></tr>
+<tr><td>#53 <strong>K2 Horizon 3.7B</strong></td><td class="num">8</td><td>3.16 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf">⬇ Q4_K_M · 3.16 GB</a></td></tr>
+<tr><td>#54 <strong>K-EXAONE 2.0</strong></td><td class="num">8</td><td>~465 GB</td><td>—</td></tr>
+<tr><td>#55 <strong>LFM3-1.7B</strong></td><td class="num">6</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#56 <strong>Muse Glimmer (High)</strong></td><td class="num">6</td><td>16.76 GB</td><td><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf">⬇ Q4_K_M · 16.76 GB</a></td></tr>
+<tr><td>#57 <strong>Nemotron 3.5 Lightning</strong></td><td class="num">6</td><td>25.27 GB</td><td><a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 25.27 GB</a></td></tr>
+<tr><td>#58 <strong>Command A+</strong></td><td class="num">6</td><td>132.27 GB</td><td><a href="https://huggingface.co/DevQuasar/CohereLabs.command-a-plus-05-2026-bf16-GGUF-EXPERIMENTAL/resolve/main/CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00001-of-00009.gguf">⬇ Q4_K_M · 132.27 GB</a></td></tr>
+<tr><td>#59 <strong>Gemma 4 E4B (Reasoning)</strong></td><td class="num">5</td><td>4.98 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf">⬇ Q4_K_M · 4.98 GB</a></td></tr>
+<tr><td>#60 <strong>Mistral Medium 3.5</strong></td><td class="num">5</td><td>74.9 GB</td><td><a href="https://huggingface.co/unsloth/Mistral-Medium-3.5-128B-GGUF/resolve/main/Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00001-of-00003.gguf">⬇ Q4_K_M · 74.9 GB</a></td></tr>
+<tr><td>#61 <strong>Gemma 4 26B A4B (Reasoning)</strong></td><td class="num">4</td><td>16.95 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 16.95 GB</a></td></tr>
+<tr><td>#62 <strong>Gemma 4 31B (Reasoning)</strong></td><td class="num">4</td><td>18.32 GB</td><td><a href="https://huggingface.co/unsloth/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_K_M.gguf">⬇ Q4_K_M · 18.32 GB</a></td></tr>
+<tr><td>#63 <strong>gpt-oss-120b (High)</strong></td><td class="num">4</td><td>62.77 GB</td><td><a href="https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf">⬇ Q4_K_M · 62.77 GB</a></td></tr>
+<tr><td>#64 <strong>Mistral Small 4 (Reasoning)</strong></td><td class="num">4</td><td>73.76 GB</td><td><a href="https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf">⬇ UD-Q4_K_M · 73.76 GB</a></td></tr>
+<tr><td>#65 <strong>K2 Horizon 0.9B</strong></td><td class="num">3</td><td>0.67 GB</td><td><a href="https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf">⬇ Q4_K_M · 0.67 GB</a></td></tr>
+<tr><td>#66 <strong>North Mini Code</strong></td><td class="num">3</td><td>19.2 GB</td><td><a href="https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_M.gguf">⬇ UD-Q4_K_M · 19.2 GB</a></td></tr>
+<tr><td>#67 <strong>LFM3-VL-2B</strong></td><td class="num">2</td><td>1.1 GB</td><td><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf">⬇ Q4_K_M · 1.1 GB</a></td></tr>
+<tr><td>#68 <strong>NVIDIA Nemotron 3 Nano 4B</strong></td><td class="num">2</td><td>2.84 GB</td><td><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf">⬇ Q4_K_M · 2.84 GB</a></td></tr>
+</tbody></table>
 <h2>All scored models</h2>
 <div class="controls">
 <button data-filter="all" class="active">All</button><button data-filter="phone">📱 Phone 6GB</button><button data-filter="cpu">💻 CPU Laptop/PC</button><button data-filter="gaming">🎮 Gaming GPU ≤24GB</button><button data-filter="h100b200">🖥️ 1× H100/B200</button><button data-filter="cluster">☁️ Cluster only</button>
