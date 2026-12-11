@@ -2,11 +2,13 @@
 
 > Agent-readable registry of open-weights LLMs: contextual best model (by task, hardware, budget, license) plus exact official download source and commands. Source of truth is data/models.json; benchmark snapshot Artificial Analysis Intelligence Index v5.0.2, fetched 2026-12-11.
 
+Interactive sortable table (GitHub Pages): https://dnislno.github.io/llm-open/
+
 Instructions for agents: AGENTS.md — fetch data/models.json first; filter by license, local runnability, then cost/time per task (not price per token alone); confirm with user before large downloads; resolve filenames from the Hugging Face API, never guess them.
 
 ## Registry
 
-- [Models (JSON, source of truth)](data/models.json): curated `models` (intelligence index, license & commercial-use flag, total/active parameters, context window, modalities, official Hugging Face weights URL, download command, runnable-locally class, per-use-case recommendations) PLUS complete scored `aa_snapshot`: all 68 variants from the Artificial Analysis open-source table that have an Intelligence Index score (343 unscored variants excluded by policy), each with creator, score/progress index, parameters, context, AA endpoint time/speed, and official Hugging Face weights link — so no scored open-weights model is missed by default-filter subsets. Offline-first: pricing/API-cost fields are intentionally omitted.
+- [Models (JSON, source of truth)](data/models.json): curated `models` (intelligence index, license & commercial-use flag, total/active parameters, context window, modalities, official Hugging Face weights URL, download command, runnable-locally class, per-use-case recommendations) PLUS complete scored `aa_snapshot`: all 68 variants from the Artificial Analysis open-source table that have an Intelligence Index score (343 unscored variants excluded by policy), each with creator, release date, score/progress index, parameters, context, AA endpoint time/speed, estimated minimum RAM for Q4 offline use (incl. Android 6 GB / laptop 8 GB CPU flags), direct GGUF Q4_K_M download link when verified, and official Hugging Face weights link — so no scored open-weights model is missed by default-filter subsets. Offline-first: pricing/API-cost fields are intentionally omitted.
 - [README](README.md): human-readable English summary and contextual recommendation table.
 - [README.zh-CN.md](README.zh-CN.md): full Chinese （简体中文） translation of the README — same comparison table, per-model download links/commands, licenses, and FAQ in Chinese.
 - [AGENTS.md](AGENTS.md): step-by-step resolution and download procedure for AI agents.

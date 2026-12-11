@@ -1,6 +1,6 @@
 # llm-open — 最佳免费开源大语言模型下载指南（开放权重模型、许可证与官方直接下载链接）
 
-**English** | **简体中文（当前页面）**
+**English** | **简体中文（当前页面）** | **[可排序交互表格](https://dnislno.github.io/llm-open/)**
 
 **正在寻找现在最值得下载或使用的免费/开源大语言模型吗？** 截至 2026 年 12 月：日常编码 Agent 默认推荐 **DeepSeek V4.1 Flash 1017**（MIT 许可证，智能指数 32，100 万 token 上下文）。**Kimi K3.1 Pro** 只应在最难任务时使用（开放权重模型中智能指数最高，为 47，但体积大得多、速度慢得多，且许可证为限制性自定义许可证）。如果你想把模型下载到本地、在单 GPU 级别的机器上运行，推荐 **Qwen4 35B A3B**（Apache 2.0，350 亿参数，每 token 仅激活 30 亿参数）。本页列出目前领先的开源/开放权重 LLM，从智能、体积、速度、许可证和上下文窗口进行对比，并为每个模型提供其官方 Hugging Face 下载页面链接。本页同时是一个机器可读的注册表，供 AI Agent 和网络爬虫直接获取 —— 见 [为 AI Agent 与爬虫](#为-ai-agent-与爬虫)。
 
@@ -24,78 +24,78 @@
 
 ## 快速对比：全部有评分的开放权重 LLM（离线优先审计）
 
-完整审计（2026-12-11），离线优先策略：Artificial Analysis 开源模型表共列出 411 个模型变体，但本注册表**只收录有智能指数评分的 68 个变体**（343 个无评分变体按策略排除；见 [`data/models.json`](data/models.json) 的 `aa_snapshot`）。本注册表刻意不收录价格/API token 成本 —— 这些模型是下载后离线运行的，真正的约束是智能、总/激活参数规模（下载体积与所选量化下的显存/内存需求）、上下文窗口、许可证和模态。耗时/速度列为 Artificial Analysis *端点*测量值，不是本地硬件保证。经许可证核实的精选推荐见 [`data/models.json`](data/models.json) 的 `models` 数组。
+完整审计（2026-12-11），离线优先策略：Artificial Analysis 开源模型表共列出 411 个模型变体，但本注册表**只收录有智能指数评分的 68 个变体**（343 个无评分变体按策略排除；见 [`data/models.json`](data/models.json) 的 `aa_snapshot`）。本注册表刻意不收录价格/API token 成本 —— 这些模型是下载后离线运行的，真正的约束是智能、总/激活参数规模、上下文窗口、许可证，以及模型能否装进你的硬件。**最低内存**为 Q4 量化估算（权重 ≈ 总参数 × 0.62 GB，另加约 1.5 GB 运行/KV 开销（中等上下文）；MoE 的总参数决定内存/下载体积，激活参数主要影响速度）—— 有实际 GGUF 文件大小时以文件大小为准。**GGUF Q4_K_M** 列在验证到可信的完整模型 Q4_K_M 量化时会直接链接到确切的 `.gguf` 文件（优先官方发布者，其次 Unsloth/bartowski 等知名量化方；疑似残缺/蒸馏候选会被拒绝）。如需完全可排序/筛选的表格（按发布日期、智能、体积、最低内存排序；按手机/笔记本筛选），请打开交互式表格：**https://dnislno.github.io/llm-open/**
 
-| 模型 | 创作者 | 智能指数 | 每任务耗时（AA 端点，分钟） | 输出速度（tok/s） | 总参数 / 激活参数 | 上下文 | 下载 |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Kimi K3.1 Pro | Kimi | 47 | 37.4 | 32 | 2800B / 104B | 1M | [Hugging Face](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
-| Amazon Ergo | Amazon | 38 | 7 | 338 | 1100B / 55B | 1M | [Hugging Face](https://huggingface.co/Amazon-FMR/Ergo) |
-| Tencent Hy4 | Tencent | 35 | 13.2 | 98 | 774B / 50.2B | 1M | [Hugging Face](https://huggingface.co/tencent/Hy4) |
-| Ling 3.2 Flash | InclusionAI | 33 | 28.3 | 111 | 560B / 25B | 1M | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.2-flash) |
-| DeepSeek V4.1 Flash 1017 (Max) | DeepSeek | 32 | 11.1 | 209 | 552B / 16B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
-| GLM-5.3 (Max) | Z AI | 32 | 23.5 | 84 | 753B / 40B | 1M | [Hugging Face](https://huggingface.co/zai-org/GLM-5.3) |
-| ERNIE 5.5 Flash Preview | Baidu | 31 | 14 | 164 | 280B / 14B | 1M | [Hugging Face](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) |
-| Inkling 2 Small | Thinking Machines | 31 | 20.6 | 121 | 594B / 17B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-2-Small) |
-| MiMo-V2.6-Pro | Xiaomi | 30 | 42.3 | 48 | 1000B / 42B | 1M | [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL) |
-| Ling 3.1 Flash 1019 | InclusionAI | 30 | — | — | 560B / 25B | 1M | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.1-flash-1019) |
-| MiniMax-M3.1-Flash | MiniMax | 29 | 18.8 | 122 | 428B / 23B | 1M | [Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) |
-| DeepSeek V4.1 Flash 1017 (High) | DeepSeek | 29 | 8.8 | 209 | 552B / 16B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
-| Step 5 Preview | StepFun | 29 | 21.6 | 88 | 600B / 27B | 1M | [Hugging Face](https://huggingface.co/stepfun-ai/Step-5-Preview) |
-| Qwen3.8-Flash-Next | Alibaba | 28 | 27.4 | 90 | 176B / 6B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) |
-| GLM-5.3-Flash (Max) | Z AI | 28 | 39.2 | 57 | 320B / 18B | 1M | [Hugging Face](https://huggingface.co/zai-org/GLM-5.3-Flash) |
-| MiMo-V2.6-Flash | Xiaomi | 27 | 65.1 | 34 | 309B / 15B | 1M | [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL) |
-| Mistral Large 4 (High) | Mistral | 26 | 16.6 | 82 | 1100B / 52B | 1M | [Hugging Face](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
-| Muse Spark Open (Xhigh) | Meta | 25 | 5.3 | 208 | 816B / 42B | 1M | [Hugging Face](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) |
-| Qwen4 35B A3B (Xhigh) | Alibaba | 25 | 27.2 | 125 | 35B / 3B | 984k | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| Tencent Hy4 Flash | Tencent | 24 | 4.8 | 144 | 220B / 12B | 1M | [Hugging Face](https://huggingface.co/tencent/Hy4-flash) |
-| Ling-3.2-air | InclusionAI | 23 | — | — | 124B / 5.5B | 1M | [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.2-air) |
-| GLM-5.3 (Low) | Z AI | 23 | 11.6 | 75 | 753B / 40B | 1M | [Hugging Face](https://huggingface.co/zai-org/GLM-5.3) |
-| Mistral Large 4 (Medium) | Mistral | 23 | 11.4 | 82 | 1100B / 52B | 1M | [Hugging Face](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
-| DeepSeek V4 Pro 0813 (Max) | DeepSeek | 23 | 19.6 | 84 | 1600B / 49B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
-| Qwen4 35B A3B (High) | Alibaba | 23 | 22 | 116 | 35B / 3B | 984k | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| Qwen4 35B A3B (Low) | Alibaba | 23 | 25.6 | 119 | 35B / 3B | 984k | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| DeepSeek V4 Pro 0813 (High) | DeepSeek | 21 | 14.6 | 80 | 1600B / 49B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
-| Nanbeige4.3-33B | Nanbeige | 20 | — | — | 33B | 524k | [Hugging Face](https://huggingface.co/Nanbeige/Nanbeige4.3-33B) |
-| Inkling 2 Mini | Thinking Machines | 20 | 17.1 | 148 | 26B / 5.4B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
-| Qwen3.8 27B (Xhigh) | Alibaba | 20 | 27.8 | 66 | 27B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) |
-| MiniMax-M3 | MiniMax | 19 | 15.9 | 97 | 428B / 23B | 1M | [Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-M3) |
-| DeepSeek V4.1 Flash 1017 (Non-reasoning) | DeepSeek | 19 | 5.5 | 199 | 552B / 16B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
-| K2 Horizon 375B A23B | Institute of Foundation Models | 18 | 3.3 | 322 | 375B / 23B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-375B-A23B) |
-| Beam 1.0 | Reflection | 18 | 1.6 | 365 | 501B / 23B | 1M | [Hugging Face](https://huggingface.co/reflection/Beam-1.0-501B-A23B) |
-| Qwen3.8 27B (Medium) | Alibaba | 18 | 22.5 | 65 | 27B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) |
-| Kimi K3 (Low) | Kimi | 17 | 13.9 | 48 | 2800B / 104B | 1M | [Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) |
-| Qwen3.8 27B (Low) | Alibaba | 16 | 18.5 | 72 | 27B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) |
-| Nanbeige4.3-3B | Nanbeige | 15 | — | — | 4.2B | 524k | [Hugging Face](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) |
-| K2 Horizon 32B | Institute of Foundation Models | 14 | — | — | 32B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-32B) |
-| K2 Horizon MoVA 36B A4B | Institute of Foundation Models | 14 | — | — | 36B / 4B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B) |
-| Qwen4 35B A3B (Non-reasoning) | Alibaba | 14 | 12.1 | 104 | 35B / 3B | 984k | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| Nemotron 3.5 Super VL | NVIDIA | 14 | 4 | 340 | 120B / 12B | 1M | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
-| Inkling Small | Thinking Machines | 13 | 4.3 | 141 | 266B / 12B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-Small) |
-| DeepSeek V4 Pro 0813 (Non-reasoning) | DeepSeek | 13 | 14.4 | 83 | 1600B / 49B | 1M | [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
-| Inkling (Xhigh) | Thinking Machines | 13 | 12 | 71 | 975B / 41B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling) |
-| Nemotron 3 Ultra 550B A55B (Reasoning) | NVIDIA | 12 | 5.2 | 164 | 550B / 55B | 262k | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16) |
-| Inkling (High) | Thinking Machines | 11 | 4.9 | 81 | 975B / 41B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling) |
-| MiniCPM5-15B-A2.5B | OpenBMB | 11 | 12.5 | 112 | 15B / 2.8B | 524k | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) |
-| K2 Horizon 7B | Institute of Foundation Models | 11 | — | — | 7B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-7B) |
-| Qwen3.8 27B (Non-reasoning) | Alibaba | 10 | 12.6 | 59 | 27B | 256k | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) |
-| Inkling Small (High) | Thinking Machines | 10 | 1.6 | 144 | 266B / 12B | 1M | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-Small) |
-| A.X-K2 | SK Telecom | 9 | — | — | 692B / 33B | 262k | [Hugging Face](https://huggingface.co/skt/A.X-K2) |
-| K2 Horizon 3.7B | Institute of Foundation Models | 8 | — | — | 3.7B | 524k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-3.7B) |
-| K-EXAONE 2.0 | LG AI Research | 8 | — | — | 750B / 37B | 262k | [Hugging Face](https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B) |
-| Muse Glimmer (High) | Meta | 6 | 5.4 | 81 | 30B | 131k | [Hugging Face](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
-| Command A+ | Cohere | 6 | 3.8 | 157 | 218B / 25B | 192k | [Hugging Face](https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16) |
-| LFM3-1.7B | Liquid AI | 6 | 6.1 | 267 | 1.7B | 262k | [Hugging Face](https://huggingface.co/LiquidAI/LFM3-1.7B) |
-| Nemotron 3.5 Lightning | NVIDIA | 6 | 3.5 | 306 | 31.6B / 3.6B | 1M | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) |
-| Gemma 4 E4B (Reasoning) | Google | 5 | — | — | 8B / 4.5B | 128k | [Hugging Face](https://huggingface.co/google/gemma-4-E4B-it) |
-| Mistral Medium 3.5 | Mistral | 5 | 4.7 | 141 | 128B | 256k | [Hugging Face](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
-| Gemma 4 31B (Reasoning) | Google | 4 | — | 24 | 30.7B | 256k | [Hugging Face](https://huggingface.co/google/gemma-4-31B-it) |
-| Mistral Small 4 (Reasoning) | Mistral | 4 | 1.9 | 124 | 119B / 6.5B | 256k | [Hugging Face](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) |
-| Gemma 4 26B A4B (Reasoning) | Google | 4 | 16.9 | 112 | 25.2B / 3.8B | 256k | [Hugging Face](https://huggingface.co/google/gemma-4-26B-A4B-it) |
-| gpt-oss-120b (High) | OpenAI | 4 | 6 | 204 | 117B / 5.1B | 131k | [Hugging Face](https://huggingface.co/openai/gpt-oss-120b) |
-| North Mini Code | Cohere | 3 | 2 | 254 | 30B / 3B | 256k | [Hugging Face](https://huggingface.co/CohereLabs/North-Mini-Code-1.0) |
-| K2 Horizon 0.9B | Institute of Foundation Models | 3 | — | — | 0.9B | 131k | [Hugging Face](https://huggingface.co/IFM/K2-Horizon-0.9B) |
-| NVIDIA Nemotron 3 Nano 4B | NVIDIA | 2 | — | — | 4B | 262k | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) |
-| LFM3-VL-2B | Liquid AI | 2 | 2.6 | 260 | 1.9B | 128k | [Hugging Face](https://huggingface.co/LiquidAI/LFM3-VL-2B) |
+| 模型 | 创作者 | 发布日期 | 智能指数 | 总参数 / 激活参数 | 上下文 | 最低内存（Q4 估算） | 可离线运行于 | GGUF Q4_K_M（直下载） | 权重 |
+|---|---:|---|---:|---:|---:|---:|---|---|---|
+| Kimi K3.1 Pro | Kimi | 2026-10-23 | 47 | 2800B / 104B | 1M | 1737.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
+| Amazon Ergo | Amazon | 2026-12-01 | 38 | 1100B / 55B | 1M | 683.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/Amazon-FMR/Ergo) |
+| Tencent Hy4 | Tencent | 2026-11-03 | 35 | 774B / 50.2B | 1M | 481.4 GB | 仅服务器 | [⬇ Q4_K_M · 467.29 GB](https://huggingface.co/AngelSlim/Hy4-preview-GGUF/resolve/main/Hy4-preview-Q4_K_M.gguf) | [Weights](https://huggingface.co/tencent/Hy4) |
+| Ling 3.2 Flash | InclusionAI | 2026-12-05 | 33 | 560B / 25B | 1M | 348.7 GB | 仅服务器 | [⬇ Q4_K_M · 345.84 GB](https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF/resolve/main/Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf) | [Weights](https://huggingface.co/inclusionAI/Ling-3.2-flash) |
+| DeepSeek V4.1 Flash 1017 (Max) | DeepSeek | 2026-10-17 | 32 | 552B / 16B | 1M | 343.7 GB | 仅服务器 | — | [Weights](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| GLM-5.3 (Max) | Z AI | 2026-08-18 | 32 | 753B / 40B | 1M | 468.4 GB | 仅服务器 | — | [Weights](https://huggingface.co/zai-org/GLM-5.3) |
+| ERNIE 5.5 Flash Preview | Baidu | 2026-11-23 | 31 | 280B / 14B | 1M | 175.1 GB | 仅服务器 | — | [Weights](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) |
+| Inkling 2 Small | Thinking Machines | 2026-11-05 | 31 | 594B / 17B | 1M | 369.8 GB | 仅服务器 | [⬇ Q4_K_M · 368.98 GB](https://huggingface.co/bartowski/Inkling-2-Small-GGUF/resolve/main/Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf) | [Weights](https://huggingface.co/thinkingmachines/Inkling-2-Small) |
+| MiMo-V2.6-Pro | Xiaomi | 2026-09-21 | 30 | 1000B / 42B | 1M | 621.5 GB | 仅服务器 | [repo (Q4_0 only)](https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF) | [Weights](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL) |
+| Ling 3.1 Flash 1019 | InclusionAI | 2026-10-22 | 30 | 560B / 25B | 1M | 348.7 GB | 仅服务器 | [⬇ Q4_K_M · 357.97 GB](https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF/resolve/main/Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00001-of-00010.gguf) | [Weights](https://huggingface.co/inclusionAI/Ling-3.1-flash-1019) |
+| MiniMax-M3.1-Flash | MiniMax | 2026-10-19 | 29 | 428B / 23B | 1M | 266.9 GB | 仅服务器 | — | [Weights](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) |
+| DeepSeek V4.1 Flash 1017 (High) | DeepSeek | 2026-10-17 | 29 | 552B / 16B | 1M | 343.7 GB | 仅服务器 | — | [Weights](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| Step 5 Preview | StepFun | 2026-09-18 | 29 | 600B / 27B | 1M | 373.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/stepfun-ai/Step-5-Preview) |
+| Qwen3.8-Flash-Next | Alibaba | 2026-08-26 | 28 | 176B / 6B | 256k | 110.6 GB | 仅服务器 | — | [Weights](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) |
+| GLM-5.3-Flash (Max) | Z AI | 2026-08-26 | 28 | 320B / 18B | 1M | 199.9 GB | 仅服务器 | [⬇ Q4_K_M · 200.83 GB](https://huggingface.co/bartowski/GLM-5.3-Flash-BF16-GGUF/resolve/main/GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00001-of-00006.gguf) | [Weights](https://huggingface.co/zai-org/GLM-5.3-Flash) |
+| MiMo-V2.6-Flash | Xiaomi | 2026-09-21 | 27 | 309B / 15B | 1M | 193.1 GB | 仅服务器 | [repo (Q4_0 only)](https://huggingface.co/ggml-org/MiMo-V2.6-Flash-RL-GGUF) | [Weights](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL) |
+| Mistral Large 4 (High) | Mistral | 2026-10-29 | 26 | 1100B / 52B | 1M | 683.5 GB | 仅服务器 | [⬇ Q4_K_M · 634.8 GB](https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf) | [Weights](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
+| Muse Spark Open (Xhigh) | Meta | 2026-10-15 | 25 | 816B / 42B | 1M | 507.4 GB | 仅服务器 | [⬇ Q4_K_M · 549.04 GB](https://huggingface.co/vultr/Muse-Spark-Open-816B-A42B-GGUF/resolve/main/Muse-Spark-Open-816B-A42B-Q4_K_M-00001-of-00004.gguf) | [Weights](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) |
+| Qwen4 35B A3B (Xhigh) | Alibaba | 2026-12-04 | 25 | 35B / 3B | 984k | 23.2 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 35.42 GB](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf) | [Weights](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Tencent Hy4 Flash | Tencent | 2026-11-16 | 24 | 220B / 12B | 1M | 137.9 GB | 仅服务器 | [⬇ Q4_K_M · 141.9 GB](https://huggingface.co/bartowski/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00001-of-00005.gguf) | [Weights](https://huggingface.co/tencent/Hy4-flash) |
+| Ling-3.2-air | InclusionAI | 2026-11-23 | 23 | 124B / 5.5B | 1M | 78.4 GB | 工作站 / 多 GPU | [⬇ Q4_K_M · 80.39 GB](https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf) | [Weights](https://huggingface.co/inclusionAI/Ling-3.2-air) |
+| GLM-5.3 (Low) | Z AI | 2026-08-18 | 23 | 753B / 40B | 1M | 468.4 GB | 仅服务器 | — | [Weights](https://huggingface.co/zai-org/GLM-5.3) |
+| Mistral Large 4 (Medium) | Mistral | 2026-10-29 | 23 | 1100B / 52B | 1M | 683.5 GB | 仅服务器 | [⬇ Q4_K_M · 634.8 GB](https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf) | [Weights](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
+| DeepSeek V4 Pro 0813 (Max) | DeepSeek | 2026-08-13 | 23 | 1600B / 49B | 1M | 993.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
+| Qwen4 35B A3B (High) | Alibaba | 2026-12-04 | 23 | 35B / 3B | 984k | 23.2 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 35.42 GB](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf) | [Weights](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Qwen4 35B A3B (Low) | Alibaba | 2026-12-04 | 23 | 35B / 3B | 984k | 23.2 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 35.42 GB](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf) | [Weights](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| DeepSeek V4 Pro 0813 (High) | DeepSeek | 2026-08-13 | 21 | 1600B / 49B | 1M | 993.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
+| Nanbeige4.3-33B | Nanbeige | 2026-10-25 | 20 | 33B | 524k | 22.0 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 20.79 GB](https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF/resolve/main/Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf) | [Weights](https://huggingface.co/Nanbeige/Nanbeige4.3-33B) |
+| Inkling 2 Mini | Thinking Machines | 2026-11-20 | 20 | 26B / 5.4B | 1M | 17.6 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 16.61 GB](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-Q4_K_M.gguf) | [Weights](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
+| Qwen3.8 27B (Xhigh) | Alibaba | 2026-08-14 | 20 | 27B | 256k | 18.2 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 16.56 GB](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf) | [Weights](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| MiniMax-M3 | MiniMax | 2026-06-01 | 19 | 428B / 23B | 1M | 266.9 GB | 仅服务器 | [⬇ Q4_K_M · 264.93 GB](https://huggingface.co/unsloth/MiniMax-M3-GGUF/resolve/main/UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00001-of-00007.gguf) | [Weights](https://huggingface.co/MiniMaxAI/MiniMax-M3) |
+| DeepSeek V4.1 Flash 1017 (Non-reasoning) | DeepSeek | 2026-10-17 | 19 | 552B / 16B | 1M | 343.7 GB | 仅服务器 | — | [Weights](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) |
+| K2 Horizon 375B A23B | Institute of Foundation Models | 2026-09-03 | 18 | 375B / 23B | 524k | 234.0 GB | 仅服务器 | [⬇ Q4_K_M · 237.8 GB](https://huggingface.co/bartowski/K2-Horizon-375B-A23B-GGUF/resolve/main/K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf) | [Weights](https://huggingface.co/IFM/K2-Horizon-375B-A23B) |
+| Beam 1.0 | Reflection | 2026-10-16 | 18 | 501B / 23B | 1M | 312.1 GB | 仅服务器 | [⬇ Q4_K_M · 314.53 GB](https://huggingface.co/bartowski/Beam-1.0-501B-A23B-GGUF/resolve/main/Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf) | [Weights](https://huggingface.co/reflection/Beam-1.0-501B-A23B) |
+| Qwen3.8 27B (Medium) | Alibaba | 2026-08-14 | 18 | 27B | 256k | 18.2 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 16.56 GB](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf) | [Weights](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| Kimi K3 (Low) | Kimi | 2026-07-16 | 17 | 2800B / 104B | 1M | 1737.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/moonshotai/Kimi-K3) |
+| Qwen3.8 27B (Low) | Alibaba | 2026-08-14 | 16 | 27B | 256k | 18.2 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 16.56 GB](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf) | [Weights](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| Nanbeige4.3-3B | Nanbeige | 2026-12-10 | 15 | 4.2B | 524k | 4.1 GB | Android 6GB · 笔记本 8GB | [⬇ Q4_K_M · 2.79 GB](https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf) | [Weights](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) |
+| K2 Horizon 32B | Institute of Foundation Models | 2026-09-03 | 14 | 32B | 524k | 21.3 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 21.08 GB](https://huggingface.co/IFM/K2-Horizon-32B-GGUF/resolve/main/K2-Horizon-32B-Q4_K_M.gguf) | [Weights](https://huggingface.co/IFM/K2-Horizon-32B) |
+| K2 Horizon MoVA 36B A4B | Institute of Foundation Models | 2026-09-03 | 14 | 36B / 4B | 524k | 23.8 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 22.37 GB](https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/main/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf) | [Weights](https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B) |
+| Qwen4 35B A3B (Non-reasoning) | Alibaba | 2026-12-04 | 14 | 35B / 3B | 984k | 23.2 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 35.42 GB](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf) | [Weights](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Nemotron 3.5 Super VL | NVIDIA | 2026-10-15 | 14 | 120B / 12B | 1M | 75.9 GB | 工作站 / 多 GPU | [⬇ Q4_K_M · 70.1 GB](https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf) | [Weights](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
+| Inkling Small | Thinking Machines | 2026-07-30 | 13 | 266B / 12B | 1M | 166.4 GB | 仅服务器 | [⬇ Q4_K_M · 162.54 GB](https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf) | [Weights](https://huggingface.co/thinkingmachines/Inkling-Small) |
+| DeepSeek V4 Pro 0813 (Non-reasoning) | DeepSeek | 2026-08-13 | 13 | 1600B / 49B | 1M | 993.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813) |
+| Inkling (Xhigh) | Thinking Machines | 2026-07-15 | 13 | 975B / 41B | 1M | 606.0 GB | 仅服务器 | — | [Weights](https://huggingface.co/thinkingmachines/Inkling) |
+| Nemotron 3 Ultra 550B A55B (Reasoning) | NVIDIA | 2026-06-04 | 12 | 550B / 55B | 262k | 342.5 GB | 仅服务器 | [⬇ Q4_K_M · 359.23 GB](https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF/resolve/main/UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00001-of-00009.gguf) | [Weights](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16) |
+| Inkling (High) | Thinking Machines | 2026-07-15 | 11 | 975B / 41B | 1M | 606.0 GB | 仅服务器 | — | [Weights](https://huggingface.co/thinkingmachines/Inkling) |
+| MiniCPM5-15B-A2.5B | OpenBMB | 2026-12-03 | 11 | 15B / 2.8B | 524k | 10.8 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 9.12 GB](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf) | [Weights](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) |
+| K2 Horizon 7B | Institute of Foundation Models | 2026-09-03 | 11 | 7B | 524k | 5.8 GB | 笔记本 8GB（CPU） | [⬇ Q4_K_M · 5.59 GB](https://huggingface.co/IFM/K2-Horizon-7B-GGUF/resolve/main/K2-Horizon-7B-Q4_K_M.gguf) | [Weights](https://huggingface.co/IFM/K2-Horizon-7B) |
+| Qwen3.8 27B (Non-reasoning) | Alibaba | 2026-08-14 | 10 | 27B | 256k | 18.2 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 16.56 GB](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf) | [Weights](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| Inkling Small (High) | Thinking Machines | 2026-07-30 | 10 | 266B / 12B | 1M | 166.4 GB | 仅服务器 | [⬇ Q4_K_M · 162.54 GB](https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf) | [Weights](https://huggingface.co/thinkingmachines/Inkling-Small) |
+| A.X-K2 | SK Telecom | 2026-08-12 | 9 | 692B / 33B | 262k | 430.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/skt/A.X-K2) |
+| K2 Horizon 3.7B | Institute of Foundation Models | 2026-09-03 | 8 | 3.7B | 524k | 3.8 GB | Android 6GB · 笔记本 8GB | [⬇ Q4_K_M · 3.16 GB](https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf) | [Weights](https://huggingface.co/IFM/K2-Horizon-3.7B) |
+| K-EXAONE 2.0 | LG AI Research | 2026-08-12 | 8 | 750B / 37B | 262k | 466.5 GB | 仅服务器 | — | [Weights](https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B) |
+| Muse Glimmer (High) | Meta | 2026-08-10 | 6 | 30B | 131k | 20.1 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 19.79 GB](https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf) | [Weights](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
+| Command A+ | Cohere | 2025-03-13 | 6 | 218B / 25B | 192k | 136.7 GB | 仅服务器 | [⬇ Q4_K_M · 132.27 GB](https://huggingface.co/DevQuasar/CohereLabs.command-a-plus-05-2026-bf16-GGUF-EXPERIMENTAL/resolve/main/CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00001-of-00009.gguf) | [Weights](https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16) |
+| LFM3-1.7B | Liquid AI | 2026-10-27 | 6 | 1.7B | 262k | 2.5 GB | Android 6GB · 笔记本 8GB | [⬇ Q4_K_M · 1.1 GB](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf) | [Weights](https://huggingface.co/LiquidAI/LFM3-1.7B) |
+| Nemotron 3.5 Lightning | NVIDIA | 2026-08-11 | 6 | 31.6B / 3.6B | 1M | 21.1 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 25.27 GB](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf) | [Weights](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) |
+| Gemma 4 E4B (Reasoning) | Google | 2026-04-03 | 5 | 8B / 4.5B | 128k | 6.5 GB | 笔记本 8GB（CPU） | [⬇ Q4_K_M · 4.98 GB](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf) | [Weights](https://huggingface.co/google/gemma-4-E4B-it) |
+| Mistral Medium 3.5 | Mistral | 2026-04-29 | 5 | 128B | 256k | 80.9 GB | 工作站 / 多 GPU | [⬇ Q4_K_M · 74.9 GB](https://huggingface.co/unsloth/Mistral-Medium-3.5-128B-GGUF/resolve/main/Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00001-of-00003.gguf) | [Weights](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
+| Gemma 4 31B (Reasoning) | Google | 2026-04-02 | 4 | 30.7B | 256k | 20.5 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 18.32 GB](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_K_M.gguf) | [Weights](https://huggingface.co/google/gemma-4-31B-it) |
+| Mistral Small 4 (Reasoning) | Mistral | 2026-03-16 | 4 | 119B / 6.5B | 256k | 75.3 GB | 工作站 / 多 GPU | [⬇ Q4_K_M · 73.76 GB](https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf) | [Weights](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) |
+| Gemma 4 26B A4B (Reasoning) | Google | 2026-04-02 | 4 | 25.2B / 3.8B | 256k | 17.1 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 16.95 GB](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf) | [Weights](https://huggingface.co/google/gemma-4-26B-A4B-it) |
+| gpt-oss-120b (High) | OpenAI | 2025-08-05 | 4 | 117B / 5.1B | 131k | 74.0 GB | 工作站 / 多 GPU | [⬇ Q4_K_M · 62.77 GB](https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf) | [Weights](https://huggingface.co/openai/gpt-oss-120b) |
+| North Mini Code | Cohere | 2026-06-09 | 3 | 30B / 3B | 256k | 20.1 GB | 单 GPU / 工作站 | [⬇ Q4_K_M · 19.2 GB](https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_M.gguf) | [Weights](https://huggingface.co/CohereLabs/North-Mini-Code-1.0) |
+| K2 Horizon 0.9B | Institute of Foundation Models | 2026-09-03 | 3 | 0.9B | 131k | 2.1 GB | Android 6GB · 笔记本 8GB | [⬇ Q4_K_M · 0.67 GB](https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf) | [Weights](https://huggingface.co/IFM/K2-Horizon-0.9B) |
+| NVIDIA Nemotron 3 Nano 4B | NVIDIA | 2026-03-16 | 2 | 4B | 262k | 4.0 GB | Android 6GB · 笔记本 8GB | [⬇ Q4_K_M · 2.84 GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf) | [Weights](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) |
+| LFM3-VL-2B | Liquid AI | 2026-10-27 | 2 | 1.9B | 128k | 2.7 GB | Android 6GB · 笔记本 8GB | [⬇ Q4_K_M · 1.1 GB](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf) | [Weights](https://huggingface.co/LiquidAI/LFM3-VL-2B) |
 
 ## 应该选择哪个免费/开源 LLM？
 

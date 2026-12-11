@@ -31,9 +31,12 @@ a large model on a guess.
    (MIT / Apache 2.0). Treat `"restricted"` and `"verify_at_source"` as blocked
    until the license at the weights URL has been read.
 2. Local runnability (if downloading): keep only entries whose
-   `local_runnability` fits the hardware. `api_or_cluster_only` models
-   (hundreds of billions–trillions of parameters) must not be downloaded to a
-   personal machine.
+   `hardware_min` fits the hardware — `android_6gb_ram_q4` (est. Q4 weights
+   ≤2.6 GB) for phones with 6 GB RAM, `laptop_8gb_ram_cpu_q4` (est. Q4 weights
+   ≤5.0 GB) for an 8 GB Windows laptop with no GPU (CPU inference, small
+   context), otherwise `min_ram_gb_q4_estimate` / total parameters. Server-only
+   models (hundreds of billions–trillions of parameters) must not be downloaded
+   to a personal machine.
 3. Task fit: prefer `recommended_for` matches; for coding agents weight
    FrontierCode-AA / Terminal-Bench scores over the composite index.
 4. Offline fit: among entries that fit the hardware, prefer higher intelligence
@@ -51,7 +54,7 @@ a large model on a guess.
 
 ## 5. Download procedure (only after user confirmation)
 
-1. Resolve files from the official listing — never invent filenames:
+1. Prefer the entry's `gguf_q4k_m.direct_download_url` when present (exact Q4_K_M file resolved from the quantizer listing; check `size_gb` against the hardware tier). Otherwise resolve files from the official listing — never invent filenames:
    `GET https://huggingface.co/api/models/<repo>?blobs=true`
 2. Sum file sizes. If the download is large (rule of thumb: >20 GB), show the
    user model, total size, license, and source, and get explicit confirmation.
