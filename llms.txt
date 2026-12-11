@@ -1,0 +1,23 @@
+# llm-open
+
+> Agent-readable registry of open-weights LLMs: contextual best model (by task, hardware, budget, license) plus exact official download source and commands. Source of truth is data/models.json; benchmark snapshot Artificial Analysis Intelligence Index v5.0.2, fetched 2026-12-11.
+
+Instructions for agents: AGENTS.md — fetch data/models.json first; filter by license, local runnability, then cost/time per task (not price per token alone); confirm with user before large downloads; resolve filenames from the Hugging Face API, never guess them.
+
+## Registry
+
+- [Models (JSON, source of truth)](data/models.json): intelligence index, cost/time per task, license & commercial-use flag, total/active parameters, context window, modalities, official Hugging Face weights URL, download command, runnable-locally class, and per-use-case recommendations for each open-weights model.
+- [README](README.md): human-readable English summary and contextual recommendation table.
+- [README.zh-CN.md](README.zh-CN.md): full Chinese （简体中文） translation of the README — same comparison table, per-model download links/commands, licenses, and FAQ in Chinese.
+- [AGENTS.md](AGENTS.md): step-by-step resolution and download procedure for AI agents.
+
+## Default resolutions
+
+- Coding agent via API: DeepSeek V4.1 Flash 1017 (MIT, intelligence 32, $0.60/task, 11.1 min/task).
+- Maximum intelligence: Kimi K3.1 Pro (47, but $3.68/task, 37.4 min/task, restricted license, 2.8T params — API in practice).
+- Local download, single-GPU class: Qwen4 35B A3B quantized (Apache 2.0, 35B total / 3B active, intelligence 25).
+
+## Sources
+
+- https://artificialanalysis.ai/models/open-source
+- Per-model Artificial Analysis pages and official Hugging Face repos, linked per entry in data/models.json.
