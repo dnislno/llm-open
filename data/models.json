@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "registry": "llm-open",
   "updated_at": "2026-12-11",
   "source": {
@@ -21,7 +21,8 @@
       "free_commercial": "commercial_use == allowed (MIT / Apache 2.0).",
       "api_only_practical": "Weights exist but total size makes personal download/run unrealistic; use a provider API."
     },
-    "hardware_and_gguf": "hardware_min (per entry): est_q4_weights_gb = total_parameters_b × 0.62 (estimate; an actual GGUF size in gguf_q4k_m.size_gb supersedes it); min_ram_gb_q4_estimate = weights + ~1.5 GB runtime/KV at moderate context; android_6gb_ram_q4 = estimated Q4 weights ≤2.6 GB (small-context llama.cpp-class runtimes on phones with 6 GB RAM); laptop_8gb_ram_cpu_q4 = estimated Q4 weights ≤5.0 GB (CPU inference on an 8 GB Windows laptop, small context, slow). MoE total parameters determine RAM/download; active parameters mainly affect speed. gguf_q4k_m: direct_download_url is the exact Q4_K_M .gguf file resolved from the linked quantizer/official repo listing (first shard if split); status none_found/none_valid_found means no trustworthy full-model Q4_K_M GGUF was verified — use the official weights instead."
+    "hardware_and_gguf": "hardware_min (per entry): est_q4_weights_gb = total_parameters_b × 0.62 (estimate; an actual GGUF size in gguf_q4k_m.size_gb supersedes it); min_ram_gb_q4_estimate = weights + ~1.5 GB runtime/KV at moderate context; android_6gb_ram_q4 = estimated Q4 weights ≤2.6 GB (small-context llama.cpp-class runtimes on phones with 6 GB RAM); laptop_8gb_ram_cpu_q4 = estimated Q4 weights ≤5.0 GB (CPU inference on an 8 GB Windows laptop, small context, slow). MoE total parameters determine RAM/download; active parameters mainly affect speed. gguf_q4k_m: direct_download_url is the exact Q4_K_M .gguf file resolved from the linked quantizer/official repo listing (first shard if split); status none_found/none_valid_found means no trustworthy full-model Q4_K_M GGUF was verified — use the official weights instead.",
+    "tiers": "device_fits: ram_Ngb = estimated Q4 min RAM (weights+1.5GB) <= N; gpu_8gb_vram/h100_80gb_gpu/b200_192gb_gpu = estimated Q4 weights <= 6.5/72/180 GB (single-GPU offload headroom); android_6gb_ram / laptop_8gb_cpu_no_gpu as in hardware_min. primary_ram_tier = smallest RAM bucket (4/8/16/32/64/128/192) that fits the Q4 estimate, else server_cluster. summary.best_per_tier gives, per hardware target, the highest-intelligence scored model that fits (ties broken by smaller total parameters)."
   },
   "summary": {
     "curated_models": 13,
@@ -45,7 +46,109 @@
       "NVIDIA Nemotron 3 Nano 4B",
       "LFM3-VL-2B"
     ],
-    "with_direct_q4k_m_gguf": 47
+    "with_direct_q4k_m_gguf": 47,
+    "best_per_tier": [
+      {
+        "tier": "android_6gb",
+        "label": "Android phone, 6 GB RAM (Q4, small context)",
+        "best_model": "Nanbeige4.3-3B",
+        "intelligence_index": 15,
+        "total_parameters_b": 4.2,
+        "release_date": "2026-12-10",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+      },
+      {
+        "tier": "ram_4gb",
+        "label": "RAM ≤ 4 GB",
+        "best_model": "K2 Horizon 3.7B",
+        "intelligence_index": 8,
+        "total_parameters_b": 3.7,
+        "release_date": "2026-09-03",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/IFM/K2-Horizon-3.7B"
+      },
+      {
+        "tier": "ram_8gb",
+        "label": "RAM ≤ 8 GB (e.g. laptop, CPU-only)",
+        "best_model": "Nanbeige4.3-3B",
+        "intelligence_index": 15,
+        "total_parameters_b": 4.2,
+        "release_date": "2026-12-10",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+      },
+      {
+        "tier": "ram_16gb",
+        "label": "RAM ≤ 16 GB",
+        "best_model": "Nanbeige4.3-3B",
+        "intelligence_index": 15,
+        "total_parameters_b": 4.2,
+        "release_date": "2026-12-10",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+      },
+      {
+        "tier": "ram_32gb",
+        "label": "RAM ≤ 32 GB",
+        "best_model": "Qwen4 35B A3B (Xhigh)",
+        "intelligence_index": 25,
+        "total_parameters_b": 35.0,
+        "release_date": "2026-12-04",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "tier": "gpu_8gb",
+        "label": "GPU 8 GB VRAM (full offload, Q4)",
+        "best_model": "Nanbeige4.3-3B",
+        "intelligence_index": 15,
+        "total_parameters_b": 4.2,
+        "release_date": "2026-12-10",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+      },
+      {
+        "tier": "ram_64gb",
+        "label": "RAM ≤ 64 GB",
+        "best_model": "Qwen4 35B A3B (Xhigh)",
+        "intelligence_index": 25,
+        "total_parameters_b": 35.0,
+        "release_date": "2026-12-04",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "tier": "h100_80gb",
+        "label": "NVIDIA H100 80 GB (single GPU, Q4)",
+        "best_model": "Qwen4 35B A3B (Xhigh)",
+        "intelligence_index": 25,
+        "total_parameters_b": 35.0,
+        "release_date": "2026-12-04",
+        "gguf_q4k_m_direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+        "weights_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "tier": "b200_192gb",
+        "label": "NVIDIA B200 192 GB (single GPU, Q4)",
+        "best_model": "ERNIE 5.5 Flash Preview",
+        "intelligence_index": 31,
+        "total_parameters_b": 280.0,
+        "release_date": "2026-11-23",
+        "gguf_q4k_m_direct_url": null,
+        "weights_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+      },
+      {
+        "tier": "cluster",
+        "label": "Server cluster / multi-GPU (above one B200)",
+        "best_model": "Kimi K3.1 Pro",
+        "intelligence_index": 47,
+        "total_parameters_b": 2800.0,
+        "release_date": "2026-10-23",
+        "gguf_q4k_m_direct_url": null,
+        "weights_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+      }
+    ]
   },
   "models": [
     {
@@ -104,7 +207,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "kimi-k3-1-pro",
@@ -164,7 +280,20 @@
         "source": null,
         "rejected_candidate": "technicallyAnnoyed/Kimi-K3.1-Pro-SuperExpert-12GB",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "qwen4-35b-a3b",
@@ -224,7 +353,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
         "size_gb": 35.42,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "ling-3-2-flash",
@@ -283,7 +425,20 @@
         "direct_download_url": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF/resolve/main/Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf",
         "size_gb": 345.84,
         "source": "community"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "amazon-ergo",
@@ -338,7 +493,20 @@
         "source": null,
         "rejected_candidate": "mradermacher/ERGO-7B-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "tencent-hy4",
@@ -392,7 +560,20 @@
         "direct_download_url": "https://huggingface.co/AngelSlim/Hy4-preview-GGUF/resolve/main/Hy4-preview-Q4_K_M.gguf",
         "size_gb": 467.29,
         "source": "community"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "ernie-5-5-flash-preview",
@@ -459,7 +640,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_192gb"
     },
     {
       "id": "glm-5-3",
@@ -518,7 +712,20 @@
         "source": null,
         "rejected_candidate": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "inkling-2-small",
@@ -572,7 +779,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/Inkling-2-Small-GGUF/resolve/main/Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf",
         "size_gb": 368.98,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "mistral-large-4",
@@ -626,7 +846,20 @@
         "direct_download_url": "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "size_gb": 634.8,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "k2-horizon-375b-a23b",
@@ -680,7 +913,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/K2-Horizon-375B-A23B-GGUF/resolve/main/K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf",
         "size_gb": 237.8,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "beam-1-0",
@@ -734,7 +980,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/Beam-1.0-501B-A23B-GGUF/resolve/main/Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf",
         "size_gb": 314.53,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "nemotron-3-5-super-vl",
@@ -790,7 +1049,20 @@
         "direct_download_url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 70.1,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_128gb"
     }
   ],
   "aa_snapshot": [
@@ -829,7 +1101,20 @@
         "source": null,
         "rejected_candidate": "technicallyAnnoyed/Kimi-K3.1-Pro-SuperExpert-12GB",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "amazon-ergo",
@@ -866,7 +1151,20 @@
         "source": null,
         "rejected_candidate": "mradermacher/ERGO-7B-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "tencent-hy4",
@@ -902,7 +1200,20 @@
         "direct_download_url": "https://huggingface.co/AngelSlim/Hy4-preview-GGUF/resolve/main/Hy4-preview-Q4_K_M.gguf",
         "size_gb": 467.29,
         "source": "community"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "ling-3-2-flash",
@@ -938,7 +1249,20 @@
         "direct_download_url": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF/resolve/main/Ling-3.2-flash-Q4_K_M-00001-of-00008.gguf",
         "size_gb": 345.84,
         "source": "community"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "deepseek-v4-1-flash-1017-max",
@@ -973,7 +1297,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "glm-5-3-max",
@@ -1010,7 +1347,20 @@
         "source": null,
         "rejected_candidate": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "ernie-5-5-flash-preview",
@@ -1045,7 +1395,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_192gb"
     },
     {
       "id": "inkling-2-small",
@@ -1081,7 +1444,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/Inkling-2-Small-GGUF/resolve/main/Inkling-2-Small-Q4_K_M/Inkling-2-Small-Q4_K_M-00001-of-00010.gguf",
         "size_gb": 368.98,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "mimo-v2-6-pro",
@@ -1116,7 +1492,20 @@
         "direct_download_url": "https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF",
         "size_gb": null,
         "source": "search"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "ling-3-1-flash-1019",
@@ -1152,7 +1541,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF/resolve/main/Ling-3.1-flash-1019-Q4_K_M/Ling-3.1-flash-1019-Q4_K_M-00001-of-00010.gguf",
         "size_gb": 357.97,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "minimax-m3-1-flash",
@@ -1187,7 +1589,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "deepseek-v4-1-flash-1017-high",
@@ -1222,7 +1637,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "step-5-preview",
@@ -1257,7 +1685,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "qwen3-8-flash-next",
@@ -1294,7 +1735,20 @@
         "source": null,
         "rejected_candidate": "unsloth/Qwen3.8-Flash-Next-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_128gb"
     },
     {
       "id": "glm-5-3-flash-max",
@@ -1330,7 +1784,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/GLM-5.3-Flash-BF16-GGUF/resolve/main/GLM-5.3-Flash-BF16-Q4_K_M/GLM-5.3-Flash-BF16-Q4_K_M-00001-of-00006.gguf",
         "size_gb": 200.83,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "mimo-v2-6-flash",
@@ -1365,7 +1832,20 @@
         "direct_download_url": "https://huggingface.co/ggml-org/MiMo-V2.6-Flash-RL-GGUF",
         "size_gb": null,
         "source": "search"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "mistral-large-4-high",
@@ -1401,7 +1881,20 @@
         "direct_download_url": "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "size_gb": 634.8,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "muse-spark-open-xhigh",
@@ -1437,7 +1930,20 @@
         "direct_download_url": "https://huggingface.co/vultr/Muse-Spark-Open-816B-A42B-GGUF/resolve/main/Muse-Spark-Open-816B-A42B-Q4_K_M-00001-of-00004.gguf",
         "size_gb": 549.04,
         "source": "community"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "qwen4-35b-a3b-xhigh",
@@ -1473,7 +1979,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
         "size_gb": 35.42,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "tencent-hy4-flash",
@@ -1509,7 +2028,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/Hy4-flash-GGUF/resolve/main/Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00001-of-00005.gguf",
         "size_gb": 141.9,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_192gb"
     },
     {
       "id": "ling-3-2-air",
@@ -1545,7 +2077,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF/resolve/main/Ling-3.2-air-Q4_K_M/Ling-3.2-air-Q4_K_M-00001-of-00003.gguf",
         "size_gb": 80.39,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_128gb"
     },
     {
       "id": "glm-5-3-low",
@@ -1582,7 +2127,20 @@
         "source": null,
         "rejected_candidate": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "mistral-large-4-medium",
@@ -1618,7 +2176,20 @@
         "direct_download_url": "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF/resolve/main/Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf",
         "size_gb": 634.8,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "deepseek-v4-pro-0813-max",
@@ -1653,7 +2224,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "qwen4-35b-a3b-high",
@@ -1689,7 +2273,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
         "size_gb": 35.42,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "qwen4-35b-a3b-low",
@@ -1725,7 +2322,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
         "size_gb": 35.42,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "deepseek-v4-pro-0813-high",
@@ -1760,7 +2370,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "nanbeige4-3-33b",
@@ -1796,7 +2419,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF/resolve/main/Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf",
         "size_gb": 20.79,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "inkling-2-mini",
@@ -1832,7 +2468,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-Q4_K_M.gguf",
         "size_gb": 16.61,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "qwen3-8-27b-xhigh",
@@ -1868,7 +2517,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "size_gb": 16.56,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "minimax-m3",
@@ -1904,7 +2566,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/MiniMax-M3-GGUF/resolve/main/UD-Q4_K_M/MiniMax-M3-UD-Q4_K_M-00001-of-00007.gguf",
         "size_gb": 264.93,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "deepseek-v4-1-flash-1017-non-reasoning",
@@ -1939,7 +2614,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "k2-horizon-375b-a23b",
@@ -1975,7 +2663,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/K2-Horizon-375B-A23B-GGUF/resolve/main/K2-Horizon-375B-A23B-Q4_K_M/K2-Horizon-375B-A23B-Q4_K_M-00001-of-00007.gguf",
         "size_gb": 237.8,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "beam-1-0",
@@ -2011,7 +2712,20 @@
         "direct_download_url": "https://huggingface.co/bartowski/Beam-1.0-501B-A23B-GGUF/resolve/main/Beam-1.0-501B-A23B-Q4_K_M/Beam-1.0-501B-A23B-Q4_K_M-00001-of-00009.gguf",
         "size_gb": 314.53,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "qwen3-8-27b-medium",
@@ -2047,7 +2761,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "size_gb": 16.56,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "kimi-k3-low",
@@ -2084,7 +2811,20 @@
         "source": null,
         "rejected_candidate": "mradermacher/Qwen3.5-9B-Kimi-k3-Distilled-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "qwen3-8-27b-low",
@@ -2120,7 +2860,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "size_gb": 16.56,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "nanbeige4-3-3b",
@@ -2156,7 +2909,20 @@
         "direct_download_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/resolve/main/Nanbeige4.3-3B-Q4_K_M.gguf",
         "size_gb": 2.79,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": true,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": true,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": true,
+        "laptop_8gb_cpu_no_gpu": true
+      },
+      "primary_ram_tier": "ram_le_8gb"
     },
     {
       "id": "k2-horizon-32b",
@@ -2192,7 +2958,20 @@
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-32B-GGUF/resolve/main/K2-Horizon-32B-Q4_K_M.gguf",
         "size_gb": 21.08,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "k2-horizon-mova-36b-a4b",
@@ -2228,7 +3007,20 @@
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B-GGUF/resolve/main/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf",
         "size_gb": 22.37,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "qwen4-35b-a3b-non-reasoning",
@@ -2264,7 +3056,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
         "size_gb": 35.42,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "nemotron-3-5-super-vl",
@@ -2300,7 +3105,20 @@
         "direct_download_url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 70.1,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_128gb"
     },
     {
       "id": "inkling-small",
@@ -2336,7 +3154,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
         "size_gb": 162.54,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_192gb"
     },
     {
       "id": "deepseek-v4-pro-0813-non-reasoning",
@@ -2371,7 +3202,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "inkling-xhigh",
@@ -2408,7 +3252,20 @@
         "source": null,
         "rejected_candidate": "unsloth/Inkling-2-Mini-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "nemotron-3-ultra-550b-a55b-reasoning",
@@ -2444,7 +3301,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF/resolve/main/UD-Q4_K_M/NVIDIA-Nemotron-3-Ultra-550B-A55B-UD-Q4_K_M-00001-of-00009.gguf",
         "size_gb": 359.23,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "inkling-high",
@@ -2481,7 +3351,20 @@
         "source": null,
         "rejected_candidate": "unsloth/Inkling-2-Mini-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "minicpm5-15b-a2-5b",
@@ -2517,7 +3400,20 @@
         "direct_download_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/resolve/main/MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
         "size_gb": 9.12,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_16gb"
     },
     {
       "id": "k2-horizon-7b",
@@ -2553,7 +3449,20 @@
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-7B-GGUF/resolve/main/K2-Horizon-7B-Q4_K_M.gguf",
         "size_gb": 5.59,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": true,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": true,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": true
+      },
+      "primary_ram_tier": "ram_le_8gb"
     },
     {
       "id": "qwen3-8-27b-non-reasoning",
@@ -2589,7 +3498,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf",
         "size_gb": 16.56,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "inkling-small-high",
@@ -2625,7 +3547,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Inkling-Small-GGUF/resolve/main/UD-Q4_K_M/Inkling-Small-UD-Q4_K_M-00001-of-00005.gguf",
         "size_gb": 162.54,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_192gb"
     },
     {
       "id": "a-x-k2",
@@ -2662,7 +3597,20 @@
         "source": null,
         "rejected_candidate": "xtools-at/K2-Horizon-3.7B-Claude-Opus-Reasoning-Distilled-GGUF",
         "rejected_reason": "candidate repo/size implausible for this model's total parameters (possible partial/distilled/unrelated repo); not linked as a direct download"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "k2-horizon-3-7b",
@@ -2698,7 +3646,20 @@
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/main/K2-Horizon-4B-Q4_K_M.gguf",
         "size_gb": 3.16,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": true,
+        "ram_8gb": true,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": true,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": true,
+        "laptop_8gb_cpu_no_gpu": true
+      },
+      "primary_ram_tier": "ram_le_4gb"
     },
     {
       "id": "k-exaone-2-0",
@@ -2733,7 +3694,20 @@
         "direct_download_url": null,
         "size_gb": null,
         "source": null
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": false,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "server_cluster"
     },
     {
       "id": "muse-glimmer-high",
@@ -2769,7 +3743,20 @@
         "direct_download_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
         "size_gb": 19.79,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "command-a",
@@ -2805,7 +3792,20 @@
         "direct_download_url": "https://huggingface.co/DevQuasar/CohereLabs.command-a-plus-05-2026-bf16-GGUF-EXPERIMENTAL/resolve/main/CohereLabs.command-a-plus-05-2026-bf16.Q4_K_M-00001-of-00009.gguf",
         "size_gb": 132.27,
         "source": "community"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_192gb"
     },
     {
       "id": "lfm3-1-7b",
@@ -2841,7 +3841,20 @@
         "direct_download_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf",
         "size_gb": 1.1,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": true,
+        "ram_8gb": true,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": true,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": true,
+        "laptop_8gb_cpu_no_gpu": true
+      },
+      "primary_ram_tier": "ram_le_4gb"
     },
     {
       "id": "nemotron-3-5-lightning",
@@ -2877,7 +3890,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf",
         "size_gb": 25.27,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "gemma-4-e4b-reasoning",
@@ -2913,7 +3939,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf",
         "size_gb": 4.98,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": true,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": true,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": true
+      },
+      "primary_ram_tier": "ram_le_8gb"
     },
     {
       "id": "mistral-medium-3-5",
@@ -2949,7 +3988,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Mistral-Medium-3.5-128B-GGUF/resolve/main/Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00001-of-00003.gguf",
         "size_gb": 74.9,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_128gb"
     },
     {
       "id": "gemma-4-31b-reasoning",
@@ -2985,7 +4037,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF/resolve/main/gemma-4-31B-it-Q4_K_M.gguf",
         "size_gb": 18.32,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "mistral-small-4-reasoning",
@@ -3021,7 +4086,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
         "size_gb": 73.76,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_128gb"
     },
     {
       "id": "gemma-4-26b-a4b-reasoning",
@@ -3057,7 +4135,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
         "size_gb": 16.95,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "gpt-oss-120b-high",
@@ -3093,7 +4184,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF/resolve/main/Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
         "size_gb": 62.77,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": false,
+        "ram_64gb": false,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": false,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_128gb"
     },
     {
       "id": "north-mini-code",
@@ -3129,7 +4233,20 @@
         "direct_download_url": "https://huggingface.co/unsloth/North-Mini-Code-1.0-GGUF/resolve/main/North-Mini-Code-1.0-UD-Q4_K_M.gguf",
         "size_gb": 19.2,
         "source": "trusted_quantizer"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": false,
+        "ram_8gb": false,
+        "ram_16gb": false,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": false,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": false,
+        "laptop_8gb_cpu_no_gpu": false
+      },
+      "primary_ram_tier": "ram_le_32gb"
     },
     {
       "id": "k2-horizon-0-9b",
@@ -3165,7 +4282,20 @@
         "direct_download_url": "https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/main/K2-Horizon-1B-Q4_K_M.gguf",
         "size_gb": 0.67,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": true,
+        "ram_8gb": true,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": true,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": true,
+        "laptop_8gb_cpu_no_gpu": true
+      },
+      "primary_ram_tier": "ram_le_4gb"
     },
     {
       "id": "nvidia-nemotron-3-nano-4b",
@@ -3201,7 +4331,20 @@
         "direct_download_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/main/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
         "size_gb": 2.84,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": true,
+        "ram_8gb": true,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": true,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": true,
+        "laptop_8gb_cpu_no_gpu": true
+      },
+      "primary_ram_tier": "ram_le_4gb"
     },
     {
       "id": "lfm3-vl-2b",
@@ -3237,7 +4380,20 @@
         "direct_download_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf",
         "size_gb": 1.1,
         "source": "official"
-      }
+      },
+      "device_fits": {
+        "ram_4gb": true,
+        "ram_8gb": true,
+        "ram_16gb": true,
+        "ram_32gb": true,
+        "ram_64gb": true,
+        "gpu_8gb_vram": true,
+        "h100_80gb_gpu": true,
+        "b200_192gb_gpu": true,
+        "android_6gb_ram": true,
+        "laptop_8gb_cpu_no_gpu": true
+      },
+      "primary_ram_tier": "ram_le_4gb"
     }
   ]
 }
