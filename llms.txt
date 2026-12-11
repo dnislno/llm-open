@@ -15,7 +15,7 @@ Instructions for agents: AGENTS.md — fetch data/models.json first; filter by l
 
 ## Default resolutions
 
-- Coding agent (server offline): DeepSeek V4.1 Flash 1017 (MIT, intelligence 32, 552B total / 16B active).
+- Best per device (offline): phone Nanbeige4.3-3B (15) · CPU laptop/PC K2 Horizon 7B (11) · gaming GPU Inkling 2 Mini (20) · 1xH100 Qwen4 35B A3B (25) · 1xB200 ERNIE 5.5 Flash Preview (31) · cluster Kimi K3.1 Pro (47). DeepSeek V4.1 Flash 1017 is cluster-class only, not the offline default.
 - Maximum intelligence: Kimi K3.1 Pro (47, restricted license, 2.8T params — server/cluster in practice).
 - Local download, single-GPU class: Qwen4 35B A3B quantized (Apache 2.0, 35B total / 3B active, intelligence 25).
 

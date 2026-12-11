@@ -47,10 +47,16 @@ a large model on a guess.
 
 ## 4. Default resolution (when constraints are unspecified)
 
-- Coding agent (server/multi-GPU offline): **DeepSeek V4.1 Flash 1017** (MIT, 1M context, intelligence 32; 552B total / 16B active — server-class download).
-- Hardest tasks, quality over size/latency: **Kimi K3.1 Pro** (check its restricted license first).
-- Local download on a single-GPU-class machine: **Qwen4 35B A3B** quantized (Apache 2.0);
-  warn that it is slow and verbose at max reasoning effort.
+Pick the 🥇 #1 model (highest intelligence) of the strongest deployment class the user's hardware can run:
+
+- 📱 Phone (Android 6 GB): **Nanbeige4.3-3B** (intelligence 15, official Q4_K_M 2.79 GB).
+- 💻 CPU laptop/PC, no GPU: **K2 Horizon 7B** (11, official Q4_K_M 5.59 GB; CPU inference will be slow).
+- 🎮 Gaming GPU (single card ≤24 GB VRAM): **Inkling 2 Mini** (20, UD-Q4_K_M 16.61 GB).
+- 🖥️ One H100 80 GB: **Qwen4 35B A3B** (25, UD-Q4_K_M 35.18 GB).
+- 🖥️ One B200 192 GB: **ERNIE 5.5 Flash Preview** (31; no verified Q4_K_M GGUF — official weights, server serving).
+- ☁️ Cluster: **Kimi K3.1 Pro** (47; check its restricted license first).
+
+DeepSeek V4.1 Flash 1017 (32) is cluster-class with no verified Q4_K_M GGUF — do not present it as the offline default for any device class.
 
 ## 5. Download procedure (only after user confirmation)
 
