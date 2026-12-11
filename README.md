@@ -533,3 +533,7 @@ Crawlers/search engines: the comparison table and per-model directory above are 
 - Model names/versions are as listed by their creators on Hugging Face at snapshot time. This is an independent registry, not affiliated with the model creators or Artificial Analysis.
 
 Sources: https://artificialanalysis.ai/models/open-source · https://artificialanalysis.ai/ · official Hugging Face model pages linked throughout this page.
+
+---
+
+Created and maintained by [Dennis Nehemia](https://www.linkedin.com/in/dennis-nehemia-smg123/) · LinkedIn: https://www.linkedin.com/in/dennis-nehemia-smg123/
