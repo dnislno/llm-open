@@ -1,5 +1,5 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "registry": "llm-open",
   "updated_at": "2026-12-11",
   "source": {
@@ -22,7 +22,8 @@
       "api_only_practical": "Weights exist but total size makes personal download/run unrealistic; use a provider API."
     },
     "hardware_and_gguf": "hardware_min.weights_gb is the verified Q4_K_M (or UD-Q4_K_M) GGUF file/set size when gguf_q4k_m.status=q4k_m_found, otherwise an estimate (total_parameters_b x 0.62 GB; weights_source=param_estimate_no_gguf). min_ram_gb_q4_estimate = weights + 1.5 GB runtime/KV (moderate context). android_6gb_ram_q4: weights <=2.6 GB; laptop_8gb_ram_cpu_q4: weights <=5.0 GB (CPU-only Windows laptop, small context). device_fits ram_*gb use min RAM; gpu_8gb_vram/h100_80gb_gpu/b200_192gb_gpu use weights <=6.5/72/180 GB. gguf_q4k_m.direct_download_url points to the first shard/file of the single selected Q4_K_M set (aux draft/MTP files excluded).",
-    "tiers": "device_fits: ram_Ngb = estimated Q4 min RAM (weights+1.5GB) <= N; gpu_8gb_vram/h100_80gb_gpu/b200_192gb_gpu = estimated Q4 weights <= 6.5/72/180 GB (single-GPU offload headroom); android_6gb_ram / laptop_8gb_cpu_no_gpu as in hardware_min. primary_ram_tier = smallest RAM bucket (4/8/16/32/64/128/192) that fits the Q4 estimate, else server_cluster. summary.best_per_tier gives, per hardware target, the highest-intelligence scored model that fits (ties broken by smaller total parameters)."
+    "tiers": "device_fits: ram_Ngb = estimated Q4 min RAM (weights+1.5GB) <= N; gpu_8gb_vram/h100_80gb_gpu/b200_192gb_gpu = estimated Q4 weights <= 6.5/72/180 GB (single-GPU offload headroom); android_6gb_ram / laptop_8gb_cpu_no_gpu as in hardware_min. primary_ram_tier = smallest RAM bucket (4/8/16/32/64/128/192) that fits the Q4 estimate, else server_cluster. summary.best_per_tier gives, per hardware target, the highest-intelligence scored model that fits (ties broken by smaller total parameters).",
+    "deployment_classes": "deployment_class (primary, mutually exclusive, easiest device that runs the Q4_K_M GGUF): phone_6gb (weights <=3.0 GB) < cpu_laptop_pc_no_gpu (min RAM est. <=16 GB, CPU-only) < gaming_gpu_le_24gb (weights <=22 GB, single consumer GPU <=24 GB VRAM) < single_gpu_h100_80gb (weights <=72 GB, one H100) < single_gpu_b200_192gb (weights <=180 GB, one B200) < cluster_multi_gpu (above one B200). Weights are actual GGUF sizes when verified, otherwise parameter estimates (see hardware_min.weights_source). summary.deployment_classes gives count + highest-intelligence model per class. device_fits/primary_ram_tier remain available for finer RAM filtering."
   },
   "summary": {
     "curated_models": 13,
@@ -149,7 +150,63 @@
         "weights_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       }
     ],
-    "hardware_basis": "actual Q4_K_M/UD-Q4_K_M GGUF set size when verified (hardware_min.weights_source=gguf_*_actual); otherwise total_params x 0.62 GB estimate (param_estimate_no_gguf)"
+    "hardware_basis": "actual Q4_K_M/UD-Q4_K_M GGUF set size when verified (hardware_min.weights_source=gguf_*_actual); otherwise total_params x 0.62 GB estimate (param_estimate_no_gguf)",
+    "deployment_classes": [
+      {
+        "class": "phone_6gb",
+        "label": "Phone — Android 6 GB RAM",
+        "requirement": "GGUF weights ≤ 3.0 GB · small context (llama.cpp-class Android runtime)",
+        "models": 5,
+        "best_model": "Nanbeige4.3-3B",
+        "intelligence_index": 15,
+        "weights_gb": 2.79
+      },
+      {
+        "class": "cpu_laptop_pc_no_gpu",
+        "label": "Laptop / PC — no GPU (CPU only)",
+        "requirement": "No GPU needed · min RAM est. ≤ 16 GB (CPU inference; larger weights = slower)",
+        "models": 4,
+        "best_model": "K2 Horizon 7B",
+        "intelligence_index": 11,
+        "weights_gb": 5.59
+      },
+      {
+        "class": "gaming_gpu_le_24gb",
+        "label": "Gaming GPU — single consumer card ≤ 24 GB VRAM",
+        "requirement": "GGUF weights ≤ 22 GB · full GPU offload (e.g. RTX 4090 24 GB)",
+        "models": 11,
+        "best_model": "Inkling 2 Mini",
+        "intelligence_index": 20,
+        "weights_gb": 16.61
+      },
+      {
+        "class": "single_gpu_h100_80gb",
+        "label": "1× NVIDIA H100 80 GB (single server GPU)",
+        "requirement": "GGUF weights ≤ 72 GB · fits one H100 with KV headroom",
+        "models": 8,
+        "best_model": "Qwen4 35B A3B (Xhigh)",
+        "intelligence_index": 25,
+        "weights_gb": 35.18
+      },
+      {
+        "class": "single_gpu_b200_192gb",
+        "label": "1× NVIDIA B200 192 GB (single server GPU)",
+        "requirement": "GGUF weights ≤ 180 GB · needs B200-class HBM, does not fit one H100",
+        "models": 9,
+        "best_model": "ERNIE 5.5 Flash Preview",
+        "intelligence_index": 31,
+        "weights_gb": 173.6
+      },
+      {
+        "class": "cluster_multi_gpu",
+        "label": "Cluster — multi-GPU / server cluster",
+        "requirement": "GGUF weights > 180 GB, or split across devices",
+        "models": 31,
+        "best_model": "Kimi K3.1 Pro",
+        "intelligence_index": 47,
+        "weights_gb": 1736.0
+      }
+    ]
   },
   "models": [
     {
@@ -224,7 +281,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "kimi-k3-1-pro",
@@ -298,7 +356,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "qwen4-35b-a3b",
@@ -374,7 +433,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_64gb"
+      "primary_ram_tier": "ram_le_64gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "ling-3-2-flash",
@@ -449,7 +509,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "amazon-ergo",
@@ -518,7 +579,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "tencent-hy4",
@@ -588,7 +650,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "ernie-5-5-flash-preview",
@@ -671,7 +734,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_192gb"
+      "primary_ram_tier": "ram_le_192gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "glm-5-3",
@@ -744,7 +808,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "inkling-2-small",
@@ -814,7 +879,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "mistral-large-4",
@@ -884,7 +950,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "k2-horizon-375b-a23b",
@@ -954,7 +1021,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "beam-1-0",
@@ -1024,7 +1092,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "nemotron-3-5-super-vl",
@@ -1096,7 +1165,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_128gb"
+      "primary_ram_tier": "ram_le_128gb",
+      "deployment_class": "single_gpu_h100_80gb"
     }
   ],
   "aa_snapshot": [
@@ -1149,7 +1219,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "amazon-ergo",
@@ -1200,7 +1271,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "tencent-hy4",
@@ -1252,7 +1324,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "ling-3-2-flash",
@@ -1304,7 +1377,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "deepseek-v4-1-flash-1017-max",
@@ -1355,7 +1429,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "glm-5-3-max",
@@ -1406,7 +1481,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "ernie-5-5-flash-preview",
@@ -1457,7 +1533,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_192gb"
+      "primary_ram_tier": "ram_le_192gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "inkling-2-small",
@@ -1509,7 +1586,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "mimo-v2-6-pro",
@@ -1560,7 +1638,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "ling-3-1-flash-1019",
@@ -1612,7 +1691,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "minimax-m3-1-flash",
@@ -1663,7 +1743,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "deepseek-v4-1-flash-1017-high",
@@ -1714,7 +1795,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "step-5-preview",
@@ -1765,7 +1847,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "qwen3-8-flash-next",
@@ -1816,7 +1899,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_128gb"
+      "primary_ram_tier": "ram_le_128gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "glm-5-3-flash-max",
@@ -1868,7 +1952,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "mimo-v2-6-flash",
@@ -1919,7 +2004,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "mistral-large-4-high",
@@ -1971,7 +2057,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "muse-spark-open-xhigh",
@@ -2023,7 +2110,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "qwen4-35b-a3b-xhigh",
@@ -2075,7 +2163,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_64gb"
+      "primary_ram_tier": "ram_le_64gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "tencent-hy4-flash",
@@ -2127,7 +2216,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_192gb"
+      "primary_ram_tier": "ram_le_192gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "ling-3-2-air",
@@ -2179,7 +2269,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_128gb"
+      "primary_ram_tier": "ram_le_128gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "glm-5-3-low",
@@ -2230,7 +2321,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "mistral-large-4-medium",
@@ -2282,7 +2374,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "deepseek-v4-pro-0813-max",
@@ -2333,7 +2426,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "qwen4-35b-a3b-high",
@@ -2385,7 +2479,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_64gb"
+      "primary_ram_tier": "ram_le_64gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "qwen4-35b-a3b-low",
@@ -2437,7 +2532,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_64gb"
+      "primary_ram_tier": "ram_le_64gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "deepseek-v4-pro-0813-high",
@@ -2488,7 +2584,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "nanbeige4-3-33b",
@@ -2540,7 +2637,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "inkling-2-mini",
@@ -2592,7 +2690,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "qwen3-8-27b-xhigh",
@@ -2644,7 +2743,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "minimax-m3",
@@ -2696,7 +2796,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "deepseek-v4-1-flash-1017-non-reasoning",
@@ -2747,7 +2848,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "k2-horizon-375b-a23b",
@@ -2799,7 +2901,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "beam-1-0",
@@ -2851,7 +2954,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "qwen3-8-27b-medium",
@@ -2903,7 +3007,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "kimi-k3-low",
@@ -2954,7 +3059,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "qwen3-8-27b-low",
@@ -3006,7 +3112,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "nanbeige4-3-3b",
@@ -3058,7 +3165,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_8gb"
+      "primary_ram_tier": "ram_le_8gb",
+      "deployment_class": "phone_6gb"
     },
     {
       "id": "k2-horizon-32b",
@@ -3110,7 +3218,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "k2-horizon-mova-36b-a4b",
@@ -3162,7 +3271,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "qwen4-35b-a3b-non-reasoning",
@@ -3214,7 +3324,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_64gb"
+      "primary_ram_tier": "ram_le_64gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "nemotron-3-5-super-vl",
@@ -3266,7 +3377,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_128gb"
+      "primary_ram_tier": "ram_le_128gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "inkling-small",
@@ -3318,7 +3430,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_192gb"
+      "primary_ram_tier": "ram_le_192gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "deepseek-v4-pro-0813-non-reasoning",
@@ -3369,7 +3482,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "inkling-xhigh",
@@ -3420,7 +3534,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "nemotron-3-ultra-550b-a55b-reasoning",
@@ -3472,7 +3587,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "inkling-high",
@@ -3523,7 +3639,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "minicpm5-15b-a2-5b",
@@ -3575,7 +3692,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_16gb"
+      "primary_ram_tier": "ram_le_16gb",
+      "deployment_class": "cpu_laptop_pc_no_gpu"
     },
     {
       "id": "k2-horizon-7b",
@@ -3627,7 +3745,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_8gb"
+      "primary_ram_tier": "ram_le_8gb",
+      "deployment_class": "cpu_laptop_pc_no_gpu"
     },
     {
       "id": "qwen3-8-27b-non-reasoning",
@@ -3679,7 +3798,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "inkling-small-high",
@@ -3731,7 +3851,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_192gb"
+      "primary_ram_tier": "ram_le_192gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "a-x-k2",
@@ -3782,7 +3903,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "k2-horizon-3-7b",
@@ -3834,7 +3956,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_8gb"
+      "primary_ram_tier": "ram_le_8gb",
+      "deployment_class": "cpu_laptop_pc_no_gpu"
     },
     {
       "id": "k-exaone-2-0",
@@ -3885,7 +4008,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "server_cluster"
+      "primary_ram_tier": "server_cluster",
+      "deployment_class": "cluster_multi_gpu"
     },
     {
       "id": "muse-glimmer-high",
@@ -3937,7 +4061,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "command-a",
@@ -3989,7 +4114,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_192gb"
+      "primary_ram_tier": "ram_le_192gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "lfm3-1-7b",
@@ -4041,7 +4167,8 @@
         "android_6gb_ram": true,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_4gb"
+      "primary_ram_tier": "ram_le_4gb",
+      "deployment_class": "phone_6gb"
     },
     {
       "id": "nemotron-3-5-lightning",
@@ -4093,7 +4220,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "gemma-4-e4b-reasoning",
@@ -4145,7 +4273,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_8gb"
+      "primary_ram_tier": "ram_le_8gb",
+      "deployment_class": "cpu_laptop_pc_no_gpu"
     },
     {
       "id": "mistral-medium-3-5",
@@ -4197,7 +4326,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_128gb"
+      "primary_ram_tier": "ram_le_128gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "gemma-4-31b-reasoning",
@@ -4249,7 +4379,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "mistral-small-4-reasoning",
@@ -4301,7 +4432,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_128gb"
+      "primary_ram_tier": "ram_le_128gb",
+      "deployment_class": "single_gpu_b200_192gb"
     },
     {
       "id": "gemma-4-26b-a4b-reasoning",
@@ -4353,7 +4485,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "gpt-oss-120b-high",
@@ -4405,7 +4538,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_128gb"
+      "primary_ram_tier": "ram_le_128gb",
+      "deployment_class": "single_gpu_h100_80gb"
     },
     {
       "id": "north-mini-code",
@@ -4457,7 +4591,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": false
       },
-      "primary_ram_tier": "ram_le_32gb"
+      "primary_ram_tier": "ram_le_32gb",
+      "deployment_class": "gaming_gpu_le_24gb"
     },
     {
       "id": "k2-horizon-0-9b",
@@ -4509,7 +4644,8 @@
         "android_6gb_ram": true,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_4gb"
+      "primary_ram_tier": "ram_le_4gb",
+      "deployment_class": "phone_6gb"
     },
     {
       "id": "nvidia-nemotron-3-nano-4b",
@@ -4561,7 +4697,8 @@
         "android_6gb_ram": false,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_8gb"
+      "primary_ram_tier": "ram_le_8gb",
+      "deployment_class": "phone_6gb"
     },
     {
       "id": "lfm3-vl-2b",
@@ -4613,7 +4750,8 @@
         "android_6gb_ram": true,
         "laptop_8gb_cpu_no_gpu": true
       },
-      "primary_ram_tier": "ram_le_4gb"
+      "primary_ram_tier": "ram_le_4gb",
+      "deployment_class": "phone_6gb"
     }
   ]
 }
