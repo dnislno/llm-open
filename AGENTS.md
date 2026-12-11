@@ -6,23 +6,24 @@ This repo is the source of truth. Follow this procedure instead of guessing.
 ## 1. Fetch the registry first
 
 Fetch `data/models.json` from this repo's `main` branch (raw URL in README.md).
-Do not use remembered rankings, prices, licenses, sizes, or URLs — they go stale.
+Do not use remembered rankings, licenses, sizes, or URLs — they go stale.
 
 The file has two layers:
-- `models` — curated recommendations with verified licences and per-task costs. Prefer these for default answers.
-- `aa_snapshot` — the COMPLETE Artificial Analysis open-source table (411 variants: 68 with an Intelligence Index score, 343 without, nearly all with an official Hugging Face weights link), so you never miss a scored model that a default-filtered page view hides (this is how GLM-5.3 and ERNIE 5.5 Flash Preview were initially missed). Before claiming a model is "not listed" or "the best", search `aa_snapshot` by name/creator. Snapshot licences are `verify_at_source` unless the model also appears in curated `models`.
+- `models` — curated recommendations with verified licences and benchmark breakdowns. Prefer these for default answers.
+- `aa_snapshot` — every Artificial Analysis open-source variant that HAS an Intelligence Index score (68 variants; the source table lists 411 variants, the other 343 unscored ones are excluded by policy), nearly all with an official Hugging Face weights link — so you never miss a scored model that a default-filtered page view hides (this is how GLM-5.3 and ERNIE 5.5 Flash Preview were initially missed). Before claiming a model is "not listed" or "the best", search `aa_snapshot` by name/creator. Snapshot licences are `verify_at_source` unless the model also appears in curated `models`. Pricing fields are intentionally omitted: this registry is for offline download-and-run use.
 
 ## 2. Clarify constraints before choosing
 
 Determine, in order:
 1. Task: coding agent / general chat / long-context / multimodal (image/video input)?
-2. Run mode: local download, or API acceptable?
+2. Offline run: which hardware will download and serve the weights?
 3. Hardware if local: GPU VRAM / RAM available?
 4. License: is commercial use required?
-5. Budget sensitivity: price per token, or cost/time per completed task?
+5. Quantization acceptable? (GGUF/INT8/FP8 vs full precision — determines download size, VRAM/RAM, and quality loss)
 
-If run mode and hardware are unknown, default to an API model (step 4) — never
-download a large model on a guess.
+If hardware is unknown, do not download anything yet: shortlist by total
+parameters/download size first (step 3), then confirm hardware. Never download
+a large model on a guess.
 
 ## 3. Filter, in this order
 
@@ -35,13 +36,16 @@ download a large model on a guess.
    personal machine.
 3. Task fit: prefer `recommended_for` matches; for coding agents weight
    FrontierCode-AA / Terminal-Bench scores over the composite index.
-4. Efficiency: compare `cost_per_task_usd` and `time_per_task_min`, NOT price
-   per 1M tokens alone. Verbose models look cheap per token and expensive per task.
+4. Offline fit: among entries that fit the hardware, prefer higher intelligence
+   and better task-specific benchmarks. `time_per_task_min`/`output_speed_tok_s`
+   are AA endpoint measurements, not local guarantees — estimate local speed from
+   total/active parameters + quantization + hardware, and beware verbose models
+   (they generate far more tokens per task locally too).
 
 ## 4. Default resolution (when constraints are unspecified)
 
-- Coding agent via API: **DeepSeek V4.1 Flash 1017** (MIT, 1M context, fast, cheap per task).
-- Hardest tasks, quality over cost/latency: **Kimi K3.1 Pro** (check its restricted license first).
+- Coding agent (server/multi-GPU offline): **DeepSeek V4.1 Flash 1017** (MIT, 1M context, intelligence 32; 552B total / 16B active — server-class download).
+- Hardest tasks, quality over size/latency: **Kimi K3.1 Pro** (check its restricted license first).
 - Local download on a single-GPU-class machine: **Qwen4 35B A3B** quantized (Apache 2.0);
   warn that it is slow and verbose at max reasoning effort.
 
@@ -67,7 +71,8 @@ download a large model on a guess.
   (e.g. `deepseek-ai/`, `Qwen/`, `moonshotai/`). No unknown mirrors.
 - A model being downloadable does not make it runnable: check total parameters
   and expected quantized size against hardware before starting.
-- Prices/speeds in this registry are dated snapshots; if the user's task is
-  cost-sensitive, re-check the source page before committing spend.
+- Scores/speeds in this registry are dated AA endpoint snapshots; re-check the
+  source page before committing to a large download. Pricing is intentionally
+  omitted (offline registry).
 - If no entry satisfies the constraints, say so and name the blocking constraint
   (license, size, modality) instead of silently substituting an unsuitable model.
